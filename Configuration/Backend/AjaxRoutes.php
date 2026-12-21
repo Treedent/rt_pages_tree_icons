@@ -4,7 +4,7 @@
  *
  *  Copyright notice
  *
- *  (c) 2023 Regis TEDONE <syradev@proton.me>, Syradev
+ *  (c) 2026 Regis TEDONE <syradev@proton.me>, Syradev
  *
  *  All rights reserved
  *

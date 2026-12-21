@@ -6,7 +6,7 @@
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  *
- * (c) 2023 Regis TEDONE <syradev@proton.me>, Syradev
+ * (c) 2026 Regis TEDONE <syradev@proton.me>, Syradev
  */
 
 
@@ -20,13 +20,11 @@ $EM_CONF[$_EXTKEY] = [
     'author_email' => 'syradev@proton.me',
     'author_company' => 'Syradev',
     'state' => 'stable',
-    'uploadfolder' => 0,
-    'clearCacheOnLoad' => 1,
-    'version' => '6.1.0',
+    'version' => '6.2.0',
     'constraints' => [
         'depends' => [
-            'php' => '8.0.0-8.2.99',
-            'typo3' => '11.5.0-12.4.99'
+            'php' => '8.1.0-8.3.99',
+            'typo3' => '12.4.0-12.4.99'
         ],
         'conflicts' => [],
         'suggests' => [],

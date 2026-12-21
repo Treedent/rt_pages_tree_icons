@@ -1,6 +1,5 @@
 [![Latest Stable Version](https://poser.pugx.org/syradev/rt_pages_tree_icons/v)](https://packagist.org/packages/syradev/rt_pages_tree_icons)
 [![TYPO3 12](https://img.shields.io/badge/TYPO3-12-orange.svg?logo=typo3)](https://get.typo3.org/version/12)
-[![TYPO3 11](https://img.shields.io/badge/TYPO3-11-orange.svg?logo=typo3)](https://get.typo3.org/version/11)
 [![PHP Version required](https://img.shields.io/packagist/dependency-v/syradev/rt_pages_tree_icons/php?logo=php&color=%237a86b8)](https://www.php.net/)
 [![Total Downloads](https://poser.pugx.org/syradev/rt_pages_tree_icons/downloads)](https://packagist.org/packages/syradev/rt_pages_tree_icons)
 [![Monthly Downloads](https://poser.pugx.org/syradev/rt_pages_tree_icons/d/monthly)](https://packagist.org/packages/syradev/rt_pages_tree_icons)
@@ -12,6 +11,7 @@
 * TYPO3 module to manage Pages treeview SVG icons.
 * You can also use the icons of this extension in your Fluid frontend or backend templates using the Icons usage helper submodule.
 * This extension comes with translations in French, English, German, Italian and Spanish.
+* Requires TYPO3 12.4 LTS (also ELTS) and PHP 8.1 to 8.3.
 * Available on [TER](https://extensions.typo3.org/extension/rt_pages_tree_icons) and [packagist](https://packagist.org/packages/syradev/rt_pages_tree_icons).
 * Documentation [Read online](https://docs.typo3.org/p/syradev/rt_pages_tree_icons/main/en-us/)
 
@@ -20,7 +20,16 @@
 
 ![Icons Usage Helper](https://github.com/Treedent/rt_pages_tree_icons/blob/master/Documentation/Images/BackendView2.jpg?raw=true)
 
+## What's new in 6.2
+* TYPO3 12.4 LTS only, rebuilt on the TYPO3 12 APIs (ES6 JavaScript modules, Content-Security-Policy, DataHandler with permission checks).
+* New application icons (Claude, Claude Code, Copilot, DeepSeek, Gemini, Grok, Kimi, Meta, Mistral, OpenCode, Perplexity, Qwen, Threads) and new symbols.
+* The name of the current page icon is shown under it in the module.
+* A page hidden in menu automatically gets the semi-transparent variant of its icon, whatever the way it is saved.
+* Page properties: the icon list shows each icon once (no hidden in menu or shortcut variants), at 32px, on a white background.
+
+See the [changelog](https://docs.typo3.org/p/syradev/rt_pages_tree_icons/main/en-us/Changelog/Index.html) for the complete list.
+
 ## Support and feature requests
 Use the [issues tracker](https://github.com/Treedent/rt_pages_tree_icons/issues) on GitHub for support questions and new feature requests or ideas concerning this extension.
 
-## Syradev © 2023
+## Syradev © 2026

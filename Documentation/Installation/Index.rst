@@ -14,6 +14,10 @@ Installation
 
        composer require syradev/rt_pages_tree_icons
 
+    Optionally, copy the avatar SVGs to /fileadmin/Avatars/::
+
+       vendor/bin/typo3 icons:avatarsinstall
+
 
 
 
@@ -28,4 +32,4 @@ Installation
 ..  attention::
    Are there any dependencies that need to be resolved?
 
-   This version requires TYPO3 V11LTS or TYPO3 V12LTS and PHP >= 8.0.0
+   This version requires TYPO3 V12LTS (12.4) and PHP 8.1 to 8.3.

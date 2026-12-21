@@ -6,6 +6,32 @@
 Changelog
 ===========
 
+- V6.2.0 for TYPO3 V12 only.
+    - TYPO3 V11 support removed, PHP 8.1 to 8.3.
+    - Security: page icons are changed through the DataHandler, with page and field permission checks.
+    - Security: the module shows no information about pages the user may not view.
+    - Security: the AJAX routes require access to the module.
+    - JavaScript migrated from RequireJS to ES6 modules, no inline script (Content-Security-Policy).
+    - Icons registered in Configuration/Icons.php.
+    - Login stylesheet generated in typo3temp/assets, random image host allowed in the backend Content-Security-Policy.
+    - Dark theme styles removed from the page tree and the module.
+    - Page properties: white background for the "Contains Plugin" icon list, also when the system is in dark mode.
+    - Page properties: the "Contains Plugin" icon list no longer shows the "-h" (hidden in menu) and "-s" (shortcut) variants, which stay in the select box; icons are shown at 32px.
+    - Module: the name of the current page icon is shown under it.
+    - Documentation: templates are overridden with TSconfig (TypoScript no longer applies to backend templates), new screenshots.
+    - The page icon follows "Page hidden in menu" on every save: "-h" variant when hidden (if it exists), plain icon when shown.
+    - Icon search accepts any character.
+    - Redirect after saving, "Apply to subpages" no longer loads the whole page tree.
+    - Avatars are no longer copied on activation: use the icons:avatarsinstall command.
+    - Module rendered with the TYPO3 V12 ModuleTemplate API (no module TypoScript any more).
+    - Files Initilisation correction for V12 legacy installation.
+    - Fixes with composer installation.
+    - Add 'composer exec typo3 icons:avatarsinstall' to copy avatars to fileadmin.
+    - Change random background image url.
+    - New application icons: Claude, Claude Code, Copilot, DeepSeek, Gemini, Grok, Kimi, Meta, Mistral, OpenCode, Perplexity, Qwen, Threads.
+    - New symbol icons: Checked, Christmas tree, Eye, Filter, Headphones, Hockey, Leaf, Orders, Printer, Quote, Ranking, Santa Claus, Shop, Timeline, Trophy.
+
+
 - V6.1.0 for TYPO3 V11 & V12.
     - Search for icons functionnality added.
     - More new icons added.

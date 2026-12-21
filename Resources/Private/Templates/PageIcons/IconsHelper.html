@@ -1,10 +1,15 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
-      xmlns:core="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
-      data-namespace-typo3-fluid="true" lang="en">
+<html
+    lang="en"
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:core="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    data-namespace-typo3-fluid="true">
 
-<f:layout name="iconHelper"/>
+<f:layout name="Module"/>
 
 <f:section name="Content">
+    <f:be.pageRenderer includeCssFiles="{0: '{f:uri.resource(path:\'Css/iconStyle.css\', extensionName:\'rt_pages_tree_icons\')}'}"
+                       includeJavaScriptModules="{0: '@syradev/rt-pages-tree-icons/iconHelper.js', 1: '@syradev/rt-pages-tree-icons/searchIcons.js'}"
+    />
     <div class="card">
         <div class="card-header" id="new-icon-container">
             <div class="card-icon">
@@ -71,9 +76,7 @@
         </div>
     </div>
 
-    <script>
-        const spinner = `<div class="widget-waiting"><core:icon identifier="spinner-circle" size="large"/></div>`;
-    </script>
+    <template id="rt-spinner"><div class="widget-waiting"><core:icon identifier="spinner-circle" size="large"/></div></template>
 </f:section>
 
 </html>

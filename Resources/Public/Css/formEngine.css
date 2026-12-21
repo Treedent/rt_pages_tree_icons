@@ -1,0 +1,24 @@
+/*
+ * Page properties > Behaviour > Use as Container > Contains Plugin:
+ * the icon list of the "module" field keeps a white background, also when the
+ * operating system is in dark mode (TYPO3 v12 backend.css switches the component
+ * colours with prefers-color-scheme: dark). Most page icons are dark and are
+ * drawn for a light background.
+ */
+.formengine-field-item:has(select[name^="data[pages]"][name$="[module]"]) .form-wizard-icon-list {
+    color-scheme: light;
+    --typo3-component-color: var(--typo3-light-color);
+    --typo3-component-bg: #fff;
+    --typo3-component-border-color: var(--typo3-light-border-color);
+    --typo3-list-item-hover-color: var(--typo3-light-hover-color);
+    --typo3-list-item-hover-bg: var(--typo3-light-hover-bg);
+    --typo3-list-item-hover-border-color: var(--typo3-light-hover-border-color);
+    --typo3-list-item-focus-color: var(--typo3-light-focus-color);
+    --typo3-list-item-focus-bg: var(--typo3-light-focus-bg);
+    --typo3-list-item-focus-border-color: var(--typo3-light-focus-border-color);
+    --typo3-list-item-active-color: var(--typo3-light-active-color);
+    --typo3-list-item-active-bg: var(--typo3-light-active-bg);
+    --typo3-list-item-active-border-color: var(--typo3-light-active-border-color);
+    color: #000;
+    background: #fff;
+}

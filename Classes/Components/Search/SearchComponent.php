@@ -4,7 +4,7 @@
  *
  *  Copyright notice
  *
- *  (c) 2023 Regis TEDONE <syradev@proton.me>, Syradev
+ *  (c) 2026 Regis TEDONE <syradev@proton.me>, Syradev
  *
  *  All rights reserved
  *
@@ -48,7 +48,7 @@ class SearchComponent extends AbstractButton
     public function render():string
     {
         return '<div class="input-group input-group-sm form-control-clearable">
-            <input type="search" class="form-control t3js-clearable" id="search-words" placeholder="' . $this->getTitle() . '" aria-describedby="btn-search" spellcheck="false">
+            <input type="search" class="form-control t3js-clearable" id="search-words" placeholder="' . htmlspecialchars($this->getTitle()) . '" aria-describedby="btn-search" spellcheck="false">
             <button class="btn btn-outline-dark" type="button" id="btn-search">
                 ' . $this->getIcon()->render() . '
             </button>
@@ -63,14 +63,15 @@ class SearchComponent extends AbstractButton
      */
     public function isValid(): bool
     {
+        $validation = false;
         if (
-            trim($this->getTitle()) !== ''
-            && $this->getType() === self::class
+            $this->getType() === self::class
             && $this->getIcon() !== null
+            && trim($this->getTitle()) !== ''
         ) {
-            return true;
+            $validation = true;
         }
-        return false;
+        return $validation;
     }
 
     /**
@@ -78,7 +79,7 @@ class SearchComponent extends AbstractButton
      *
      * @return string
      */
-    public function __toString()
+    public function __toString(): string
     {
         return $this->render();
     }

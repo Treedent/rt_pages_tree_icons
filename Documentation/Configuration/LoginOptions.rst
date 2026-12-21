@@ -8,7 +8,7 @@ Login Options
 
 You can adust backend login interface appearance by configuring the global extension.
 
-- In TYPO3 V11 or V12  : Admin Tools > Settings module > Configure extension > rt_pages_tree_icons.
+- Admin Tools > Settings module > Configure extension > rt_pages_tree_icons.
 
 ..  figure:: /Images/SettingsConfiguratioLoginOptions.jpg
     :class: with-shadow
@@ -35,7 +35,14 @@ With this configuration, you can:
 - Enable use of random images from external URL
    - backLoginRandomImage [boolean]
 - Change the Random image URL with your own
-   - randomIMageUrl [https://source.unsplash.com/random]
+   - randomImageUrl [https://picsum.photos/1440/900/]
+
+The login stylesheet is generated from these settings into
+**public/typo3temp/assets/css/rt_pages_tree_icons/**, under a new file name whenever they change.
+
+When the random image is enabled, the host of randomImageUrl and its subdomains are allowed as image
+sources in the backend Content-Security-Policy (Configuration/ContentSecurityPolicies.php).
+Flush the caches after changing randomImageUrl.
 
 |
 |
@@ -45,8 +52,7 @@ With this configuration, you can:
     Adjust backend login interface appearance::
 
        <?php
-       // TYPO3 V11: typo3conf/LocalConfiguration.php
-       // TYPO3 V12: config/system/settings.php
+       // config/system/settings.php
 
        return [
           'EXTENSIONS' => [
@@ -57,7 +63,7 @@ With this configuration, you can:
              'backLoginFormOpacity' => '0.5',
              'backLoginFormTransparent' => '1',
              'backLoginRandomImage' => '1',
-             'randomImageUrl' => 'https://source.unsplash.com/random',
+             'randomImageUrl' => 'https://picsum.photos/1440/900/',
             ],
          ],
       ];

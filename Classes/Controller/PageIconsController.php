@@ -1,10 +1,14 @@
 <?php
 
+/** @noinspection PhpDeprecationInspection */
+
+/** @noinspection DuplicatedCode */
+
 /***************************************************************
  *
  *  Copyright notice
  *
- *  (c) 2023 Regis TEDONE <syradev@proton.me>, Syradev
+ *  (c) 2026 Regis TEDONE <syradev@proton.me>, Syradev
  *
  *  All rights reserved
  *
@@ -29,29 +33,30 @@ declare(strict_types=1);
 
 namespace Syradev\RtPagesTreeIcons\Controller;
 
-use PDO;
 use Psr\Http\Message\ResponseInterface;
-use Syradev\RtPagesTreeIcons\Components\Search\SearchBar;
+use Syradev\RtPagesTreeIcons\Components\Search\SearchComponent;
+use Syradev\RtPagesTreeIcons\Utility\DefaultPageIcon;
 use TYPO3\CMS\Backend\Routing\Exception\RouteNotFoundException;
 use TYPO3\CMS\Backend\Routing\UriBuilder;
 use TYPO3\CMS\Backend\Template\Components\ButtonBar;
 use TYPO3\CMS\Backend\Template\ModuleTemplate;
 use TYPO3\CMS\Backend\Template\ModuleTemplateFactory;
-use TYPO3\CMS\Backend\Tree\Repository\PageTreeRepository;
 use TYPO3\CMS\Backend\Utility\BackendUtility;
 use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
+use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Database\Query\Restriction\DeletedRestriction;
+use TYPO3\CMS\Core\Database\Query\Restriction\WorkspaceRestriction;
 use TYPO3\CMS\Core\DataHandling\DataHandler;
-use TYPO3\CMS\Core\Error\Exception;
+use TYPO3\CMS\Core\Http\RedirectResponse;
 use TYPO3\CMS\Core\Imaging\Icon;
 use TYPO3\CMS\Core\Imaging\IconFactory;
-use TYPO3\CMS\Core\Information\Typo3Version;
 use TYPO3\CMS\Core\Localization\LanguageService;
 use TYPO3\CMS\Core\Package\Exception as T3Exception;
+use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
 use TYPO3\CMS\Core\Type\Bitmask\Permission;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
-use TYPO3\CMS\Extbase\Http\ForwardResponse;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 
@@ -92,6 +97,7 @@ final class PageIconsController extends ActionController
      *
      * @return ResponseInterface display
      * @throws T3Exception
+     * @noinspection PhpUnused
      */
     public function listAction(): ResponseInterface
     {
@@ -101,8 +107,15 @@ final class PageIconsController extends ActionController
             $version = substr($version, 1);
         }
         $pageId = 0;
-        if (GeneralUtility::_GET('id') !== null) {
-            $pageId = (int)GeneralUtility::_GET('id');
+        if (isset($this->request->getQueryParams()['id']) && $this->request->getQueryParams()['id'] !== null) {
+            $pageId = (int)$this->request->getQueryParams()['id'];
+        }
+        $perms_clause = $this->getBackendUser()->getPagePermsClause(Permission::PAGE_SHOW);
+        $pageAcess = $pageId > 0 ? (BackendUtility::readPageAccess($pageId, $perms_clause) ?: []) : [];
+        if ($pageId > 0 && $pageAcess === []) {
+            // No read access (or no such page): show nothing about it
+            $this->addErrorMessage('error.pageNoAccess');
+            $pageId = 0;
         }
         $page0 = $pageId === 0;
 
@@ -112,39 +125,27 @@ final class PageIconsController extends ActionController
             // Get page information
             $pageInfos = $this->getPageInfos($pageId);
 
-            // Get page type label
-            $frontendLangFile = 'LLL:EXT:frontend/Resources/Private/Language/locallang_tca.xlf';
-            $coreLangFile = 'LLL:EXT:core/Resources/Private/Language/locallang_tca.xlf';
-            $pageInfos['pageTypeLabel'] = match ($pageInfos['doktype']) {
-                3 => $frontendLangFile . ':pages.doktype.I.8',
-                4 => $frontendLangFile . ':pages.doktype.I.2',
-                6 => $frontendLangFile . ':pages.doktype.I.4',
-                7 => $frontendLangFile . ':pages.doktype.I.5',
-                199 => $frontendLangFile . ':pages.doktype.I.7',
-                254 => $coreLangFile . ':doktype.I.1',
-                255 => $coreLangFile . ':doktype.I.2',
-                default => $coreLangFile . ':doktype.I.0',
-            };
+            // Get page type label from the TCA (also covers page types of other extensions)
+            $pageInfos['pageTypeLabel'] = BackendUtility::getLabelFromItemlist('pages', 'doktype', (string)$pageInfos['doktype'])
+                ?: 'LLL:EXT:core/Resources/Private/Language/locallang_tca.xlf:doktype.I.0';
 
             // Get page real icon name
-            if (empty($pageInfos['module'])) {
-                // Get page default icon
-                $pageInfos['pageIcon'] = $GLOBALS['TCA']['pages']['ctrl']['typeicon_classes'][$pageInfos['doktype']];
-                if ($pageInfos['nav_hide']) {
-                    $pageInfos['pageIcon'] = $GLOBALS['TCA']['pages']['ctrl']['typeicon_classes'][$pageInfos['doktype'] . '-hideinmenu'];
-                }
-                if ($pageInfos['is_siteroot']) {
-                    $pageInfos['pageIcon'] = $GLOBALS['TCA']['pages']['ctrl']['typeicon_classes'][$pageInfos['doktype'] . '-root'];
-                }
-            } else {
-                $pageInfos['pageIcon'] = $this->getPageIcon($pageInfos['module']);
+            $pageInfos['pageIcon'] = $pageInfos['module'] !== '' ? $this->getPageIcon($pageInfos['module']) : '';
+            if ($pageInfos['pageIcon'] === '') {
+                // Default icon of the page type
+                $pageInfos['pageIcon'] = DefaultPageIcon::identifier($pageInfos['doktype'], $pageInfos['nav_hide'], $pageInfos['is_siteroot']);
+            }
+            // Name of the icon, shown under it
+            $pageInfos['pageIconLabel'] = $pageInfos['module'] !== '' ? $this->getPageIconLabel($pageInfos['module']) : '';
+            if ($pageInfos['pageIconLabel'] === '') {
+                $pageInfos['pageIconLabel'] = (string)LocalizationUtility::translate('defaultPageType', 'rt_pages_tree_icons');
             }
 
             $searchWarningTitle = LocalizationUtility::translate('actionmenu.list', 'rt_pages_tree_icons');
             $searchWarningMessage = LocalizationUtility::translate('search.warning', 'rt_pages_tree_icons');
 
             // Send page infos to view
-            $this->view->assignMultiple([
+            $this->moduleTemplate->assignMultiple([
                 'version' => $version,
                 'pageId' => $pageId,
                 'page0' => false,
@@ -154,42 +155,39 @@ final class PageIconsController extends ActionController
             ]);
 
         } else {
-            $this->view->assignMultiple([
+            $this->moduleTemplate->assignMultiple([
                 'version' => $version,
                 'page0' => true
             ]);
         }
 
-        $perms_clause = $this->getBackendUser()->getPagePermsClause(Permission::PAGE_SHOW);
-        $pageAcess = BackendUtility::readPageAccess($pageId, $perms_clause) ?: [];
         if ($pageAcess !== []) {
             $this->moduleTemplate->getDocHeaderComponent()->setMetaInformation($pageAcess);
         }
 
         $moduleTitle = LocalizationUtility::translate('module_title', 'rt_pages_tree_icons') . ' V' . $version;
         $this->moduleTemplate->setTitle($moduleTitle);
-        $this->moduleTemplate->setContent($this->view->render());
-        return $this->htmlResponse($this->moduleTemplate->renderContent());
+        return $this->renderModule('PageIcons/List');
     }
 
     /**
      * Utils: get Page Information
-     * @param $pageId
+     * @param int $pageId
      * @return array
      */
-    private function getPageInfos($pageId): array
+    private function getPageInfos(int $pageId): array
     {
-        $pageInfos = [];
-        $dhc = GeneralUtility::makeInstance(DataHandler::class);
-        $pageInfos['module'] = $dhc->pageInfo($pageId, 'module');
-        $pageInfos['title'] = $dhc->pageInfo($pageId, 'title');
-        $pageInfos['doktype'] = (int)$dhc->pageInfo($pageId, 'doktype');
-        $pageInfos['nav_hide'] = $dhc->pageInfo($pageId, 'nav_hide') === 1;
-        $pageInfos['hidden'] = $dhc->pageInfo($pageId, 'hidden') === 1;
-        $pageInfos['limited'] = $dhc->pageInfo($pageId, 'starttime') > 0 || $dhc->pageInfo($pageId, 'endtime') > 0;
-        $pageInfos['fe_group'] = $dhc->pageInfo($pageId, 'fe_group');
-        $pageInfos['is_siteroot'] = $dhc->pageInfo($pageId, 'is_siteroot') === 1;
-        return $pageInfos;
+        $page = BackendUtility::getRecord('pages', $pageId) ?? [];
+        return [
+            'module' => (string)($page['module'] ?? ''),
+            'title' => (string)($page['title'] ?? ''),
+            'doktype' => (int)($page['doktype'] ?? 0),
+            'nav_hide' => (int)($page['nav_hide'] ?? 0) === 1,
+            'hidden' => (int)($page['hidden'] ?? 0) === 1,
+            'limited' => (int)($page['starttime'] ?? 0) > 0 || (int)($page['endtime'] ?? 0) > 0,
+            'fe_group' => (string)($page['fe_group'] ?? ''),
+            'is_siteroot' => (int)($page['is_siteroot'] ?? 0) === 1,
+        ];
     }
 
     /**
@@ -200,14 +198,26 @@ final class PageIconsController extends ActionController
     private function getPageIcon(string $module): string
     {
         $pageIcon = '';
-        foreach ($GLOBALS['TCA']['pages']['columns']['module']['config']['items'] as $declared_icons) {
-            $declared_icons = array_values($declared_icons);
-            if ($declared_icons[1] === $module) {
-                $pageIcon = $declared_icons[2];
+        foreach ($GLOBALS['TCA']['pages']['columns']['module']['config']['items'] ?? [] as $item) {
+            if ((string)($item['value'] ?? '') === $module) {
+                $pageIcon = (string)($item['icon'] ?? '');
                 break;
             }
         }
         return $pageIcon;
+    }
+
+    /**
+     * Translated label of the icon declared for a "module" value ('' if the value is not declared)
+     */
+    private function getPageIconLabel(string $module): string
+    {
+        foreach ($GLOBALS['TCA']['pages']['columns']['module']['config']['items'] ?? [] as $item) {
+            if ((string)($item['value'] ?? '') === $module) {
+                return $this->getLanguageService()->sL((string)($item['label'] ?? ''));
+            }
+        }
+        return '';
     }
 
     /**
@@ -223,21 +233,15 @@ final class PageIconsController extends ActionController
      * action icons helper
      *
      * @return ResponseInterface display
+     * @noinspection PhpUnused
      */
     public function iconsHelperAction(): ResponseInterface
     {
-        $majorVersion = GeneralUtility::makeInstance(Typo3Version::class)->getMajorVersion();
-        $iconSizes = [];
-        if ($majorVersion === 11) {
-            $iconSizes = ['overlay' => 'Overlay - 1em', 'small' => 'Small - 16px', 'default' => 'Default - 32px', 'large' => 'Large - 48px'];
-        }
-        if ($majorVersion === 12) {
-            $iconSizes = ['default' => 'Default - 1em', 'small' => 'Small - 16px', 'medium' => 'Medium - 32px', 'large' => 'Large - 48px', 'mega' => 'Mega - 64px'];
-        }
+        $iconSizes = ['default' => 'Default - 1em', 'small' => 'Small - 16px', 'medium' => 'Medium - 32px', 'large' => 'Large - 48px', 'mega' => 'Mega - 64px'];
         $moduleTitle = $copySuccessTitle = $searchWarningTitle = LocalizationUtility::translate('actionmenu.iconsHelper', 'rt_pages_tree_icons');
         $copySuccessMessage = LocalizationUtility::translate('copy.success', 'rt_pages_tree_icons');
         $searchWarningMessage = LocalizationUtility::translate('search.warning', 'rt_pages_tree_icons');
-        $this->view->assignMultiple([
+        $this->moduleTemplate->assignMultiple([
             'iconSizes' => $iconSizes,
             'copySuccessTitle' => $copySuccessTitle,
             'copySuccessMessage' => $copySuccessMessage,
@@ -245,90 +249,192 @@ final class PageIconsController extends ActionController
             'searchWarningMessage' => $searchWarningMessage
         ]);
         $this->moduleTemplate->setTitle($moduleTitle);
-        $this->moduleTemplate->setContent($this->view->render());
-        return $this->htmlResponse($this->moduleTemplate->renderContent());
+        return $this->renderModule('PageIcons/IconsHelper');
+    }
+
+    /**
+     * Renders a template of Resources/Private/Templates/ with the Core "Module" layout
+     * (ModuleTemplate API of TYPO3 v12), showing the Extbase flash messages of this module.
+     * See https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/12.0/Feature-96730-SimplifiedExtbackendModuleTemplateAPI.html
+     */
+    private function renderModule(string $templateName): ResponseInterface
+    {
+        $this->moduleTemplate->setFlashMessageQueue($this->getFlashMessageQueue());
+        return $this->moduleTemplate->renderResponse($templateName);
     }
 
     /**
      * Action: change Page Icon
-     * @return ForwardResponse
-     * @throws Exception
+     * @return ResponseInterface redirect to the list view (POST, then redirect, then GET)
+     * @noinspection PhpUnused
      */
-    public function changePageIconAction(): ForwardResponse
+    public function changePageIconAction(): ResponseInterface
     {
+        $postVars = (array)$this->request->getParsedBody();
+        $pageId = (int)($postVars['pageId'] ?? 0);
+        $newIcon = (string)($postVars['newIcon'] ?? '');
 
-        //Retrieve vars
-        $postVars = $this->request->getParsedBody();
-        extract($postVars);
-        /** @var $newIcon */
-        /** @var $pageId */
-
-        // Get page information
-        $pageInfos = $this->getPageInfos($pageId);
-        // Force Shortcut Icon on certain icons
-        if (($pageInfos['doktype'] === 4 && str_starts_with($newIcon, 'page')) || ($pageInfos['doktype'] === 4 && str_starts_with($newIcon, 'rpage')) || ($pageInfos['doktype'] === 4 && str_starts_with($newIcon, 'symbearth'))) {
-            $newIcon .= '-s';
+        if ($pageId > 0 && $this->isAllowedIcon($newIcon)) {
+            $this->updatePagesIcon([$pageId], $newIcon);
+        } else {
+            $this->addErrorMessage('error.invalidIcon');
         }
-        // Force Hidden in menu Icon
-        if ($pageInfos['nav_hide']) {
-            $newIcon .= '-h';
-        }
-
-        //Update page icon in database
-        $pagesQueryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)->getQueryBuilderForTable('pages');
-        $page_update = $pagesQueryBuilder
-            ->update('pages')
-            ->where($pagesQueryBuilder->expr()->eq('uid', $pagesQueryBuilder->createNamedParameter($pageId, PDO::PARAM_INT)))
-            ->set('tstamp', time())
-            ->set('module', $newIcon)
-            ->executeStatement();
-
-
-        //Reload the page tree
-        if ($page_update) {
-            BackendUtility::setUpdateSignal('updatePageTree');
-        }
-        return new ForwardResponse('list');
+        return $this->redirectToList($pageId);
     }
 
     /**
      * Action: change Subpages Icons
-     * @return ForwardResponse
-     * @throws Exception
+     * @return ResponseInterface redirect to the list view (POST, then redirect, then GET)
+     * @noinspection PhpUnused
      */
-    public function changeSubpagesIconsAction(): ForwardResponse
+    public function changeSubpagesIconsAction(): ResponseInterface
     {
+        $postVars = (array)$this->request->getParsedBody();
+        $newSubIcon = (string)($postVars['newSubIcon'] ?? '');
+        $pagePid = (int)($postVars['pagePid'] ?? 0);
 
-        //Retrieve vars
-        $postVars = $this->request->getParsedBody();
-        $newSubIcon = (string)$postVars['newSubIcon'];
-        $pagePid = (int)$postVars['pagePid'];
+        if ($pagePid > 0 && $this->isAllowedIcon($newSubIcon)) {
+            $this->updatePagesIcon($this->getSubpages($pagePid), $newSubIcon);
+        } else {
+            $this->addErrorMessage('error.invalidIcon');
+        }
+        return $this->redirectToList($pagePid);
+    }
 
-        $subPages = $this->getSubpages($pagePid);
-        $pagesQueryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)->getQueryBuilderForTable('pages');
-        foreach ($subPages as $subPageId) {
-            $module = $newSubIcon;
-            $pageInfos = $this->getPageInfos($subPageId);
-            // Force certain Shortcut Icon
-            if (($pageInfos['doktype'] === 4 && str_starts_with($module, 'page')) || ($pageInfos['doktype'] === 4 && str_starts_with($module, 'rpage')) || ($pageInfos['doktype'] === 4 && str_starts_with($module, 'symbearth'))) {
+    private function redirectToList(int $pageId): ResponseInterface
+    {
+        $uri = (string)GeneralUtility::makeInstance(UriBuilder::class)
+            ->buildUriFromRoute('web_RtPagesTreeIconsRtptim1', ['id' => $pageId]);
+        return new RedirectResponse($uri, 303);
+    }
+
+    /**
+     * Sets the icon of the given pages through the DataHandler, so page permissions,
+     * the "module" field access, history and cache clearing are handled by the Core.
+     * Pages the user may not edit are skipped and reported.
+     * @param int[] $pageIds
+     * @param string $icon icon value declared in the "module" TCA items ('' = default page type icon)
+     */
+    private function updatePagesIcon(array $pageIds, string $icon): void
+    {
+        $data = [];
+        $skipped = 0;
+        foreach ($pageIds as $pageId) {
+            $pageId = (int)$pageId;
+            if (!$this->canEditPageIcon($pageId)) {
+                $skipped++;
+                continue;
+            }
+            $pageInfos = $this->getPageInfos($pageId);
+            $module = $icon;
+            // Force Shortcut Icon on certain icons
+            if ($module !== '' && $pageInfos['doktype'] === 4
+                && (str_starts_with($module, 'page') || str_starts_with($module, 'rpage') || str_starts_with($module, 'symbearth'))
+            ) {
                 $module .= '-s';
             }
-            // Force Hidden in menu Icon
-            if ($pageInfos['nav_hide']) {
+            // Force Hidden in menu Icon if exists
+            if ($module !== '' && $pageInfos['nav_hide'] && $this->getIconHiddenMenuState($module)) {
                 $module .= '-h';
             }
-
-            //Update page icon in database
-            $page_update = $pagesQueryBuilder
-                ->update('pages')
-                ->where($pagesQueryBuilder->expr()->eq('uid', $pagesQueryBuilder->createNamedParameter($subPageId, PDO::PARAM_INT)))
-                ->set('tstamp', time())
-                ->set('module', $module)
-                ->executeStatement();
+            $data['pages'][$pageId]['module'] = $module;
         }
-        //Reload the page tree
-        BackendUtility::setUpdateSignal('updatePageTree');
-        return new ForwardResponse('list');
+
+        if ($data !== []) {
+            $dataHandler = GeneralUtility::makeInstance(DataHandler::class);
+            $dataHandler->start($data, []);
+            $dataHandler->process_datamap();
+            if ($dataHandler->errorLog !== []) {
+                $this->addFlashMessage(implode(LF, $dataHandler->errorLog), '', ContextualFeedbackSeverity::ERROR);
+            } else {
+                BackendUtility::setUpdateSignal('updatePageTree');
+            }
+        }
+        if ($skipped > 0) {
+            $this->addErrorMessage('error.noAccess');
+        }
+    }
+
+    /**
+     * Whether the current user may edit the page and its "module" field
+     */
+    private function canEditPageIcon(int $pageId): bool
+    {
+        $page = BackendUtility::getRecord('pages', $pageId);
+        if ($page === null) {
+            return false;
+        }
+        $backendUser = $this->getBackendUser();
+        return $backendUser->doesUserHaveAccess($page, Permission::PAGE_EDIT)
+            && ($backendUser->isAdmin() || $backendUser->check('non_exclude_fields', 'pages:module'));
+    }
+
+    /**
+     * Whether the icon value is declared in the "module" TCA items ('' resets to the default icon)
+     */
+    private function isAllowedIcon(string $icon): bool
+    {
+        if ($icon === '') {
+            return true;
+        }
+        foreach ($GLOBALS['TCA']['pages']['columns']['module']['config']['items'] ?? [] as $item) {
+            if ((string)($item['value'] ?? '') === $icon) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private function addErrorMessage(string $key): void
+    {
+        $this->addFlashMessage(
+            (string)LocalizationUtility::translate($key, 'rt_pages_tree_icons'),
+            '',
+            ContextualFeedbackSeverity::ERROR
+        );
+    }
+
+    /**
+     * Find if an icon has a hide menu state
+     * @param string $newIcon
+     * @return bool
+     */
+    protected function getIconHiddenMenuState(string $newIcon): bool
+    {
+        foreach ($GLOBALS['TCA']['pages']['columns']['module']['config']['items'] as $declared_icons) {
+            if ((string)($declared_icons['value'] ?? '') === $newIcon . '-h') {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Utils: uids of the direct subpages of a page (default language, live, not deleted)
+     * @param int $pagePid parent page uid
+     * @param int $limit maximum number of uids, 0 for all
+     * @return int[]
+     */
+    private function getSubpages(int $pagePid, int $limit = 0): array
+    {
+        // Direct children only (default language), without loading the whole subtree
+        $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)->getQueryBuilderForTable('pages');
+        $queryBuilder->getRestrictions()
+            ->removeAll()
+            ->add(GeneralUtility::makeInstance(DeletedRestriction::class))
+            ->add(GeneralUtility::makeInstance(WorkspaceRestriction::class, 0));
+        $queryBuilder
+            ->select('uid')
+            ->from('pages')
+            ->where(
+                $queryBuilder->expr()->eq('pid', $queryBuilder->createNamedParameter($pagePid, Connection::PARAM_INT)),
+                $queryBuilder->expr()->eq('sys_language_uid', $queryBuilder->createNamedParameter(0, Connection::PARAM_INT))
+            )
+            ->orderBy('sorting');
+        if ($limit > 0) {
+            $queryBuilder->setMaxResults($limit);
+        }
+        return array_map('intval', $queryBuilder->executeQuery()->fetchFirstColumn());
     }
 
     /**
@@ -336,6 +442,7 @@ final class PageIconsController extends ActionController
      * @return void
      * @throws RouteNotFoundException
      * @throws T3Exception
+     * @noinspection PhpUnused
      */
     protected function initializeListAction(): void
     {
@@ -354,7 +461,7 @@ final class PageIconsController extends ActionController
         $menu->setIdentifier('actionmenu');
 
         $menuItems = ['list', 'iconsHelper'];
-        foreach ($menuItems as $key => $action) {
+        foreach ($menuItems as $action) {
             $uri = $this->uriBuilder->reset()->uriFor($action, [], 'PageIcons');
             $isActive = $this->request->getControllerActionName() === $action;
             $title = LocalizationUtility::translate('actionmenu.' . $action, 'rt_pages_tree_icons');
@@ -376,10 +483,13 @@ final class PageIconsController extends ActionController
     {
         $buttonBar = $this->moduleTemplate->getDocHeaderComponent()->getButtonBar();
         $uriBuilder = GeneralUtility::makeInstance(UriBuilder::class);
-        $pageId = 0;
-        if (GeneralUtility::_GET('id') !== null) {
-            $pageId = (int)GeneralUtility::_GET('id');
+        $pageId = (int)($this->request->getQueryParams()['id'] ?? 0);
+        $permsClause = $this->getBackendUser()->getPagePermsClause(Permission::PAGE_SHOW);
+        if ($pageId > 0 && !BackendUtility::readPageAccess($pageId, $permsClause)) {
+            // No buttons acting on a page the user may not see
+            $pageId = 0;
         }
+
         $moduleTitle = LocalizationUtility::translate('module_title', 'rt_pages_tree_icons');
         $version = ExtensionManagementUtility::getExtensionVersion('rt_pages_tree_icons');
         if (str_starts_with($version, 'v')) {
@@ -402,7 +512,7 @@ final class PageIconsController extends ActionController
             $saveButtonDropdown->addItem($saveButton);
 
             // Apply on subpages
-            if (!empty($this->getSubpages($pageId))) {
+            if ($this->getSubpages($pageId, 1) !== []) {
                 $saveSubTitle = LocalizationUtility::translate('apply_subpages', 'rt_pages_tree_icons');
                 $saveSubButton = $buttonBar->makeInputButton()
                     ->setForm('setSubpagesIconsForm')
@@ -412,16 +522,15 @@ final class PageIconsController extends ActionController
                     ->setIcon($this->iconFactory->getIcon('actions-arrow-right-down-alt', Icon::SIZE_SMALL))
                     ->setTitle($saveSubTitle);
                 $saveButtonDropdown->addItem($saveSubButton);
-                $buttonBar->addButton($saveButtonDropdown, ButtonBar::BUTTON_POSITION_LEFT, 1);
+                $buttonBar->addButton($saveButtonDropdown);
             } else {
-                $buttonBar->addButton($saveButton, ButtonBar::BUTTON_POSITION_LEFT, 1);
+                $buttonBar->addButton($saveButton);
             }
 
             // Search bar
-            $specialButtonBar = GeneralUtility::makeInstance(SearchBar::class);
             $searchIcon = $this->iconFactory->getIcon('actions-search', Icon::SIZE_SMALL);
             $searchTitle = LocalizationUtility::translate('search.icon', 'rt_pages_tree_icons');
-            $searchBar = $specialButtonBar->makeSearchBar()
+            $searchBar = GeneralUtility::makeInstance(SearchComponent::class)
                 ->setTitle($searchTitle)
                 ->setIcon($searchIcon);
             $buttonBar->addButton($searchBar, ButtonBar::BUTTON_POSITION_LEFT, 2);
@@ -464,39 +573,10 @@ final class PageIconsController extends ActionController
         $buttonBar->addButton($reloadButton, ButtonBar::BUTTON_POSITION_RIGHT, 4);
 
         // Shortcut button
-        $majorVersion = GeneralUtility::makeInstance(Typo3Version::class)->getMajorVersion();
-        $shortcutButton = $buttonBar->makeShortcutButton();
-        if ($majorVersion === 11) {
-            $shortcutButton->setRouteIdentifier('web_RtPagesTreeIconsRtptim1')
-                ->setDisplayName($moduleTitle)
-                ->setArguments([
-                    'tx_rtpagestreeicons_web_rtpagestreeiconsrtptim1' => [
-                        'action' => 'list',
-                        'controller' => 'PageIcons'
-                    ],
-                ]);
-        }
-        if ($majorVersion === 12) {
-            $shortcutButton->setRouteIdentifier('web_RtPagesTreeIconsRtptim1.PageIcons_list')
-                ->setDisplayName($moduleTitle);
-        }
+        $shortcutButton = $buttonBar->makeShortcutButton()
+            ->setRouteIdentifier('web_RtPagesTreeIconsRtptim1.PageIcons_list')
+            ->setDisplayName($moduleTitle);
         $buttonBar->addButton($shortcutButton, ButtonBar::BUTTON_POSITION_RIGHT, 5);
-    }
-
-    /**
-     * Utils: get array of a page subpages ids
-     * @param $pagePid
-     * @return array
-     */
-    private function getSubpages($pagePid): array
-    {
-        $ptr = GeneralUtility::makeInstance(PageTreeRepository::class);
-        $subpages = $ptr->getTree($pagePid)['_children'];
-        $subpagesIds = [];
-        foreach ($subpages as $subpage) {
-            $subpagesIds[] = $subpage['uid'];
-        }
-        return ($subpagesIds);
     }
 
     /**
@@ -512,6 +592,7 @@ final class PageIconsController extends ActionController
      * Initialize Icons Helper Action
      * @return void
      * @throws T3Exception
+     * @noinspection PhpUnused
      */
     protected function initializeIconsHelperAction(): void
     {
@@ -535,13 +616,12 @@ final class PageIconsController extends ActionController
         }
 
         // Search bar
-        $specialButtonBar = GeneralUtility::makeInstance(SearchBar::class);
         $searchIcon = $this->iconFactory->getIcon('actions-search', Icon::SIZE_SMALL);
         $searchTitle = LocalizationUtility::translate('search.icon', 'rt_pages_tree_icons');
-        $searchBar = $specialButtonBar->makeSearchBar()
+        $searchBar = GeneralUtility::makeInstance(SearchComponent::class)
             ->setTitle($searchTitle)
             ->setIcon($searchIcon);
-        $buttonBar->addButton($searchBar, ButtonBar::BUTTON_POSITION_LEFT, 1);
+        $buttonBar->addButton($searchBar);
 
         // Module infos fake button
         $infosLabel = $moduleTitle . ' - V' . $version . ' - SYRADEV © ' . date('Y');
@@ -565,22 +645,9 @@ final class PageIconsController extends ActionController
         $buttonBar->addButton($reloadButton, ButtonBar::BUTTON_POSITION_RIGHT, 3);
 
         // Shortcut button
-        $majorVersion = GeneralUtility::makeInstance(Typo3Version::class)->getMajorVersion();
-        $shortcutButton = $buttonBar->makeShortcutButton();
-        if ($majorVersion === 11) {
-            $shortcutButton->setRouteIdentifier('web_RtPagesTreeIconsRtptim1')
-                ->setDisplayName($moduleTitle)
-                ->setArguments([
-                    'tx_rtpagestreeicons_web_rtpagestreeiconsrtptim1' => [
-                        'action' => 'iconsHelper',
-                        'controller' => 'PageIcons'
-                    ],
-                ]);
-        }
-        if ($majorVersion === 12) {
-            $shortcutButton->setRouteIdentifier('web_RtPagesTreeIconsRtptim1.PageIcons_iconsHelper')
-                ->setDisplayName($moduleTitle);
-        }
+        $shortcutButton = $buttonBar->makeShortcutButton()
+            ->setRouteIdentifier('web_RtPagesTreeIconsRtptim1.PageIcons_iconsHelper')
+            ->setDisplayName($moduleTitle);
         $buttonBar->addButton($shortcutButton, ButtonBar::BUTTON_POSITION_RIGHT, 4);
     }
 }

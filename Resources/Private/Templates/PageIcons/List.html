@@ -1,10 +1,26 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
-      xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
-      data-namespace-typo3-fluid="true" lang="en">
+<html
+    lang="en"
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
+    data-namespace-typo3-fluid="true">
 
-<f:layout name="IconChooser"/>
+<f:layout name="Module"/>
 
 <f:section name="Content">
+    <f:be.pageRenderer includeCssFiles="{0: '{f:uri.resource(path:\'Css/iconStyle.css\', extensionName:\'rt_pages_tree_icons\')}'}"
+                       includeJavaScriptModules="{0: '@syradev/rt-pages-tree-icons/iconChooser.js', 1: '@syradev/rt-pages-tree-icons/searchIcons.js'}"
+    />
+    <f:if condition="{page0}">
+        <f:then>
+            <f:render section="NoPage" arguments="{_all}"/>
+        </f:then>
+        <f:else>
+            <f:render section="Page" arguments="{_all}"/>
+        </f:else>
+    </f:if>
+</f:section>
+
+<f:section name="Page">
     <div>
         <f:form id="setPageIconForm" method="post" action="changePageIcon" controller="PageIcons"
                 enctype="multipart/form-data">
@@ -26,7 +42,7 @@
 
     <div class="callout callout-warning">
         <div class="media">
-            <div class="media-left">
+            <div class="media-left rticon-figure">
                 <div class="rticon-markups">
                     <core:icon identifier="{pageInfos.pageIcon}" size="large"/>
                     <f:if condition="{pageInfos.hidden}">
@@ -55,6 +71,7 @@
                         </f:else>
                     </f:if>
                 </div>
+                <small class="rticon-label">{pageInfos.pageIconLabel}</small>
             </div>
             <div class="media-body">
                 <h1 class="callout-title">
@@ -92,12 +109,10 @@
             <core:icon identifier="spinner-circle" size="large"/>
         </div>
     </div>
-    <script>
-        const spinner = `<div class="widget-waiting"><core:icon identifier="spinner-circle" size="large"/></div>`;
-    </script>
+    <template id="rt-spinner"><div class="widget-waiting"><core:icon identifier="spinner-circle" size="large"/></div></template>
 </f:section>
 
-<f:section name="Content0">
+<f:section name="NoPage">
     <div class="wrapper">
         <span class="arrow"><span></span></span>
         <h1>

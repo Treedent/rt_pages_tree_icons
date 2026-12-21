@@ -1,13 +1,18 @@
 <?php
 
+/** @noinspection PhpUnused */
+
 declare(strict_types=1);
 
 namespace Syradev\RtPagesTreeIcons\Controller;
 
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
+use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
+use TYPO3\CMS\Core\Http\HtmlResponse;
+use TYPO3\CMS\Core\Http\JsonResponse;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
-use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
+use Syradev\RtPagesTreeIcons\Utility\DefaultPageIcon;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 use TYPO3\CMS\Fluid\View\StandaloneView;
 
@@ -15,7 +20,7 @@ use TYPO3\CMS\Fluid\View\StandaloneView;
  *
  *  Copyright notice
  *
- *  (c) 2023 Regis TEDONE <syradev@proton.me>, Syradev
+ *  (c) 2026 Regis TEDONE <syradev@proton.me>, Syradev
  *
  *  All rights reserved
  *
@@ -38,9 +43,9 @@ use TYPO3\CMS\Fluid\View\StandaloneView;
 
 
 /**
- * Ajax Icons Controller
+ * Ajax Icons Controller (targets of Configuration/Backend/AjaxRoutes.php)
  */
-final class AjaxIconsController extends ActionController
+final class AjaxIconsController
 {
 
     /**
@@ -51,7 +56,10 @@ final class AjaxIconsController extends ActionController
      */
     public function getAllIconsAction(ServerRequestInterface $request): ResponseInterface
     {
-        $postVars = $request->getParsedBody();
+        if (!$this->hasModuleAccess()) {
+            return new HtmlResponse('', 403);
+        }
+        $postVars = (array)$request->getParsedBody();
         $pageModule = $selectedIcon = '';
         $tab = 'default';
         $icons = [];
@@ -60,17 +68,11 @@ final class AjaxIconsController extends ActionController
             $tab = 'symbol';
             $selectedIcon = 'symbcocotier';
         } else {
-            $pageModule = $postVars['pageModule'];
-            $pageDoktype = $postVars['pageDoktype'];
-            $pageNavHide = (bool)$postVars['pageNavHide'];
-            $pageIsSiteroot = (bool)$postVars['pageIsSiteroot'];
-            $defaultPageIcon = $GLOBALS['TCA']['pages']['ctrl']['typeicon_classes'][$pageDoktype];
-            if ($pageNavHide) {
-                $defaultPageIcon = $GLOBALS['TCA']['pages']['ctrl']['typeicon_classes'][$pageDoktype . '-hideinmenu'];
-            }
-            if ($pageIsSiteroot) {
-                $defaultPageIcon = $GLOBALS['TCA']['pages']['ctrl']['typeicon_classes'][$pageDoktype . '-root'];
-            }
+            $pageModule = (string)($postVars['pageModule'] ?? '');
+            $pageDoktype = (int)($postVars['pageDoktype'] ?? 1);
+            $pageNavHide = (bool)($postVars['pageNavHide'] ?? false);
+            $pageIsSiteroot = (bool)($postVars['pageIsSiteroot'] ?? false);
+            $defaultPageIcon = DefaultPageIcon::identifier($pageDoktype, $pageNavHide, $pageIsSiteroot);
             // Set first icon : default page type
             $icons[0] = [
                 LocalizationUtility::translate('defaultPageType', 'rt_pages_tree_icons'),
@@ -83,14 +85,7 @@ final class AjaxIconsController extends ActionController
 
         foreach ($GLOBALS['TCA']['pages']['columns']['module']['config']['items'] as $declared_icons) {
 
-            $declared_icons = array_values($declared_icons);
-
-            // --- V12
-            // 0 => label
-            // 1 => value
-            // 2 => icon
-            // 3 => group
-            // 4 => description
+            $declared_icons = self::itemAsList($declared_icons);
 
             if ($declared_icons[1] === 'fe_users') {
                 continue;
@@ -105,15 +100,13 @@ final class AjaxIconsController extends ActionController
             }
 
             //Get Page icon class
-            if (!empty($pageModule)) {
-                if ($declared_icons[1] === $pageModule) {
-                    $selectedIcon = $pageModule;
-                    if (str_ends_with($pageModule, '-s') || str_ends_with($pageModule, '-h')) {
-                        $selectedIcon = substr($pageModule, 0, -2);
-                    }
-                    // Set tab
-                    $tab = $declared_icons[3];
+            if (!empty($pageModule) && $declared_icons[1] === $pageModule) {
+                $selectedIcon = $pageModule;
+                if (str_ends_with($pageModule, '-s') || str_ends_with($pageModule, '-h')) {
+                    $selectedIcon = substr($pageModule, 0, -2);
                 }
+                // Set tab
+                $tab = $declared_icons[3];
             }
 
             //Remove Shortcut and Semi-transparent Icons
@@ -138,10 +131,34 @@ final class AjaxIconsController extends ActionController
             'tab' => $tab,
             'selectedIcon' => $selectedIcon
         ];
-        $partialView = $this->getPartialTemplate('PageIcons/AllIcons', $iconsVars);
-        $response = $this->responseFactory->createResponse()->withHeader('Content-Type', 'text/html; charset=utf-8');
-        $response->getBody()->write($this->minify($partialView));
-        return $response;
+        return new HtmlResponse($this->minify($this->getPartialTemplate('PageIcons/AllIcons', $iconsVars)));
+    }
+
+    /**
+     * The AJAX routes serve the "Page Tree Icons" module only: the user needs access to it
+     */
+    private function hasModuleAccess(): bool
+    {
+        $backendUser = $GLOBALS['BE_USER'] ?? null;
+        return $backendUser instanceof BackendUserAuthentication
+            && $backendUser->check('modules', 'web_RtPagesTreeIconsRtptim1');
+    }
+
+    /**
+     * Returns a TCA select item as the list used by the templates:
+     * [0 => label, 1 => value, 2 => icon, 3 => group, 4 => description].
+     * Items are read by their keys (associative TCA items, TYPO3 v12.3+),
+     * see https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/12.3/Deprecation-99739-IndexedArrayKeysForTCAItems.html
+     */
+    private static function itemAsList(array $item): array
+    {
+        return [
+            (string)($item['label'] ?? $item[0] ?? ''),
+            (string)($item['value'] ?? $item[1] ?? ''),
+            (string)($item['icon'] ?? $item[2] ?? ''),
+            (string)($item['group'] ?? $item[3] ?? ''),
+            $item['description'] ?? $item[4] ?? null,
+        ];
     }
 
     /**
@@ -182,15 +199,24 @@ final class AjaxIconsController extends ActionController
      *
      * @param ServerRequestInterface $request
      * @return ResponseInterface
+     * @noinspection PhpUnused
      */
     public function searchIconsAction(ServerRequestInterface $request): ResponseInterface
     {
-        $postVars = $request->getParsedBody();
-        $searchWords = '/' . implode('|', GeneralUtility::trimExplode(' ', $postVars['searchWords'], true)) . '/i';
+        if (!$this->hasModuleAccess()) {
+            return new HtmlResponse('', 403);
+        }
+        $postVars = (array)$request->getParsedBody();
+        $words = GeneralUtility::trimExplode(' ', (string)($postVars['searchWords'] ?? ''), true);
         $icons = [];
+        if ($words === []) {
+            return new HtmlResponse($this->minify($this->getPartialTemplate('PageIcons/FindIcons', ['icons' => []])));
+        }
+        // Search words are matched literally: regex characters such as "(" must not break the pattern
+        $searchWords = '/' . implode('|', array_map(static fn(string $word): string => preg_quote($word, '/'), $words)) . '/i';
 
         foreach ($GLOBALS['TCA']['pages']['columns']['module']['config']['items'] as $declared_icons) {
-            $declared_icons = array_values($declared_icons);
+            $declared_icons = self::itemAsList($declared_icons);
             if ($declared_icons[1] === 'fe_users') {
                 continue;
             }
@@ -227,10 +253,7 @@ final class AjaxIconsController extends ActionController
         $iconsVars = [
             'icons' => $icons
         ];
-        $partialView = $this->getPartialTemplate('PageIcons/FindIcons', $iconsVars);
-        $response = $this->responseFactory->createResponse()->withHeader('Content-Type', 'text/html; charset=utf-8');
-        $response->getBody()->write($this->minify($partialView));
-        return $response;
+        return new HtmlResponse($this->minify($this->getPartialTemplate('PageIcons/FindIcons', $iconsVars)));
     }
 
     /**
@@ -238,21 +261,25 @@ final class AjaxIconsController extends ActionController
      *
      * @param ServerRequestInterface $request
      * @return ResponseInterface
-     * @throws \JsonException
+     * @noinspection PhpUnused
      */
     public function setNewIconAction(ServerRequestInterface $request): ResponseInterface
     {
-        $postVars = $request->getParsedBody();
-        extract($postVars);
-
-        /** @var $newIconName */
-        /** @var $newIconSize */
-        /** @var $semiTransparent */
+        if (!$this->hasModuleAccess()) {
+            return new JsonResponse(['error' => 'Access denied'], 403);
+        }
+        $postVars = (array)$request->getParsedBody();
+        $newIconName = (string)($postVars['newIconName'] ?? '');
+        $newIconSize = (string)($postVars['newIconSize'] ?? 'large');
+        if (!in_array($newIconSize, ['default', 'small', 'medium', 'large', 'mega'], true)) {
+            $newIconSize = 'large';
+        }
+        $semiTransparent = (string)($postVars['semiTransparent'] ?? 'false');
 
         $newIcon = [];
 
         foreach ($GLOBALS['TCA']['pages']['columns']['module']['config']['items'] as $declared_icons) {
-            $declared_icons = array_values($declared_icons);
+            $declared_icons = self::itemAsList($declared_icons);
             if ($declared_icons[1] === $newIconName) {
                 $newIcon = [
                     'icon' => $declared_icons[2],
@@ -264,13 +291,13 @@ final class AjaxIconsController extends ActionController
                 break;
             }
         }
-        $partialView = $this->minify($this->getPartialTemplate('PageIcons/NewIcon', $newIcon));
+        if ($newIcon === []) {
+            return new JsonResponse(['error' => 'Unknown icon'], 400);
+        }
         $newIconInfos = [
-            'partialView' => $partialView,
+            'partialView' => $this->minify($this->getPartialTemplate('PageIcons/NewIcon', $newIcon)),
             'icon' => $newIcon['icon']
         ];
-        $response = $this->responseFactory->createResponse()->withHeader('Content-Type', 'application/json; charset=utf-8');
-        $response->getBody()->write(json_encode(['newIconInfos' => $newIconInfos], JSON_THROW_ON_ERROR));
-        return $response;
+        return new JsonResponse(['newIconInfos' => $newIconInfos]);
     }
 }

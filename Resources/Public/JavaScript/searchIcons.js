@@ -1,77 +1,35 @@
-/***************************************************************
+/*
+ * This file is part of the "rt_pages_tree_icons" Extension for TYPO3 CMS.
  *
- *  Copyright notice
- *
- *  (c) 2023 Regis TEDONE <syradev@proton.me>, Syradev
- *
- *  All rights reserved
- *
- *  This script is part of the TYPO3 project. The TYPO3 project is
- *  free software; you can redistribute it and/or modify
- *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 3 of the License, or
- *  (at your option) any later version.
- *
- *  The GNU General Public License can be found at
- *  http://www.gnu.org/copyleft/gpl.html.
- *
- *  This script is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *  GNU General Public License for more details.
- *
- *  This copyright notice MUST APPEAR in all copies of the script!
- ***************************************************************/
+ * For the full copyright and license information, please read the
+ * LICENSE.txt file that was distributed with this source code.
+ */
 
-define('SYRADEV/RtPagesTreeIcons/searchIcons', ['TYPO3/CMS/Backend/Notification'], (Notification) => {
+/**
+ * Icon search field of the module docheader.
+ */
+import Notification from '@typo3/backend/notification.js';
+import { loadInto } from '@syradev/rt-pages-tree-icons/shared.js';
 
-    'use strict';
+const searchWords = document.querySelector('#search-words');
+const btnSearch = document.querySelector('#btn-search');
+const searchWarningTitle = document.querySelector('#searchWarningTitle');
+const searchWarningMessage = document.querySelector('#searchWarningMessage');
+const iconsContainer = document.querySelector('#icons-container');
 
-    const searchWords = document.querySelector('#search-words');
-    const btnSearch = document.querySelector('#btn-search');
-    const searchWarningTitle = document.querySelector('#searchWarningTitle');
-    const searchWarningMessage = document.querySelector('#searchWarningMessage');
-    const iconsContainer = document.querySelector('#icons-container');
+const doSearch = () => {
+  if (searchWords.value.trim().length > 0) {
+    loadInto(iconsContainer, 'search_icons', { searchWords: searchWords.value });
+  } else {
+    Notification.warning(searchWarningTitle.value, searchWarningMessage.value);
+  }
+};
 
-    let loadResult = () => {
-        require(['TYPO3/CMS/Core/Ajax/AjaxRequest'], (AjaxRequest) => {
-            let body = {
-                searchWords: searchWords.value
-            }
-            const init = {
-                mode: 'cors'
-            };
-            const request = new AjaxRequest(TYPO3.settings.ajaxUrls.search_icons);
-            request.post(body, init).then(
-                async (response) => {
-                    iconsContainer.innerHTML = await response.resolve();
-                }, (error) => {
-                    console.error('Request failed because of error: ' + error.status + ' ' + error.statusText);
-                }
-            );
-        });
-    };
-
-    let doSearch = () => {
-        if (searchWords.value.trim().length > 0) {
-            iconsContainer.innerHTML = spinner;
-            loadResult();
-        } else {
-            Notification.warning(
-                searchWarningTitle.value,
-                searchWarningMessage.value
-            );
-        }
-    };
-
-    btnSearch.addEventListener('click', () => {
-        doSearch();
-    });
-
-    searchWords.addEventListener('keyup', (e) => {
-        if (e.key === 'Enter') {
-            doSearch();
-        }
-    });
-
-});
+if (searchWords !== null && btnSearch !== null && iconsContainer !== null) {
+  btnSearch.addEventListener('click', doSearch);
+  searchWords.addEventListener('keyup', (e) => {
+    if (e.key === 'Enter') {
+      doSearch();
+    }
+  });
+}

@@ -1,997 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
-	<file source-language="en" target-language="es" datatype="plaintext" original="EXT:rt_pages_tree_icons/Resources/Private/Language/locallang.xlf" date="2023-10-14T15:32:22Z" product-name="rt_pages_tree_icons">
+	<file source-language="en" target-language="es" datatype="plaintext" original="EXT:rt_pages_tree_icons/Resources/Private/Language/locallang.xlf" date="2025-03-29T18:44:02Z" product-name="rt_pages_tree_icons">
 		<header/>
 		<body>
-			<trans-unit id="mlang_tabs_tab" resname="mlang_tabs_tab">
-				<source>Pages icons</source>
-				<target>Iconos de páginas</target>
+			<trans-unit id="about" resname="about">
+				<source>About</source>
+				<target>Sobre</target>
 			</trans-unit>
-			<trans-unit id="mlang_labels_tabdescr" resname="mlang_labels_tabdescr">
-				<source>Manage the page icons</source>
-				<target>Administrar los iconos de la página</target>
-			</trans-unit>
-			<trans-unit id="mlang_labels_tablabel" resname="mlang_labels_tablabel">
-				<source>Manage the page icons</source>
-				<target>Administrar los iconos de la página</target>
-			</trans-unit>
-			<trans-unit id="module_title" resname="module_title">
-				<source>Page icon changer</source>
-				<target>Cambiador de iconos de página</target>
-			</trans-unit>
-			<trans-unit id="defaultPageType" resname="defaultPageType">
-				<source>Default page type icon</source>
-				<target>Icono de página predeterminado</target>
-			</trans-unit>
-			<trans-unit id="selectapage" resname="selectapage">
-				<source>Please select a page in the page tree!</source>
-				<target>Por favor, seleccione una página en el árbol de páginas!</target>
-			</trans-unit>
-			<trans-unit id="apply_current_page" resname="apply_current_page">
-				<source>Apply to current page</source>
-				<target>Aplicar en la página actual</target>
-			</trans-unit>
-			<trans-unit id="apply_subpages" resname="apply_subpages">
-				<source>Apply to subpages</source>
-				<target>Aplicar en subpáginas</target>
-			</trans-unit>
-			<trans-unit id="actionmenu.list" resname="actionmenu.list">
-				<source>Page icon changer</source>
-				<target>Cambiador de iconos de página</target>
+			<trans-unit id="about.Syradev.text" resname="about.Syradev.text">
+				<source>Development of functional and custom TYPO3 extensions since 2004.</source>
+				<target>Desarrollo de extensiones TYPO3 funcionales y personalizadas desde 2004.</target>
 			</trans-unit>
 			<trans-unit id="actionmenu.iconsHelper" resname="actionmenu.iconsHelper">
 				<source>Icons usage helper</source>
 				<target>Ayuda para el uso de iconos</target>
 			</trans-unit>
-			<trans-unit id="iconHelper.message" resname="iconHelper.message">
-				<source>You can use the icons of this extension in your Fluid frontend or backend templates using the viewhelper above.</source>
-				<target>Puede utilizar los iconos de esta extensión en sus plantillas frontend o backend de Fluid utilizando el viewhelper anterior.</target>
-			</trans-unit>
-			<trans-unit id="diplayiconsinbehaviourtab" resname="diplayiconsinbehaviourtab">
-				<source>Display icons in behaviour tab:Enable changing page tree icons when editing page properties (Need to flush system cache).</source>
-				<target>Mostrar iconos en la pestaña de comportamiento:Habilite los iconos de árbol de página cambiantes
-                    al editar las propiedades de la página (Necesidad de vaciar la caché del sistema)
-                </target>
-			</trans-unit>
-			<trans-unit id="backLoginFormTransparent" resname="backLoginFormTransparent">
-				<source>Login form background opacity:Enable changing opacity of the TYPO3 backend login form background (Need to flush system cache).</source>
-				<target>Opacidad de fondo de formulario de inicio de sesión:Habilite la opacidad cambiante del fondo de
-                    formulario de inicio de sesión del backend TYPO3 (Necesidad de vaciar la caché del sistema).
-                </target>
-			</trans-unit>
-			<trans-unit id="backLoginFormOpacity" resname="backLoginFormOpacity">
-				<source>Opacity value:Change the opacity value of the TYPO3 backend login form background (Need to flush system cache).</source>
-				<target>Opacidad de fondo de formulario de inicio de sesión:Habilite la opacidad cambiante del fondo de
-                    formulario de inicio de sesión del backend TYPO3 (Necesidad de vaciar la caché del sistema).
-                </target>
-			</trans-unit>
-			<trans-unit id="backLoginFormBorder" resname="backLoginFormBorder">
-				<source>Login form border:Display the border of the TYPO3 backend login form (Need to flush system cache).</source>
-				<target>Borde de formulario de inicio de sesión:Mostrar el borde del formulario de inicio de sesión del
-                    backend TYPO3(Necesidad de vaciar la caché del sistema).
-                </target>
-			</trans-unit>
-			<trans-unit id="backLoginBorderRadius" resname="backLoginBorderRadius">
-				<source>Login form border radius:Change the border radius value of the TYPO3 backend login form (Need to flush system cache).</source>
-				<target>Radio del borde de formulario de inicio de sesión:Cambie el valor del radio de borde de
-                    formulario de inicio de sesión del backend TYPO3
-                </target>
-			</trans-unit>
-			<trans-unit id="backLoginBackColor" resname="backLoginBackColor">
-				<source>Login form background color:Change the background color value of the TYPO3 backend login form (Need to flush system cache).</source>
-				<target>Color de fondo del formulario de inicio de sesión:Cambie el valor del color de fondo del
-                    formulario de inicio de sesión del backend TYPO3 (Necesidad de vaciar la caché del sistema).
-                </target>
-			</trans-unit>
-			<trans-unit id="backLoginRandomImage" resname="backLoginRandomImage">
-				<source>Backend login random background images:Use random images from Unsplash [https://source.unsplash.com/random] for backend login background.</source>
-				<target>Imágenes de fondo aleatorias de inicio de sesión de backend:Use imágenes aleatorias de Unsplash
-                    [https://source.unsplash.com/random] para el fondo de inicio de sesión de backend.
-                </target>
-			</trans-unit>
-			<trans-unit id="randomImageUrl" resname="randomImageUrl">
-				<source>Random images Url</source>
-				<target>Imágenes aleatorias Url</target>
-			</trans-unit>
-			<trans-unit id="category.typo3Embedded" resname="category.typo3Embedded">
-				<source>TYPO3 Embedded</source>
-				<target>TYPO3 incrustado</target>
-			</trans-unit>
-			<trans-unit id="category.pages" resname="category.pages">
-				<source>Pages</source>
-				<target>Páginas</target>
-			</trans-unit>
-			<trans-unit id="category.folders" resname="category.folders">
-				<source>Folders</source>
-				<target>Carpetas</target>
-			</trans-unit>
-			<trans-unit id="category.symbols" resname="category.symbols">
-				<source>Symbols</source>
-				<target>Simbolos</target>
-			</trans-unit>
-			<trans-unit id="category.applications" resname="category.applications">
-				<source>Applications</source>
-				<target>Aplicaciones</target>
-			</trans-unit>
-			<trans-unit id="category.socials" resname="category.socials">
-				<source>Social networks</source>
-				<target>Redes sociales</target>
-			</trans-unit>
-			<trans-unit id="category.alphanum" resname="category.alphanum">
-				<source>Letters &amp; Numbers</source>
-				<target>Letras y numeros</target>
-			</trans-unit>
-			<trans-unit id="default.root" resname="default.root">
-				<source>TYPO3 root</source>
-				<target>TYPO3 raíz</target>
-			</trans-unit>
-			<trans-unit id="default.squared" resname="default.squared">
-				<source>TYPO3 squared</source>
-				<target>TYPO3 al cuadrado</target>
-			</trans-unit>
-			<trans-unit id="user.admin" resname="user.admin">
-				<source>Administrator</source>
-				<target>Administrador</target>
-			</trans-unit>
-			<trans-unit id="user.backend" resname="user.backend">
-				<source>Backend user</source>
-				<target>Usuario backend</target>
-			</trans-unit>
-			<trans-unit id="user.frontend" resname="user.frontend">
-				<source>Frontend user</source>
-				<target>Usuario frontend</target>
-			</trans-unit>
-			<trans-unit id="not.found" resname="not.found">
-				<source>Not found</source>
-				<target>No encontrado</target>
-			</trans-unit>
-			<trans-unit id="folder.shop" resname="folder.shop">
-				<source>Folder Shop</source>
-				<target>Carpeta Tienda</target>
-			</trans-unit>
-			<trans-unit id="folder.approve" resname="folder.approve">
-				<source>Folder Approve</source>
-				<target>Carpeta Aprobar</target>
-			</trans-unit>
-			<trans-unit id="folder.board" resname="folder.board">
-				<source>Folder Board</source>
-				<target>Carpeta Junta</target>
-			</trans-unit>
-			<trans-unit id="folder.users" resname="folder.users">
-				<source>Folder Users</source>
-				<target>Carpeta Usuario</target>
-			</trans-unit>
-			<trans-unit id="folder.news" resname="folder.news">
-				<source>Folder News</source>
-				<target>Carpeta Noticias</target>
-			</trans-unit>
-			<trans-unit id="folder.opened" resname="folder.opened">
-				<source>Folder Opened</source>
-				<target>Carpeta Abierta</target>
-			</trans-unit>
-			<trans-unit id="folderb" resname="folderb">
-				<source>Folder black</source>
-				<target>Carpeta negra</target>
-			</trans-unit>
-			<trans-unit id="folderm" resname="folderm">
-				<source>Folder brown</source>
-				<target>Carpeta marrón</target>
-			</trans-unit>
-			<trans-unit id="folderbe" resname="folderbe">
-				<source>Folder beige</source>
-				<target>Carpeta beige</target>
-			</trans-unit>
-			<trans-unit id="folderblt" resname="folderblt">
-				<source>Folder blue light</source>
-				<target>Carpeta luz azul</target>
-			</trans-unit>
-			<trans-unit id="folderbl" resname="folderbl">
-				<source>Folder blue</source>
-				<target>Carpeta azul</target>
-			</trans-unit>
-			<trans-unit id="folderblf" resname="folderblf">
-				<source>Folder blue fluo</source>
-				<target>Carpeta fluo azul</target>
-			</trans-unit>
-			<trans-unit id="foldergb" resname="foldergb">
-				<source>Folder gray brighter</source>
-				<target>Carpeta gris más brillante</target>
-			</trans-unit>
-			<trans-unit id="foldergd" resname="foldergd">
-				<source>Folder gray dark</source>
-				<target>Carpeta gris oscuro</target>
-			</trans-unit>
-			<trans-unit id="foldergl" resname="foldergl">
-				<source>Folder gray light</source>
-				<target>Carpeta luz gris</target>
-			</trans-unit>
-			<trans-unit id="folderg" resname="folderg">
-				<source>Folder gray</source>
-				<target>Carpeta gris</target>
-			</trans-unit>
-			<trans-unit id="foldergrl" resname="foldergrl">
-				<source>Folder green light</source>
-				<target>Carpeta</target>
-			</trans-unit>
-			<trans-unit id="foldergr" resname="foldergr">
-				<source>Folder green</source>
-				<target>Carpeta verde</target>
-			</trans-unit>
-			<trans-unit id="foldergrf" resname="foldergrf">
-				<source>Folder green fluo</source>
-				<target>Carpeta fluo verde</target>
-			</trans-unit>
-			<trans-unit id="foldero" resname="foldero">
-				<source>Folder orange</source>
-				<target>Carpeta naranja</target>
-			</trans-unit>
-			<trans-unit id="folderof" resname="folderof">
-				<source>Folder orange fluo</source>
-				<target>Carpeta fluo naranja</target>
-			</trans-unit>
-			<trans-unit id="folderp" resname="folderp">
-				<source>Folder purple</source>
-				<target>Carpeta púrpura</target>
-			</trans-unit>
-			<trans-unit id="folderf" resname="folderf">
-				<source>Folder fuchsia</source>
-				<target>Carpeta fucsia</target>
-			</trans-unit>
-			<trans-unit id="folderr" resname="folderr">
-				<source>Folder red</source>
-				<target>Carpeta roja</target>
-			</trans-unit>
-			<trans-unit id="folderrl" resname="folderrl">
-				<source>Folder red light</source>
-				<target>Carpeta luz roja</target>
-			</trans-unit>
-			<trans-unit id="folderrf" resname="folderrf">
-				<source>Folder red fluo</source>
-				<target>Carpeta fluo roja</target>
-			</trans-unit>
-			<trans-unit id="folderw" resname="folderw">
-				<source>Folder white</source>
-				<target>Carpeta blanca</target>
-			</trans-unit>
-			<trans-unit id="folderyl" resname="folderyl">
-				<source>Folder yellow light</source>
-				<target>Carpeta luz amarilla</target>
-			</trans-unit>
-			<trans-unit id="foldery" resname="foldery">
-				<source>Folder yellow</source>
-				<target>Carpeta amarilla</target>
-			</trans-unit>
-			<trans-unit id="folderyf" resname="folderyf">
-				<source>Folder yellow fluo</source>
-				<target>Carpeta fluo amarilla</target>
-			</trans-unit>
-			<trans-unit id="rfolderb" resname="rfolderb">
-				<source>Rounded folder black</source>
-				<target>Carpeta redondeada negra</target>
-			</trans-unit>
-			<trans-unit id="rfolderm" resname="rfolderm">
-				<source>Rounded folder brown</source>
-				<target>Carpeta redondeada marrón</target>
-			</trans-unit>
-			<trans-unit id="rfolderbe" resname="rfolderbe">
-				<source>Rounded folder beige</source>
-				<target>Carpeta redondeada beige</target>
-			</trans-unit>
-			<trans-unit id="rfolderblt" resname="rfolderblt">
-				<source>Rounded folder blue light</source>
-				<target>Carpeta redondeada luz azul</target>
-			</trans-unit>
-			<trans-unit id="rfolderbl" resname="rfolderbl">
-				<source>Rounded folder blue</source>
-				<target>Carpeta redondeada azul</target>
-			</trans-unit>
-			<trans-unit id="rfolderblf" resname="rfolderblf">
-				<source>Rounded folder blue fluo</source>
-				<target>Carpeta redondeada fluo azul</target>
-			</trans-unit>
-			<trans-unit id="rfoldergb" resname="rfoldergb">
-				<source>Rounded folder gray brighter</source>
-				<target>Carpeta redondeada gris más brillante</target>
-			</trans-unit>
-			<trans-unit id="rfoldergd" resname="rfoldergd">
-				<source>Rounded folder gray dark</source>
-				<target>Carpeta redondeada gris oscuro</target>
-			</trans-unit>
-			<trans-unit id="rfoldergl" resname="rfoldergl">
-				<source>Rounded folder gray light</source>
-				<target>Carpeta redondeada luz gris</target>
-			</trans-unit>
-			<trans-unit id="rfolderg" resname="rfolderg">
-				<source>Rounded folder gray</source>
-				<target>Carpeta redondeada gris</target>
-			</trans-unit>
-			<trans-unit id="rfoldergrl" resname="rfoldergrl">
-				<source>Rounded folder green light</source>
-				<target>Carpeta redondeada luz verde</target>
-			</trans-unit>
-			<trans-unit id="rfoldergr" resname="rfoldergr">
-				<source>Rounded folder green</source>
-				<target>Carpeta redondeada verde</target>
-			</trans-unit>
-			<trans-unit id="rfoldergrf" resname="rfoldergrf">
-				<source>Rounded folder green fluo</source>
-				<target>Carpeta redondeada fluo verde</target>
-			</trans-unit>
-			<trans-unit id="rfoldero" resname="rfoldero">
-				<source>Rounded folder orange</source>
-				<target>Carpeta redondeada naranja</target>
-			</trans-unit>
-			<trans-unit id="rfolderof" resname="rfolderof">
-				<source>Rounded folder orange fluo</source>
-				<target>Carpeta redondeada fluo naranja</target>
-			</trans-unit>
-			<trans-unit id="rfolderp" resname="rfolderp">
-				<source>Rounded folder purple</source>
-				<target>Carpeta redondeada púrpura</target>
-			</trans-unit>
-			<trans-unit id="rfolderf" resname="rfolderf">
-				<source>Rounded folder fuchsia</source>
-				<target>Carpeta redondeada fucsia</target>
-			</trans-unit>
-			<trans-unit id="rfolderrl" resname="rfolderrl">
-				<source>Rounded folder red light</source>
-				<target>Carpeta redondeada luz roja</target>
-			</trans-unit>
-			<trans-unit id="rfolderr" resname="rfolderr">
-				<source>Rounded folder red</source>
-				<target>Carpeta redondeada roja</target>
-			</trans-unit>
-			<trans-unit id="rfolderrf" resname="rfolderrf">
-				<source>Rounded folder red fluo</source>
-				<target>Carpeta redondeada fluo roja</target>
-			</trans-unit>
-			<trans-unit id="rfolderw" resname="rfolderw">
-				<source>Rounded folder white</source>
-				<target>Carpeta redondeada blanca</target>
-			</trans-unit>
-			<trans-unit id="rfolderyl" resname="rfolderyl">
-				<source>Rounded folder yellow light</source>
-				<target>Carpeta redondeada luz amarilla</target>
-			</trans-unit>
-			<trans-unit id="rfoldery" resname="rfoldery">
-				<source>Rounded folder yellow</source>
-				<target>Carpeta redondeada amarilla</target>
-			</trans-unit>
-			<trans-unit id="rfolderyf" resname="rfolderyf">
-				<source>Rounded folder yellow fluo</source>
-				<target>Carpeta redondeada fluo amarilla</target>
-			</trans-unit>
-			<trans-unit id="pageb" resname="pageb">
-				<source>Page black</source>
-				<target>Página negra</target>
-			</trans-unit>
-			<trans-unit id="pagem" resname="pagem">
-				<source>Page brown</source>
-				<target>Página marrón</target>
-			</trans-unit>
-			<trans-unit id="pagebe" resname="pagebe">
-				<source>Page beige</source>
-				<target>Página beige</target>
-			</trans-unit>
-			<trans-unit id="pageblt" resname="pageblt">
-				<source>Page blue light</source>
-				<target>Página luz azul</target>
-			</trans-unit>
-			<trans-unit id="pagebl" resname="pagebl">
-				<source>Page blue</source>
-				<target>Página azul</target>
-			</trans-unit>
-			<trans-unit id="pageblf" resname="pageblf">
-				<source>Page blue fluo</source>
-				<target>Página fluo azul</target>
-			</trans-unit>
-			<trans-unit id="pagegb" resname="pagegb">
-				<source>Page gray brighter</source>
-				<target>Página gris más brillante</target>
-			</trans-unit>
-			<trans-unit id="pagegd" resname="pagegd">
-				<source>Page gray dark</source>
-				<target>Página gris oscuro</target>
-			</trans-unit>
-			<trans-unit id="pagegl" resname="pagegl">
-				<source>Page gray light</source>
-				<target>Página luz gris</target>
-			</trans-unit>
-			<trans-unit id="pageg" resname="pageg">
-				<source>Page gray</source>
-				<target>Página gris</target>
-			</trans-unit>
-			<trans-unit id="pagegrl" resname="pagegrl">
-				<source>Page green light</source>
-				<target>Página luz verde</target>
-			</trans-unit>
-			<trans-unit id="pagegr" resname="pagegr">
-				<source>Page green</source>
-				<target>Página verde</target>
-			</trans-unit>
-			<trans-unit id="pagegrf" resname="pagegrf">
-				<source>Page green fluo</source>
-				<target>Página fluo verde</target>
-			</trans-unit>
-			<trans-unit id="pageo" resname="pageo">
-				<source>Page orange</source>
-				<target>Página naranja</target>
-			</trans-unit>
-			<trans-unit id="pageof" resname="pageof">
-				<source>Page orange fluo</source>
-				<target>Página fluo naranja</target>
-			</trans-unit>
-			<trans-unit id="pagep" resname="pagep">
-				<source>Page purple</source>
-				<target>Página púrpura</target>
-			</trans-unit>
-			<trans-unit id="pagef" resname="pagef">
-				<source>Page fuchsia</source>
-				<target>Página fucsia</target>
-			</trans-unit>
-			<trans-unit id="pagerl" resname="pagerl">
-				<source>Page red light</source>
-				<target>Página luz roja</target>
-			</trans-unit>
-			<trans-unit id="pager" resname="pager">
-				<source>Page red</source>
-				<target>Página roja</target>
-			</trans-unit>
-			<trans-unit id="pagerf" resname="pagerf">
-				<source>Page red fluo</source>
-				<target>Página fluo roja</target>
-			</trans-unit>
-			<trans-unit id="pagew" resname="pagew">
-				<source>Page white</source>
-				<target>Página blanca</target>
-			</trans-unit>
-			<trans-unit id="pageyl" resname="pageyl">
-				<source>Page yellow light</source>
-				<target>Página luz amarilla</target>
-			</trans-unit>
-			<trans-unit id="pagey" resname="pagey">
-				<source>Page yellow</source>
-				<target>Página amarilla</target>
-			</trans-unit>
-			<trans-unit id="pageyf" resname="pageyf">
-				<source>Page yellow fluo</source>
-				<target>Página fluo amarilla</target>
-			</trans-unit>
-			<trans-unit id="pagegdpr" resname="pagegdpr">
-				<source>Page GDPR</source>
-				<target>Página RGPD</target>
-			</trans-unit>
-			<trans-unit id="rpageb" resname="rpageb">
-				<source>Rounded page black</source>
-				<target>Página redondeada negra</target>
-			</trans-unit>
-			<trans-unit id="rpagem" resname="rpagem">
-				<source>Rounded page brown</source>
-				<target>Página redondeada marrón</target>
-			</trans-unit>
-			<trans-unit id="rpagebe" resname="rpagebe">
-				<source>Rounded page beige</source>
-				<target>Página redondeada beige</target>
-			</trans-unit>
-			<trans-unit id="rpageblt" resname="rpageblt">
-				<source>Rounded page blue light</source>
-				<target>Página redondeada luz azul</target>
-			</trans-unit>
-			<trans-unit id="rpagebl" resname="rpagebl">
-				<source>Rounded page blue</source>
-				<target>Página redondeada azul</target>
-			</trans-unit>
-			<trans-unit id="rpageblf" resname="rpageblf">
-				<source>Rounded page blue fluo</source>
-				<target>Página redondeada fluo azul</target>
-			</trans-unit>
-			<trans-unit id="rpagegb" resname="rpagegb">
-				<source>Rounded page gray brighter</source>
-				<target>Página redondeada gris más brillante</target>
-			</trans-unit>
-			<trans-unit id="rpagegd" resname="rpagegd">
-				<source>Rounded page gray dark</source>
-				<target>Página redondeada gris oscuro</target>
-			</trans-unit>
-			<trans-unit id="rpagegl" resname="rpagegl">
-				<source>Rounded page gray light</source>
-				<target>Página redondeada luz gris</target>
-			</trans-unit>
-			<trans-unit id="rpageg" resname="rpageg">
-				<source>Rounded page gray</source>
-				<target>Página redondeada gris</target>
-			</trans-unit>
-			<trans-unit id="rpagegrl" resname="rpagegrl">
-				<source>Rounded page green light</source>
-				<target>Página redondeada luz verde</target>
-			</trans-unit>
-			<trans-unit id="rpagegr" resname="rpagegr">
-				<source>Rounded page green</source>
-				<target>Página redondeada verde</target>
-			</trans-unit>
-			<trans-unit id="rpagegrf" resname="rpagegrf">
-				<source>Rounded page green fluo</source>
-				<target>Página redondeada fluo verde</target>
-			</trans-unit>
-			<trans-unit id="rpageo" resname="rpageo">
-				<source>Rounded page orange</source>
-				<target>Página redondeada naranja</target>
-			</trans-unit>
-			<trans-unit id="rpageof" resname="rpageof">
-				<source>Rounded page orange fluo</source>
-				<target>Página redondeada fluo naranja</target>
-			</trans-unit>
-			<trans-unit id="rpagep" resname="rpagep">
-				<source>Rounded page purple</source>
-				<target>Página redondeada púrpura</target>
-			</trans-unit>
-			<trans-unit id="rpagef" resname="rpagef">
-				<source>Rounded page fuchsia</source>
-				<target>Página redondeada fucsia</target>
-			</trans-unit>
-			<trans-unit id="rpagerl" resname="rpagerl">
-				<source>Rounded page red light</source>
-				<target>Página redondeada luz roja</target>
-			</trans-unit>
-			<trans-unit id="rpager" resname="rpager">
-				<source>Rounded page red</source>
-				<target>Página redondeada roja</target>
-			</trans-unit>
-			<trans-unit id="rpagerf" resname="rpagerf">
-				<source>Rounded page red fluo</source>
-				<target>Página redondeada fluo roja</target>
-			</trans-unit>
-			<trans-unit id="rpagew" resname="rpagew">
-				<source>Rounded page white</source>
-				<target>Página redondeada blanca</target>
-			</trans-unit>
-			<trans-unit id="rpageyl" resname="rpageyl">
-				<source>Rounded page yellow light</source>
-				<target>Página redondeada luz amarilla</target>
-			</trans-unit>
-			<trans-unit id="rpagey" resname="rpagey">
-				<source>Rounded page yellow</source>
-				<target>Página redondeada amarilla</target>
-			</trans-unit>
-			<trans-unit id="rpageyf" resname="rpageyf">
-				<source>Rounded page yellow fluo</source>
-				<target>Página redondeada fluo amarilla</target>
-			</trans-unit>
-			<trans-unit id="apptypo3b" resname="apptypo3b">
-				<source>TYPO3 logo black</source>
-				<target>Logo TYPO3 negro</target>
-			</trans-unit>
-			<trans-unit id="apptypo3g" resname="apptypo3g">
-				<source>TYPO3 logo gray</source>
-				<target>Logo TYPO3 gris</target>
-			</trans-unit>
-			<trans-unit id="apptypo3o" resname="apptypo3o">
-				<source>TYPO3 logo orange</source>
-				<target>Logo TYPO3 naranja</target>
-			</trans-unit>
-			<trans-unit id="appts" resname="appts">
-				<source>TYPOSCRIPT logo</source>
-				<target>Logo TYPOSCRIPT</target>
-			</trans-unit>
-			<trans-unit id="appdev" resname="appdev">
-				<source>Development</source>
-				<target>Desarrollo</target>
-			</trans-unit>
-			<trans-unit id="app404" resname="app404">
-				<source>404 error page</source>
-				<target>Página de error 404</target>
-			</trans-unit>
-			<trans-unit id="apptemplates" resname="apptemplates">
-				<source>Templates</source>
-				<target>Plantillas</target>
-			</trans-unit>
-			<trans-unit id="appbelayouts" resname="appbelayouts">
-				<source>Backend Layouts</source>
-				<target>Diseños de backend</target>
-			</trans-unit>
-			<trans-unit id="appgride" resname="appgride">
-				<source>Grid elements</source>
-				<target>Elementos de rejilla</target>
-			</trans-unit>
-			<trans-unit id="symbcoconut" resname="symbcoconut">
-				<source>Coconut tree</source>
-				<target>Árbol de coco</target>
-			</trans-unit>
-			<trans-unit id="symbshortcut" resname="symbshortcut">
-				<source>Shortcut</source>
-				<target>Acceso directo</target>
-			</trans-unit>
-			<trans-unit id="symblandpage" resname="symblandpage">
-				<source>Landing page</source>
-				<target>Página de destino</target>
-			</trans-unit>
-			<trans-unit id="apppresentation" resname="apppresentation">
-				<source>Presentation</source>
-				<target>Presentación</target>
-			</trans-unit>
-			<trans-unit id="symbdownload" resname="symbdownload">
-				<source>Downloads</source>
-				<target>Descargas</target>
-			</trans-unit>
-			<trans-unit id="symbform" resname="symbform">
-				<source>Form</source>
-				<target>Formulario</target>
-			</trans-unit>
-			<trans-unit id="symbserver" resname="symbserver">
-				<source>Server</source>
-				<target>Servidor</target>
-			</trans-unit>
-			<trans-unit id="symbdesktop" resname="symbdesktop">
-				<source>Desktop</source>
-				<target>Escritorio</target>
-			</trans-unit>
-			<trans-unit id="symblaptop" resname="symblaptop">
-				<source>Laptop</source>
-				<target>Portátil</target>
-			</trans-unit>
-			<trans-unit id="symbtablet" resname="symbtablet">
-				<source>Tablet</source>
-				<target>Tableta</target>
-			</trans-unit>
-			<trans-unit id="symbmobile" resname="symbmobile">
-				<source>Mobile</source>
-				<target>Smartphone</target>
-			</trans-unit>
-			<trans-unit id="symbbattery" resname="symbbattery">
-				<source>Battery</source>
-				<target>Batería</target>
-			</trans-unit>
-			<trans-unit id="symbvideo" resname="symbvideo">
-				<source>Video</source>
-				<target>Vídeo</target>
-			</trans-unit>
-			<trans-unit id="symbaudio" resname="symbaudio">
-				<source>Audio</source>
-				<target>Audio</target>
-			</trans-unit>
-			<trans-unit id="symbcamera" resname="symbcamera">
-				<source>Photos</source>
-				<target>Las fotos</target>
-			</trans-unit>
-			<trans-unit id="symbimage" resname="symbimage">
-				<source>Pictures</source>
-				<target>Imágenes</target>
-			</trans-unit>
-			<trans-unit id="symbcomments" resname="symbcomments">
-				<source>Comments</source>
-				<target>Comentarios</target>
-			</trans-unit>
-			<trans-unit id="symbmagnifier" resname="symbmagnifier">
-				<source>Magnifier</source>
-				<target>Lupa</target>
-			</trans-unit>
-			<trans-unit id="symbmail" resname="symbmail">
-				<source>Mail</source>
-				<target>Correo</target>
-			</trans-unit>
-			<trans-unit id="symbbooks" resname="symbbooks">
-				<source>Publications</source>
-				<target>Publicaciones</target>
-			</trans-unit>
-			<trans-unit id="symbjobs" resname="symbjobs">
-				<source>Jobs</source>
-				<target>Trabajos</target>
-			</trans-unit>
-			<trans-unit id="symblegalnotice" resname="symblegalnotice">
-				<source>Legal notice</source>
-				<target>Aviso Legal</target>
-			</trans-unit>
-			<trans-unit id="symbsitemap" resname="symbsitemap">
-				<source>Sitemap</source>
-				<target>Mapa del sitio</target>
-			</trans-unit>
-			<trans-unit id="symbmenu" resname="symbmenu">
-				<source>Menu</source>
-				<target>Menú</target>
-			</trans-unit>
-			<trans-unit id="symbagenda" resname="symbagenda">
-				<source>Events</source>
-				<target>Eventos</target>
-			</trans-unit>
-			<trans-unit id="apprssb" resname="apprssb">
-				<source>RSS feed black</source>
-				<target>RSS feed negro</target>
-			</trans-unit>
-			<trans-unit id="apprsso" resname="apprsso">
-				<source>RSS feed orange</source>
-				<target>RSS feed naranja</target>
-			</trans-unit>
-			<trans-unit id="symbchart" resname="symbchart">
-				<source>Charts</source>
-				<target>Cartas</target>
-			</trans-unit>
-			<trans-unit id="symbhome" resname="symbhome">
-				<source>Homepage</source>
-				<target>Página principal</target>
-			</trans-unit>
-			<trans-unit id="symbphone" resname="symbphone">
-				<source>Phone</source>
-				<target>Teléfono</target>
-			</trans-unit>
-			<trans-unit id="symblocation" resname="symblocation">
-				<source>Location</source>
-				<target>Ubicación</target>
-			</trans-unit>
-			<trans-unit id="symbcloud" resname="symbcloud">
-				<source>Cloud</source>
-				<target>Nube</target>
-			</trans-unit>
-			<trans-unit id="symbmeteo" resname="symbmeteo">
-				<source>Weather</source>
-				<target>Clima</target>
-			</trans-unit>
-			<trans-unit id="symbcredcard" resname="symbcredcard">
-				<source>Payment</source>
-				<target>Pago</target>
-			</trans-unit>
-			<trans-unit id="symbpound" resname="symbpound">
-				<source>Pound</source>
-				<target>Libra</target>
-			</trans-unit>
-			<trans-unit id="symbchf" resname="symbchf">
-				<source>Swiss Franc</source>
-				<target>Franco suizo</target>
-			</trans-unit>
-			<trans-unit id="symbshopcart" resname="symbshopcart">
-				<source>Shopping cart</source>
-				<target>Carrito de compras</target>
-			</trans-unit>
-			<trans-unit id="symbrestaurant" resname="symbrestaurant">
-				<source>Restaurant</source>
-				<target>Restaurante</target>
-			</trans-unit>
-			<trans-unit id="symbuniversity" resname="symbuniversity">
-				<source>University</source>
-				<target>Universidad</target>
-			</trans-unit>
-			<trans-unit id="symbinfinity" resname="symbinfinity">
-				<source>Infinity</source>
-				<target>Infinito</target>
-			</trans-unit>
-			<trans-unit id="symbsports" resname="symbsports">
-				<source>Sports</source>
-				<target>Deportes</target>
-			</trans-unit>
-			<trans-unit id="symbfootball" resname="symbfootball">
-				<source>Football</source>
-				<target>Fútbol</target>
-			</trans-unit>
-			<trans-unit id="symbrugby" resname="symbrugby">
-				<source>Rugby</source>
-				<target>Rugby</target>
-			</trans-unit>
-			<trans-unit id="symbbasketball" resname="symbbasketball">
-				<source>Basketball</source>
-				<target>Baloncesto</target>
-			</trans-unit>
-			<trans-unit id="symbanchor" resname="symbanchor">
-				<source>Anchor</source>
-				<target>Ancla</target>
-			</trans-unit>
-			<trans-unit id="symbship" resname="symbship">
-				<source>Ship</source>
-				<target>Barco</target>
-			</trans-unit>
-			<trans-unit id="symbsailboat" resname="symbsailboat">
-				<source>Sailboat</source>
-				<target>Velero</target>
-			</trans-unit>
-			<trans-unit id="symbtrain" resname="symbtrain">
-				<source>Train</source>
-				<target>Tren</target>
-			</trans-unit>
-			<trans-unit id="symbtramway" resname="symbtramway">
-				<source>Tramway</source>
-				<target>Tranvía</target>
-			</trans-unit>
-			<trans-unit id="symbcar" resname="symbcar">
-				<source>Car</source>
-				<target>Coche</target>
-			</trans-unit>
-			<trans-unit id="symbmotorbike" resname="symbmotorbike">
-				<source>Motorbike</source>
-				<target>Moto</target>
-			</trans-unit>
-			<trans-unit id="symbmotorscooter" resname="symbmotorscooter">
-				<source>Motor-scooter</source>
-				<target>Moto scooter</target>
-			</trans-unit>
-			<trans-unit id="symbbycicle" resname="symbbycicle">
-				<source>Bycicle</source>
-				<target>Bicicleta</target>
-			</trans-unit>
-			<trans-unit id="symbebike" resname="symbebike">
-				<source>E-bike</source>
-				<target>Bicicletas eléctricas</target>
-			</trans-unit>
-			<trans-unit id="symbscooter" resname="symbscooter">
-				<source>Scooter</source>
-				<target>Scooter</target>
-			</trans-unit>
-			<trans-unit id="symbbrainstorm" resname="symbbrainstorm">
-				<source>Brainstorming</source>
-				<target>Reunión creativa</target>
-			</trans-unit>
-			<trans-unit id="symbfaq" resname="symbfaq">
-				<source>Faq</source>
-				<target>Preguntas más frecuentes</target>
-			</trans-unit>
-			<trans-unit id="symbtestimonial" resname="symbtestimonial">
-				<source>Testimonials</source>
-				<target>Testimonios</target>
-			</trans-unit>
-			<trans-unit id="symbannouncement" resname="symbannouncement">
-				<source>Announcements</source>
-				<target>Anuncios</target>
-			</trans-unit>
-			<trans-unit id="symbarob" resname="symbarob">
-				<source>Arobase black</source>
-				<target>Arobase negro</target>
-			</trans-unit>
-			<trans-unit id="symbaroo" resname="symbaroo">
-				<source>Arobase orange</source>
-				<target>Arobase naranja</target>
-			</trans-unit>
-			<trans-unit id="symbastb" resname="symbastb">
-				<source>Asterisk black</source>
-				<target>Asterisco negro</target>
-			</trans-unit>
-			<trans-unit id="symbasto" resname="symbasto">
-				<source>Asterisk orange</source>
-				<target>Asterisco naranja</target>
-			</trans-unit>
-			<trans-unit id="symbhtagb" resname="symbhtagb">
-				<source>Hashtag black</source>
-				<target>Hashtag nero</target>
-			</trans-unit>
-			<trans-unit id="symbhtago" resname="symbhtago">
-				<source>Hashtag orange</source>
-				<target>Hashtag naranja</target>
-			</trans-unit>
-			<trans-unit id="symbgearb" resname="symbgearb">
-				<source>Gear black</source>
-				<target>Engranaje negro</target>
-			</trans-unit>
-			<trans-unit id="symbgearo" resname="symbgearo">
-				<source>Gear orange</source>
-				<target>Engranaje naranja</target>
-			</trans-unit>
-			<trans-unit id="symbstarb" resname="symbstarb">
-				<source>Star black</source>
-				<target>Estrella negra</target>
-			</trans-unit>
-			<trans-unit id="symbstaro" resname="symbstaro">
-				<source>Star orange</source>
-				<target>Estrella naranja</target>
-			</trans-unit>
-			<trans-unit id="symbwrenchb" resname="symbwrenchb">
-				<source>Wrench black</source>
-				<target>Llave negra</target>
-			</trans-unit>
-			<trans-unit id="symbwrencho" resname="symbwrencho">
-				<source>Wrench orange</source>
-				<target>Llave naranja</target>
-			</trans-unit>
-			<trans-unit id="symbcube" resname="symbcube">
-				<source>Cube</source>
-				<target>Cubo</target>
-			</trans-unit>
-			<trans-unit id="symbproduct" resname="symbproduct">
-				<source>Product</source>
-				<target>Producto</target>
-			</trans-unit>
-			<trans-unit id="symbdelivery" resname="symbdelivery">
-				<source>Delivery</source>
-				<target>Entrega</target>
-			</trans-unit>
-			<trans-unit id="symbgift" resname="symbgift">
-				<source>Gifts</source>
-				<target>Regalos</target>
-			</trans-unit>
-			<trans-unit id="symbheartb" resname="symbheartb">
-				<source>Heart black</source>
-				<target>Corazon negro</target>
-			</trans-unit>
-			<trans-unit id="symbheartr" resname="symbheartr">
-				<source>Heart red</source>
-				<target>Corazon rojo</target>
-			</trans-unit>
-			<trans-unit id="symbarchive" resname="symbarchive">
-				<source>Archives</source>
-				<target>Archivo</target>
-			</trans-unit>
-			<trans-unit id="symbart" resname="symbart">
-				<source>Arts</source>
-				<target>Artes</target>
-			</trans-unit>
-			<trans-unit id="symbdb" resname="symbdb">
-				<source>Database</source>
-				<target>Base de datos</target>
-			</trans-unit>
-			<trans-unit id="symblightbulb" resname="symblightbulb">
-				<source>Lightbulb</source>
-				<target>Bombilla</target>
-			</trans-unit>
-			<trans-unit id="symblock" resname="symblock">
-				<source>Lock</source>
-				<target>Bloquear</target>
-			</trans-unit>
-			<trans-unit id="symbsak" resname="symbsak">
-				<source>Swiss army knife</source>
-				<target>Navaja suiza</target>
-			</trans-unit>
-			<trans-unit id="symbusers" resname="symbusers">
-				<source>Users</source>
-				<target>Usuarios</target>
-			</trans-unit>
-			<trans-unit id="symbuser" resname="symbuser">
-				<source>User</source>
-				<target>Usuario</target>
-			</trans-unit>
-			<trans-unit id="symbearth" resname="symbearth">
-				<source>Earth</source>
-				<target>Tierra</target>
-			</trans-unit>
-			<trans-unit id="symbbookmark" resname="symbbookmark">
-				<source>Bookmarks</source>
-				<target>Marcadores</target>
-			</trans-unit>
-			<trans-unit id="symblink" resname="symblink">
-				<source>Links</source>
-				<target>Enlaces</target>
-			</trans-unit>
-			<trans-unit id="symblogin" resname="symblogin">
-				<source>Login</source>
-				<target>Iniciar sesión</target>
-			</trans-unit>
-			<trans-unit id="symbteeshirt" resname="symbteeshirt">
-				<source>Tee-shirt</source>
-				<target>Camiseta</target>
-			</trans-unit>
-			<trans-unit id="symblive" resname="symblive">
-				<source>Live</source>
-				<target>Vivir</target>
-			</trans-unit>
-			<trans-unit id="syslinux" resname="syslinux">
-				<source>System Linux</source>
-				<target>Sistema Linux</target>
-			</trans-unit>
-			<trans-unit id="sysandroid" resname="sysandroid">
-				<source>System Android</source>
-				<target>Sistema Android</target>
-			</trans-unit>
-			<trans-unit id="sysapple" resname="sysapple">
-				<source>System Apple</source>
-				<target>Sistema Apple</target>
-			</trans-unit>
-			<trans-unit id="syswindows" resname="syswindows">
-				<source>System Windows</source>
-				<target>Sistema Windows</target>
-			</trans-unit>
-			<trans-unit id="browserchrome" resname="browserchrome">
-				<source>Browser Chrome</source>
-				<target>Navegador Chrome</target>
-			</trans-unit>
-			<trans-unit id="browserfirefox" resname="browserfirefox">
-				<source>Browser Firefox</source>
-				<target>Navegador Firefox</target>
-			</trans-unit>
-			<trans-unit id="browseropera" resname="browseropera">
-				<source>Browser Opera</source>
-				<target>Navegador Opera</target>
-			</trans-unit>
-			<trans-unit id="browsersafari" resname="browsersafari">
-				<source>Browser Safari</source>
-				<target>Navegador Safari</target>
-			</trans-unit>
-			<trans-unit id="browseredge" resname="browseredge">
-				<source>Browser Edge</source>
-				<target>Navegador Edge</target>
+			<trans-unit id="actionmenu.list" resname="actionmenu.list">
+				<source>Page icon changer</source>
+				<target>Cambiador de iconos de página</target>
 			</trans-unit>
 			<trans-unit id="alphabeta" resname="alphabeta">
 				<source>A letter</source>
@@ -1097,6 +123,335 @@
 				<source>Z letter</source>
 				<target>Z letra</target>
 			</trans-unit>
+			<trans-unit id="app404" resname="app404">
+				<source>404 error page</source>
+				<target>Página de error 404</target>
+			</trans-unit>
+			<trans-unit id="appbelayouts" resname="appbelayouts">
+				<source>Backend Layouts</source>
+				<target>Diseños de backend</target>
+			</trans-unit>
+			<trans-unit id="appdev" resname="appdev">
+				<source>Development</source>
+				<target>Desarrollo</target>
+			</trans-unit>
+			<trans-unit id="appgride" resname="appgride">
+				<source>Grid elements</source>
+				<target>Elementos de rejilla</target>
+			</trans-unit>
+			<trans-unit id="apply_current_page" resname="apply_current_page">
+				<source>Apply to current page</source>
+				<target>Aplicar en la página actual</target>
+			</trans-unit>
+			<trans-unit id="apply_subpages" resname="apply_subpages">
+				<source>Apply to subpages</source>
+				<target>Aplicar en subpáginas</target>
+			</trans-unit>
+			<trans-unit id="apppresentation" resname="apppresentation">
+				<source>Presentation</source>
+				<target>Presentación</target>
+			</trans-unit>
+			<trans-unit id="apprssb" resname="apprssb">
+				<source>RSS feed black</source>
+				<target>RSS feed negro</target>
+			</trans-unit>
+			<trans-unit id="apprsso" resname="apprsso">
+				<source>RSS feed orange</source>
+				<target>RSS feed naranja</target>
+			</trans-unit>
+			<trans-unit id="apptemplates" resname="apptemplates">
+				<source>Templates</source>
+				<target>Plantillas</target>
+			</trans-unit>
+			<trans-unit id="appts" resname="appts">
+				<source>TYPOSCRIPT logo</source>
+				<target>Logo TYPOSCRIPT</target>
+			</trans-unit>
+			<trans-unit id="apptypo3b" resname="apptypo3b">
+				<source>TYPO3 logo black</source>
+				<target>Logo TYPO3 negro</target>
+			</trans-unit>
+			<trans-unit id="apptypo3g" resname="apptypo3g">
+				<source>TYPO3 logo gray</source>
+				<target>Logo TYPO3 gris</target>
+			</trans-unit>
+			<trans-unit id="apptypo3o" resname="apptypo3o">
+				<source>TYPO3 logo orange</source>
+				<target>Logo TYPO3 naranja</target>
+			</trans-unit>
+			<trans-unit id="backLoginBackColor" resname="backLoginBackColor">
+				<source>Login form background color:Change the background color value of the TYPO3 backend login form (Need to flush system cache).</source>
+				<target>Color de fondo del formulario de inicio de sesión:Cambie el valor del color de fondo del
+                    formulario de inicio de sesión del backend TYPO3 (Necesidad de vaciar la caché del sistema).
+                </target>
+			</trans-unit>
+			<trans-unit id="backLoginBorderRadius" resname="backLoginBorderRadius">
+				<source>Login form border radius:Change the border radius value of the TYPO3 backend login form (Need to flush system cache).</source>
+				<target>Radio del borde de formulario de inicio de sesión:Cambie el valor del radio de borde de
+                    formulario de inicio de sesión del backend TYPO3
+                </target>
+			</trans-unit>
+			<trans-unit id="backLoginFormBorder" resname="backLoginFormBorder">
+				<source>Login form border:Display the border of the TYPO3 backend login form (Need to flush system cache).</source>
+				<target>Borde de formulario de inicio de sesión:Mostrar el borde del formulario de inicio de sesión del
+                    backend TYPO3(Necesidad de vaciar la caché del sistema).
+                </target>
+			</trans-unit>
+			<trans-unit id="backLoginFormOpacity" resname="backLoginFormOpacity">
+				<source>Opacity value:Change the opacity value of the TYPO3 backend login form background (Need to flush system cache).</source>
+				<target>Opacidad de fondo de formulario de inicio de sesión:Habilite la opacidad cambiante del fondo de
+                    formulario de inicio de sesión del backend TYPO3 (Necesidad de vaciar la caché del sistema).
+                </target>
+			</trans-unit>
+			<trans-unit id="backLoginFormTransparent" resname="backLoginFormTransparent">
+				<source>Login form background opacity:Enable changing opacity of the TYPO3 backend login form background (Need to flush system cache).</source>
+				<target>Opacidad de fondo de formulario de inicio de sesión:Habilite la opacidad cambiante del fondo de
+                    formulario de inicio de sesión del backend TYPO3 (Necesidad de vaciar la caché del sistema).
+                </target>
+			</trans-unit>
+			<trans-unit id="backLoginRandomImage" resname="backLoginRandomImage">
+				<source>Backend login random background images:Use random images for backend login background.</source>
+				<target>Imágenes de fondo aleatorias de inicio de sesión de backend:Use imágenes aleatorias de Picsum [https://picsum.photos/1440/900/] para el fondo de inicio de sesión de backend.
+                </target>
+			</trans-unit>
+			<trans-unit id="browserchrome" resname="browserchrome">
+				<source>Browser Chrome</source>
+				<target>Navegador Chrome</target>
+			</trans-unit>
+			<trans-unit id="browseredge" resname="browseredge">
+				<source>Browser Edge</source>
+				<target>Navegador Edge</target>
+			</trans-unit>
+			<trans-unit id="browserfirefox" resname="browserfirefox">
+				<source>Browser Firefox</source>
+				<target>Navegador Firefox</target>
+			</trans-unit>
+			<trans-unit id="browseropera" resname="browseropera">
+				<source>Browser Opera</source>
+				<target>Navegador Opera</target>
+			</trans-unit>
+			<trans-unit id="browsersafari" resname="browsersafari">
+				<source>Browser Safari</source>
+				<target>Navegador Safari</target>
+			</trans-unit>
+			<trans-unit id="category.alphanum" resname="category.alphanum">
+				<source>Letters &amp; Numbers</source>
+				<target>Letras y numeros</target>
+			</trans-unit>
+			<trans-unit id="category.applications" resname="category.applications">
+				<source>Applications</source>
+				<target>Aplicaciones</target>
+			</trans-unit>
+			<trans-unit id="category.folders" resname="category.folders">
+				<source>Folders</source>
+				<target>Carpetas</target>
+			</trans-unit>
+			<trans-unit id="category.pages" resname="category.pages">
+				<source>Pages</source>
+				<target>Páginas</target>
+			</trans-unit>
+			<trans-unit id="category.socials" resname="category.socials">
+				<source>Social networks</source>
+				<target>Redes sociales</target>
+			</trans-unit>
+			<trans-unit id="category.symbols" resname="category.symbols">
+				<source>Symbols</source>
+				<target>Simbolos</target>
+			</trans-unit>
+			<trans-unit id="category.typo3Embedded" resname="category.typo3Embedded">
+				<source>TYPO3 Embedded</source>
+				<target>TYPO3 incrustado</target>
+			</trans-unit>
+			<trans-unit id="copy" resname="copy">
+				<source>Copy</source>
+				<target>Copiar</target>
+			</trans-unit>
+			<trans-unit id="copy.success" resname="copy.success">
+				<source>The viewhelper &lt;core:icon /&gt; has been successfully copied</source>
+				<target>El viewhelper &lt;core:icon /&gt; se ha copiado correctamente</target>
+			</trans-unit>
+			<trans-unit id="cross" resname="cross">
+				<source>Cross</source>
+				<target>Cruz</target>
+			</trans-unit>
+			<trans-unit id="default.root" resname="default.root">
+				<source>TYPO3 root</source>
+				<target>TYPO3 raíz</target>
+			</trans-unit>
+			<trans-unit id="default.squared" resname="default.squared">
+				<source>TYPO3 squared</source>
+				<target>TYPO3 al cuadrado</target>
+			</trans-unit>
+			<trans-unit id="defaultPageType" resname="defaultPageType">
+				<source>Default page type icon</source>
+				<target>Icono de página predeterminado</target>
+			</trans-unit>
+			<trans-unit id="denied" resname="denied">
+				<source>Denied</source>
+				<target>Denegado</target>
+			</trans-unit>
+			<trans-unit id="diplayiconsinbehaviourtab" resname="diplayiconsinbehaviourtab">
+				<source>Display icons in behaviour tab:Enable changing page tree icons when editing page properties (Need to flush system cache).</source>
+				<target>Mostrar iconos en la pestaña de comportamiento:Habilite los iconos de árbol de página cambiantes
+                    al editar las propiedades de la página (Necesidad de vaciar la caché del sistema)
+                </target>
+			</trans-unit>
+			<trans-unit id="folder.approve" resname="folder.approve">
+				<source>Folder Approve</source>
+				<target>Carpeta Aprobar</target>
+			</trans-unit>
+			<trans-unit id="folder.board" resname="folder.board">
+				<source>Folder Board</source>
+				<target>Carpeta Junta</target>
+			</trans-unit>
+			<trans-unit id="folder.news" resname="folder.news">
+				<source>Folder News</source>
+				<target>Carpeta Noticias</target>
+			</trans-unit>
+			<trans-unit id="folder.opened" resname="folder.opened">
+				<source>Folder Opened</source>
+				<target>Carpeta Abierta</target>
+			</trans-unit>
+			<trans-unit id="folder.shop" resname="folder.shop">
+				<source>Folder Shop</source>
+				<target>Carpeta Tienda</target>
+			</trans-unit>
+			<trans-unit id="folder.users" resname="folder.users">
+				<source>Folder Users</source>
+				<target>Carpeta Usuario</target>
+			</trans-unit>
+			<trans-unit id="folderb" resname="folderb">
+				<source>Folder black</source>
+				<target>Carpeta negra</target>
+			</trans-unit>
+			<trans-unit id="folderbe" resname="folderbe">
+				<source>Folder beige</source>
+				<target>Carpeta beige</target>
+			</trans-unit>
+			<trans-unit id="folderbl" resname="folderbl">
+				<source>Folder blue</source>
+				<target>Carpeta azul</target>
+			</trans-unit>
+			<trans-unit id="folderblf" resname="folderblf">
+				<source>Folder blue fluo</source>
+				<target>Carpeta fluo azul</target>
+			</trans-unit>
+			<trans-unit id="folderblt" resname="folderblt">
+				<source>Folder blue light</source>
+				<target>Carpeta luz azul</target>
+			</trans-unit>
+			<trans-unit id="folderf" resname="folderf">
+				<source>Folder fuchsia</source>
+				<target>Carpeta fucsia</target>
+			</trans-unit>
+			<trans-unit id="folderg" resname="folderg">
+				<source>Folder gray</source>
+				<target>Carpeta gris</target>
+			</trans-unit>
+			<trans-unit id="foldergb" resname="foldergb">
+				<source>Folder gray brighter</source>
+				<target>Carpeta gris más brillante</target>
+			</trans-unit>
+			<trans-unit id="foldergd" resname="foldergd">
+				<source>Folder gray dark</source>
+				<target>Carpeta gris oscuro</target>
+			</trans-unit>
+			<trans-unit id="foldergl" resname="foldergl">
+				<source>Folder gray light</source>
+				<target>Carpeta luz gris</target>
+			</trans-unit>
+			<trans-unit id="foldergr" resname="foldergr">
+				<source>Folder green</source>
+				<target>Carpeta verde</target>
+			</trans-unit>
+			<trans-unit id="foldergrf" resname="foldergrf">
+				<source>Folder green fluo</source>
+				<target>Carpeta fluo verde</target>
+			</trans-unit>
+			<trans-unit id="foldergrl" resname="foldergrl">
+				<source>Folder green light</source>
+				<target>Carpeta</target>
+			</trans-unit>
+			<trans-unit id="folderm" resname="folderm">
+				<source>Folder brown</source>
+				<target>Carpeta marrón</target>
+			</trans-unit>
+			<trans-unit id="foldero" resname="foldero">
+				<source>Folder orange</source>
+				<target>Carpeta naranja</target>
+			</trans-unit>
+			<trans-unit id="folderof" resname="folderof">
+				<source>Folder orange fluo</source>
+				<target>Carpeta fluo naranja</target>
+			</trans-unit>
+			<trans-unit id="folderp" resname="folderp">
+				<source>Folder purple</source>
+				<target>Carpeta púrpura</target>
+			</trans-unit>
+			<trans-unit id="folderr" resname="folderr">
+				<source>Folder red</source>
+				<target>Carpeta roja</target>
+			</trans-unit>
+			<trans-unit id="folderrf" resname="folderrf">
+				<source>Folder red fluo</source>
+				<target>Carpeta fluo roja</target>
+			</trans-unit>
+			<trans-unit id="folderrl" resname="folderrl">
+				<source>Folder red light</source>
+				<target>Carpeta luz roja</target>
+			</trans-unit>
+			<trans-unit id="folderw" resname="folderw">
+				<source>Folder white</source>
+				<target>Carpeta blanca</target>
+			</trans-unit>
+			<trans-unit id="foldery" resname="foldery">
+				<source>Folder yellow</source>
+				<target>Carpeta amarilla</target>
+			</trans-unit>
+			<trans-unit id="folderyf" resname="folderyf">
+				<source>Folder yellow fluo</source>
+				<target>Carpeta fluo amarilla</target>
+			</trans-unit>
+			<trans-unit id="folderyl" resname="folderyl">
+				<source>Folder yellow light</source>
+				<target>Carpeta luz amarilla</target>
+			</trans-unit>
+			<trans-unit id="help" resname="help">
+				<source>Help</source>
+				<target>Ayuda</target>
+			</trans-unit>
+			<trans-unit id="iconHelper.message" resname="iconHelper.message">
+				<source>You can use the icons of this extension in your Fluid frontend or backend templates using the viewhelper above.</source>
+				<target>Puede utilizar los iconos de esta extensión en sus plantillas frontend o backend de Fluid utilizando el viewhelper anterior.</target>
+			</trans-unit>
+			<trans-unit id="lightning" resname="lightning">
+				<source>Lightning</source>
+				<target>Rayo</target>
+			</trans-unit>
+			<trans-unit id="link" resname="link">
+				<source>Link</source>
+				<target>Enlace</target>
+			</trans-unit>
+			<trans-unit id="mlang_labels_tabdescr" resname="mlang_labels_tabdescr">
+				<source>Manage the page icons</source>
+				<target>Administrar los iconos de la página</target>
+			</trans-unit>
+			<trans-unit id="mlang_labels_tablabel" resname="mlang_labels_tablabel">
+				<source>Manage the page icons</source>
+				<target>Administrar los iconos de la página</target>
+			</trans-unit>
+			<trans-unit id="mlang_tabs_tab" resname="mlang_tabs_tab">
+				<source>Pages icons</source>
+				<target>Iconos de páginas</target>
+			</trans-unit>
+			<trans-unit id="module_title" resname="module_title">
+				<source>Page icon changer</source>
+				<target>Cambiador de iconos de página</target>
+			</trans-unit>
+			<trans-unit id="not.found" resname="not.found">
+				<source>Not found</source>
+				<target>No encontrado</target>
+			</trans-unit>
 			<trans-unit id="number0" resname="number0">
 				<source>0 number</source>
 				<target>0 numero</target>
@@ -1104,6 +459,10 @@
 			<trans-unit id="number1" resname="number1">
 				<source>1 number</source>
 				<target>1 numero</target>
+			</trans-unit>
+			<trans-unit id="number10" resname="number10">
+				<source>10 number</source>
+				<target>10 numero</target>
 			</trans-unit>
 			<trans-unit id="number2" resname="number2">
 				<source>2 number</source>
@@ -1137,21 +496,13 @@
 				<source>9 number</source>
 				<target>9 numero</target>
 			</trans-unit>
-			<trans-unit id="about" resname="about">
-				<source>About</source>
-				<target>Sobre</target>
-			</trans-unit>
-			<trans-unit id="about.Syradev.text" resname="about.Syradev.text">
-				<source>Development of functional and custom TYPO3 extensions since 2004.</source>
-				<target>Desarrollo de extensiones TYPO3 funcionales y personalizadas desde 2004.</target>
+			<trans-unit id="page.hidden" resname="page.hidden">
+				<source>Hidden</source>
+				<target>Oculta</target>
 			</trans-unit>
 			<trans-unit id="page.hiddenInMenu" resname="page.hiddenInMenu">
 				<source>Hidden in menu</source>
 				<target>Oculta en el menu</target>
-			</trans-unit>
-			<trans-unit id="page.hidden" resname="page.hidden">
-				<source>Hidden</source>
-				<target>Oculta</target>
 			</trans-unit>
 			<trans-unit id="page.limitedInTime" resname="page.limitedInTime">
 				<source>Limited in time</source>
@@ -1161,33 +512,809 @@
 				<source>Restricted Access</source>
 				<target>Acceso restringido</target>
 			</trans-unit>
-			<trans-unit id="copy" resname="copy">
-				<source>Copy</source>
-				<target>Copiar</target>
+			<trans-unit id="pageb" resname="pageb">
+				<source>Page black</source>
+				<target>Página negra</target>
 			</trans-unit>
-			<trans-unit id="copy.success" resname="copy.success">
-				<source>The viewhelper &lt;core:icon /&gt; has been successfully copied</source>
-				<target>El viewhelper &lt;core:icon /&gt; se ha copiado correctamente</target>
+			<trans-unit id="pagebe" resname="pagebe">
+				<source>Page beige</source>
+				<target>Página beige</target>
 			</trans-unit>
-			<trans-unit id="semitransparent" resname="semitransparent">
-				<source>Semi-transparent</source>
-				<target>Semitransparente</target>
+			<trans-unit id="pagebl" resname="pagebl">
+				<source>Page blue</source>
+				<target>Página azul</target>
+			</trans-unit>
+			<trans-unit id="pageblf" resname="pageblf">
+				<source>Page blue fluo</source>
+				<target>Página fluo azul</target>
+			</trans-unit>
+			<trans-unit id="pageblt" resname="pageblt">
+				<source>Page blue light</source>
+				<target>Página luz azul</target>
+			</trans-unit>
+			<trans-unit id="pagef" resname="pagef">
+				<source>Page fuchsia</source>
+				<target>Página fucsia</target>
+			</trans-unit>
+			<trans-unit id="pageg" resname="pageg">
+				<source>Page gray</source>
+				<target>Página gris</target>
+			</trans-unit>
+			<trans-unit id="pagegb" resname="pagegb">
+				<source>Page gray brighter</source>
+				<target>Página gris más brillante</target>
+			</trans-unit>
+			<trans-unit id="pagegd" resname="pagegd">
+				<source>Page gray dark</source>
+				<target>Página gris oscuro</target>
+			</trans-unit>
+			<trans-unit id="pagegdpr" resname="pagegdpr">
+				<source>Page GDPR</source>
+				<target>Página RGPD</target>
+			</trans-unit>
+			<trans-unit id="pagegl" resname="pagegl">
+				<source>Page gray light</source>
+				<target>Página luz gris</target>
+			</trans-unit>
+			<trans-unit id="pagegr" resname="pagegr">
+				<source>Page green</source>
+				<target>Página verde</target>
+			</trans-unit>
+			<trans-unit id="pagegrf" resname="pagegrf">
+				<source>Page green fluo</source>
+				<target>Página fluo verde</target>
+			</trans-unit>
+			<trans-unit id="pagegrl" resname="pagegrl">
+				<source>Page green light</source>
+				<target>Página luz verde</target>
+			</trans-unit>
+			<trans-unit id="pagem" resname="pagem">
+				<source>Page brown</source>
+				<target>Página marrón</target>
+			</trans-unit>
+			<trans-unit id="pageo" resname="pageo">
+				<source>Page orange</source>
+				<target>Página naranja</target>
+			</trans-unit>
+			<trans-unit id="pageof" resname="pageof">
+				<source>Page orange fluo</source>
+				<target>Página fluo naranja</target>
+			</trans-unit>
+			<trans-unit id="pagep" resname="pagep">
+				<source>Page purple</source>
+				<target>Página púrpura</target>
+			</trans-unit>
+			<trans-unit id="pager" resname="pager">
+				<source>Page red</source>
+				<target>Página roja</target>
+			</trans-unit>
+			<trans-unit id="pagerf" resname="pagerf">
+				<source>Page red fluo</source>
+				<target>Página fluo roja</target>
+			</trans-unit>
+			<trans-unit id="pagerl" resname="pagerl">
+				<source>Page red light</source>
+				<target>Página luz roja</target>
+			</trans-unit>
+			<trans-unit id="pagew" resname="pagew">
+				<source>Page white</source>
+				<target>Página blanca</target>
+			</trans-unit>
+			<trans-unit id="pagey" resname="pagey">
+				<source>Page yellow</source>
+				<target>Página amarilla</target>
+			</trans-unit>
+			<trans-unit id="pageyf" resname="pageyf">
+				<source>Page yellow fluo</source>
+				<target>Página fluo amarilla</target>
+			</trans-unit>
+			<trans-unit id="pageyl" resname="pageyl">
+				<source>Page yellow light</source>
+				<target>Página luz amarilla</target>
+			</trans-unit>
+			<trans-unit id="randomImageUrl" resname="randomImageUrl">
+				<source>Random images Url</source>
+				<target>Imágenes aleatorias Url</target>
+			</trans-unit>
+			<trans-unit id="rfolderb" resname="rfolderb">
+				<source>Rounded folder black</source>
+				<target>Carpeta redondeada negra</target>
+			</trans-unit>
+			<trans-unit id="rfolderbe" resname="rfolderbe">
+				<source>Rounded folder beige</source>
+				<target>Carpeta redondeada beige</target>
+			</trans-unit>
+			<trans-unit id="rfolderbl" resname="rfolderbl">
+				<source>Rounded folder blue</source>
+				<target>Carpeta redondeada azul</target>
+			</trans-unit>
+			<trans-unit id="rfolderblf" resname="rfolderblf">
+				<source>Rounded folder blue fluo</source>
+				<target>Carpeta redondeada fluo azul</target>
+			</trans-unit>
+			<trans-unit id="rfolderblt" resname="rfolderblt">
+				<source>Rounded folder blue light</source>
+				<target>Carpeta redondeada luz azul</target>
+			</trans-unit>
+			<trans-unit id="rfolderf" resname="rfolderf">
+				<source>Rounded folder fuchsia</source>
+				<target>Carpeta redondeada fucsia</target>
+			</trans-unit>
+			<trans-unit id="rfolderg" resname="rfolderg">
+				<source>Rounded folder gray</source>
+				<target>Carpeta redondeada gris</target>
+			</trans-unit>
+			<trans-unit id="rfoldergb" resname="rfoldergb">
+				<source>Rounded folder gray brighter</source>
+				<target>Carpeta redondeada gris más brillante</target>
+			</trans-unit>
+			<trans-unit id="rfoldergd" resname="rfoldergd">
+				<source>Rounded folder gray dark</source>
+				<target>Carpeta redondeada gris oscuro</target>
+			</trans-unit>
+			<trans-unit id="rfoldergl" resname="rfoldergl">
+				<source>Rounded folder gray light</source>
+				<target>Carpeta redondeada luz gris</target>
+			</trans-unit>
+			<trans-unit id="rfoldergr" resname="rfoldergr">
+				<source>Rounded folder green</source>
+				<target>Carpeta redondeada verde</target>
+			</trans-unit>
+			<trans-unit id="rfoldergrf" resname="rfoldergrf">
+				<source>Rounded folder green fluo</source>
+				<target>Carpeta redondeada fluo verde</target>
+			</trans-unit>
+			<trans-unit id="rfoldergrl" resname="rfoldergrl">
+				<source>Rounded folder green light</source>
+				<target>Carpeta redondeada luz verde</target>
+			</trans-unit>
+			<trans-unit id="rfolderm" resname="rfolderm">
+				<source>Rounded folder brown</source>
+				<target>Carpeta redondeada marrón</target>
+			</trans-unit>
+			<trans-unit id="rfoldero" resname="rfoldero">
+				<source>Rounded folder orange</source>
+				<target>Carpeta redondeada naranja</target>
+			</trans-unit>
+			<trans-unit id="rfolderof" resname="rfolderof">
+				<source>Rounded folder orange fluo</source>
+				<target>Carpeta redondeada fluo naranja</target>
+			</trans-unit>
+			<trans-unit id="rfolderp" resname="rfolderp">
+				<source>Rounded folder purple</source>
+				<target>Carpeta redondeada púrpura</target>
+			</trans-unit>
+			<trans-unit id="rfolderr" resname="rfolderr">
+				<source>Rounded folder red</source>
+				<target>Carpeta redondeada roja</target>
+			</trans-unit>
+			<trans-unit id="rfolderrf" resname="rfolderrf">
+				<source>Rounded folder red fluo</source>
+				<target>Carpeta redondeada fluo roja</target>
+			</trans-unit>
+			<trans-unit id="rfolderrl" resname="rfolderrl">
+				<source>Rounded folder red light</source>
+				<target>Carpeta redondeada luz roja</target>
+			</trans-unit>
+			<trans-unit id="rfolderw" resname="rfolderw">
+				<source>Rounded folder white</source>
+				<target>Carpeta redondeada blanca</target>
+			</trans-unit>
+			<trans-unit id="rfoldery" resname="rfoldery">
+				<source>Rounded folder yellow</source>
+				<target>Carpeta redondeada amarilla</target>
+			</trans-unit>
+			<trans-unit id="rfolderyf" resname="rfolderyf">
+				<source>Rounded folder yellow fluo</source>
+				<target>Carpeta redondeada fluo amarilla</target>
+			</trans-unit>
+			<trans-unit id="rfolderyl" resname="rfolderyl">
+				<source>Rounded folder yellow light</source>
+				<target>Carpeta redondeada luz amarilla</target>
+			</trans-unit>
+			<trans-unit id="rpageb" resname="rpageb">
+				<source>Rounded page black</source>
+				<target>Página redondeada negra</target>
+			</trans-unit>
+			<trans-unit id="rpagebe" resname="rpagebe">
+				<source>Rounded page beige</source>
+				<target>Página redondeada beige</target>
+			</trans-unit>
+			<trans-unit id="rpagebl" resname="rpagebl">
+				<source>Rounded page blue</source>
+				<target>Página redondeada azul</target>
+			</trans-unit>
+			<trans-unit id="rpageblf" resname="rpageblf">
+				<source>Rounded page blue fluo</source>
+				<target>Página redondeada fluo azul</target>
+			</trans-unit>
+			<trans-unit id="rpageblt" resname="rpageblt">
+				<source>Rounded page blue light</source>
+				<target>Página redondeada luz azul</target>
+			</trans-unit>
+			<trans-unit id="rpagef" resname="rpagef">
+				<source>Rounded page fuchsia</source>
+				<target>Página redondeada fucsia</target>
+			</trans-unit>
+			<trans-unit id="rpageg" resname="rpageg">
+				<source>Rounded page gray</source>
+				<target>Página redondeada gris</target>
+			</trans-unit>
+			<trans-unit id="rpagegb" resname="rpagegb">
+				<source>Rounded page gray brighter</source>
+				<target>Página redondeada gris más brillante</target>
+			</trans-unit>
+			<trans-unit id="rpagegd" resname="rpagegd">
+				<source>Rounded page gray dark</source>
+				<target>Página redondeada gris oscuro</target>
+			</trans-unit>
+			<trans-unit id="rpagegl" resname="rpagegl">
+				<source>Rounded page gray light</source>
+				<target>Página redondeada luz gris</target>
+			</trans-unit>
+			<trans-unit id="rpagegr" resname="rpagegr">
+				<source>Rounded page green</source>
+				<target>Página redondeada verde</target>
+			</trans-unit>
+			<trans-unit id="rpagegrf" resname="rpagegrf">
+				<source>Rounded page green fluo</source>
+				<target>Página redondeada fluo verde</target>
+			</trans-unit>
+			<trans-unit id="rpagegrl" resname="rpagegrl">
+				<source>Rounded page green light</source>
+				<target>Página redondeada luz verde</target>
+			</trans-unit>
+			<trans-unit id="rpagem" resname="rpagem">
+				<source>Rounded page brown</source>
+				<target>Página redondeada marrón</target>
+			</trans-unit>
+			<trans-unit id="rpageo" resname="rpageo">
+				<source>Rounded page orange</source>
+				<target>Página redondeada naranja</target>
+			</trans-unit>
+			<trans-unit id="rpageof" resname="rpageof">
+				<source>Rounded page orange fluo</source>
+				<target>Página redondeada fluo naranja</target>
+			</trans-unit>
+			<trans-unit id="rpagep" resname="rpagep">
+				<source>Rounded page purple</source>
+				<target>Página redondeada púrpura</target>
+			</trans-unit>
+			<trans-unit id="rpager" resname="rpager">
+				<source>Rounded page red</source>
+				<target>Página redondeada roja</target>
+			</trans-unit>
+			<trans-unit id="rpagerf" resname="rpagerf">
+				<source>Rounded page red fluo</source>
+				<target>Página redondeada fluo roja</target>
+			</trans-unit>
+			<trans-unit id="rpagerl" resname="rpagerl">
+				<source>Rounded page red light</source>
+				<target>Página redondeada luz roja</target>
+			</trans-unit>
+			<trans-unit id="rpagew" resname="rpagew">
+				<source>Rounded page white</source>
+				<target>Página redondeada blanca</target>
+			</trans-unit>
+			<trans-unit id="rpagey" resname="rpagey">
+				<source>Rounded page yellow</source>
+				<target>Página redondeada amarilla</target>
+			</trans-unit>
+			<trans-unit id="rpageyf" resname="rpageyf">
+				<source>Rounded page yellow fluo</source>
+				<target>Página redondeada fluo amarilla</target>
+			</trans-unit>
+			<trans-unit id="rpageyl" resname="rpageyl">
+				<source>Rounded page yellow light</source>
+				<target>Página redondeada luz amarilla</target>
+			</trans-unit>
+			<trans-unit id="search" resname="search">
+				<source>Search</source>
+				<target>Buscar en</target>
 			</trans-unit>
 			<trans-unit id="search.icon" resname="search.icon">
 				<source>Search for an icon...</source>
 				<target>Buscar un icono...</target>
 			</trans-unit>
-			<trans-unit id="search.warning" resname="search.warning">
-				<source>Please enter one or more words to search for!</source>
-				<target>Introduzca una o varias palabras que desee buscar.</target>
+			<trans-unit id="search.noresult" resname="search.noresult">
+				<source>Sorry, there are no icons matching your search criteria!</source>
+				<target>Lo sentimos, no hay iconos que coincidan con sus criterios de búsqueda.</target>
 			</trans-unit>
 			<trans-unit id="search.results" resname="search.results">
 				<source>Search results</source>
 				<target>Resultados de la búsqueda</target>
 			</trans-unit>
-			<trans-unit id="search.noresult" resname="search.noresult">
-				<source>Sorry, there are no icons matching your search criteria!</source>
-				<target>Lo sentimos, no hay iconos que coincidan con sus criterios de búsqueda.</target>
+			<trans-unit id="error.invalidIcon" resname="error.invalidIcon">
+				<source>The selected icon is not valid.</source>
+				<target>El icono seleccionado no es válido.</target>
+			</trans-unit>
+			<trans-unit id="error.noAccess" resname="error.noAccess">
+				<source>Some pages were not changed because you are not allowed to edit them or their icon.</source>
+				<target>Algunas páginas no se han modificado porque no tiene permiso para editarlas o cambiar su icono.</target>
+			</trans-unit>
+			<trans-unit id="error.pageNoAccess" resname="error.pageNoAccess">
+				<source>You are not allowed to view this page.</source>
+				<target>No tiene permiso para ver esta página.</target>
+			</trans-unit>
+			<trans-unit id="search.warning" resname="search.warning">
+				<source>Please enter one or more words to search for!</source>
+				<target>Introduzca una o varias palabras que desee buscar.</target>
+			</trans-unit>
+			<trans-unit id="selectapage" resname="selectapage">
+				<source>Please select a page in the page tree!</source>
+				<target>Por favor, seleccione una página en el árbol de páginas!</target>
+			</trans-unit>
+			<trans-unit id="semitransparent" resname="semitransparent">
+				<source>Semi-transparent</source>
+				<target>Semitransparente</target>
+			</trans-unit>
+			<trans-unit id="separator" resname="separator">
+				<source>Separator</source>
+				<target>Separador</target>
+			</trans-unit>
+			<trans-unit id="star" resname="star">
+				<source>Star</source>
+				<target>Estrella</target>
+			</trans-unit>
+			<trans-unit id="symbagenda" resname="symbagenda">
+				<source>Events</source>
+				<target>Eventos</target>
+			</trans-unit>
+			<trans-unit id="symbanchor" resname="symbanchor">
+				<source>Anchor</source>
+				<target>Ancla</target>
+			</trans-unit>
+			<trans-unit id="symbannouncement" resname="symbannouncement">
+				<source>Announcements</source>
+				<target>Anuncios</target>
+			</trans-unit>
+			<trans-unit id="symbarchive" resname="symbarchive">
+				<source>Archives</source>
+				<target>Archivo</target>
+			</trans-unit>
+			<trans-unit id="symbarob" resname="symbarob">
+				<source>Arobase black</source>
+				<target>Arobase negro</target>
+			</trans-unit>
+			<trans-unit id="symbaroo" resname="symbaroo">
+				<source>Arobase orange</source>
+				<target>Arobase naranja</target>
+			</trans-unit>
+			<trans-unit id="symbart" resname="symbart">
+				<source>Arts</source>
+				<target>Artes</target>
+			</trans-unit>
+			<trans-unit id="symbastb" resname="symbastb">
+				<source>Asterisk black</source>
+				<target>Asterisco negro</target>
+			</trans-unit>
+			<trans-unit id="symbasto" resname="symbasto">
+				<source>Asterisk orange</source>
+				<target>Asterisco naranja</target>
+			</trans-unit>
+			<trans-unit id="symbaudio" resname="symbaudio">
+				<source>Audio</source>
+				<target>Audio</target>
+			</trans-unit>
+			<trans-unit id="symbbarcode" resname="symbbarcode">
+				<source>Bar code</source>
+				<target>Código de barras</target>
+			</trans-unit>
+			<trans-unit id="symbbasketball" resname="symbbasketball">
+				<source>Basketball</source>
+				<target>Baloncesto</target>
+			</trans-unit>
+			<trans-unit id="symbbattery" resname="symbbattery">
+				<source>Battery</source>
+				<target>Batería</target>
+			</trans-unit>
+			<trans-unit id="symbbookmark" resname="symbbookmark">
+				<source>Bookmarks</source>
+				<target>Marcadores</target>
+			</trans-unit>
+			<trans-unit id="symbbooks" resname="symbbooks">
+				<source>Publications</source>
+				<target>Publicaciones</target>
+			</trans-unit>
+			<trans-unit id="symbbrainstorm" resname="symbbrainstorm">
+				<source>Brainstorming</source>
+				<target>Reunión creativa</target>
+			</trans-unit>
+			<trans-unit id="symbbycicle" resname="symbbycicle">
+				<source>Bycicle</source>
+				<target>Bicicleta</target>
+			</trans-unit>
+			<trans-unit id="symbcamera" resname="symbcamera">
+				<source>Photos</source>
+				<target>Las fotos</target>
+			</trans-unit>
+			<trans-unit id="symbcar" resname="symbcar">
+				<source>Car</source>
+				<target>Coche</target>
+			</trans-unit>
+			<trans-unit id="symbchart" resname="symbchart">
+				<source>Charts</source>
+				<target>Cartas</target>
+			</trans-unit>
+			<trans-unit id="symbchecked" resname="symbchecked">
+				<source>Checked</source>
+				<target>Marcado</target>
+			</trans-unit>
+			<trans-unit id="symbchf" resname="symbchf">
+				<source>Swiss Franc</source>
+				<target>Franco suizo</target>
+			</trans-unit>
+			<trans-unit id="symbchristmastree" resname="symbchristmastree">
+				<source>Christmas tree</source>
+				<target>Árbol de Navidad</target>
+			</trans-unit>
+			<trans-unit id="symbcloud" resname="symbcloud">
+				<source>Cloud</source>
+				<target>Nube</target>
+			</trans-unit>
+			<trans-unit id="symbcoconut" resname="symbcoconut">
+				<source>Coconut tree</source>
+				<target>Árbol de coco</target>
+			</trans-unit>
+			<trans-unit id="symbcomments" resname="symbcomments">
+				<source>Comments</source>
+				<target>Comentarios</target>
+			</trans-unit>
+			<trans-unit id="symbcredcard" resname="symbcredcard">
+				<source>Payment</source>
+				<target>Pago</target>
+			</trans-unit>
+			<trans-unit id="symbcube" resname="symbcube">
+				<source>Cube</source>
+				<target>Cubo</target>
+			</trans-unit>
+			<trans-unit id="symbdb" resname="symbdb">
+				<source>Database</source>
+				<target>Base de datos</target>
+			</trans-unit>
+			<trans-unit id="symbdelivery" resname="symbdelivery">
+				<source>Delivery</source>
+				<target>Entrega</target>
+			</trans-unit>
+			<trans-unit id="symbdesktop" resname="symbdesktop">
+				<source>Desktop</source>
+				<target>Escritorio</target>
+			</trans-unit>
+			<trans-unit id="symbdownload" resname="symbdownload">
+				<source>Downloads</source>
+				<target>Descargas</target>
+			</trans-unit>
+			<trans-unit id="symbearth" resname="symbearth">
+				<source>Earth</source>
+				<target>Tierra</target>
+			</trans-unit>
+			<trans-unit id="symbebike" resname="symbebike">
+				<source>E-bike</source>
+				<target>Bicicletas eléctricas</target>
+			</trans-unit>
+			<trans-unit id="symbeye" resname="symbeye">
+				<source>Eye</source>
+				<target>Ojo</target>
+			</trans-unit>
+			<trans-unit id="symbfaq" resname="symbfaq">
+				<source>Faq</source>
+				<target>Preguntas más frecuentes</target>
+			</trans-unit>
+			<trans-unit id="symbfilter" resname="symbfilter">
+				<source>Filter</source>
+				<target>Filtro</target>
+			</trans-unit>
+			<trans-unit id="symbfootball" resname="symbfootball">
+				<source>Football</source>
+				<target>Fútbol</target>
+			</trans-unit>
+			<trans-unit id="symbform" resname="symbform">
+				<source>Form</source>
+				<target>Formulario</target>
+			</trans-unit>
+			<trans-unit id="symbgearb" resname="symbgearb">
+				<source>Gear black</source>
+				<target>Engranaje negro</target>
+			</trans-unit>
+			<trans-unit id="symbgearo" resname="symbgearo">
+				<source>Gear orange</source>
+				<target>Engranaje naranja</target>
+			</trans-unit>
+			<trans-unit id="symbgift" resname="symbgift">
+				<source>Gifts</source>
+				<target>Regalos</target>
+			</trans-unit>
+			<trans-unit id="symbheadphone" resname="symbheadphone">
+				<source>Headphones</source>
+				<target>Auriculares</target>
+			</trans-unit>
+			<trans-unit id="symbheartb" resname="symbheartb">
+				<source>Heart black</source>
+				<target>Corazon negro</target>
+			</trans-unit>
+			<trans-unit id="symbheartr" resname="symbheartr">
+				<source>Heart red</source>
+				<target>Corazon rojo</target>
+			</trans-unit>
+			<trans-unit id="symbhighlighter" resname="symbhighlighter">
+				<source>Highlighter</source>
+				<target>resaltador</target>
+			</trans-unit>
+			<trans-unit id="symbhockey" resname="symbhockey">
+				<source>Hockey</source>
+				<target>Hockey</target>
+			</trans-unit>
+			<trans-unit id="symbhome" resname="symbhome">
+				<source>Homepage</source>
+				<target>Página principal</target>
+			</trans-unit>
+			<trans-unit id="symbhtagb" resname="symbhtagb">
+				<source>Hashtag black</source>
+				<target>Hashtag nero</target>
+			</trans-unit>
+			<trans-unit id="symbhtago" resname="symbhtago">
+				<source>Hashtag orange</source>
+				<target>Hashtag naranja</target>
+			</trans-unit>
+			<trans-unit id="symbimage" resname="symbimage">
+				<source>Pictures</source>
+				<target>Imágenes</target>
+			</trans-unit>
+			<trans-unit id="symbinfinity" resname="symbinfinity">
+				<source>Infinity</source>
+				<target>Infinito</target>
+			</trans-unit>
+			<trans-unit id="symbjobs" resname="symbjobs">
+				<source>Jobs</source>
+				<target>Trabajos</target>
+			</trans-unit>
+			<trans-unit id="symblandpage" resname="symblandpage">
+				<source>Landing page</source>
+				<target>Página de destino</target>
+			</trans-unit>
+			<trans-unit id="symblaptop" resname="symblaptop">
+				<source>Laptop</source>
+				<target>Portátil</target>
+			</trans-unit>
+			<trans-unit id="symbleaf" resname="symbleaf">
+				<source>Leaf</source>
+				<target>Hoja</target>
+			</trans-unit>
+			<trans-unit id="symblegalnotice" resname="symblegalnotice">
+				<source>Legal notice</source>
+				<target>Aviso Legal</target>
+			</trans-unit>
+			<trans-unit id="symblightbulb" resname="symblightbulb">
+				<source>Lightbulb</source>
+				<target>Bombilla</target>
+			</trans-unit>
+			<trans-unit id="symblink" resname="symblink">
+				<source>Links</source>
+				<target>Enlaces</target>
+			</trans-unit>
+			<trans-unit id="symblive" resname="symblive">
+				<source>Live</source>
+				<target>Vivir</target>
+			</trans-unit>
+			<trans-unit id="symblocation" resname="symblocation">
+				<source>Location</source>
+				<target>Ubicación</target>
+			</trans-unit>
+			<trans-unit id="symblock" resname="symblock">
+				<source>Lock</source>
+				<target>Bloquear</target>
+			</trans-unit>
+			<trans-unit id="symblogin" resname="symblogin">
+				<source>Login</source>
+				<target>Iniciar sesión</target>
+			</trans-unit>
+			<trans-unit id="symbmagnifier" resname="symbmagnifier">
+				<source>Magnifier</source>
+				<target>Lupa</target>
+			</trans-unit>
+			<trans-unit id="symbmail" resname="symbmail">
+				<source>Mail</source>
+				<target>Correo</target>
+			</trans-unit>
+			<trans-unit id="symbmenu" resname="symbmenu">
+				<source>Menu</source>
+				<target>Menú</target>
+			</trans-unit>
+			<trans-unit id="symbmeteo" resname="symbmeteo">
+				<source>Weather</source>
+				<target>Clima</target>
+			</trans-unit>
+			<trans-unit id="symbmobile" resname="symbmobile">
+				<source>Mobile</source>
+				<target>Smartphone</target>
+			</trans-unit>
+			<trans-unit id="symbmotorbike" resname="symbmotorbike">
+				<source>Motorbike</source>
+				<target>Moto</target>
+			</trans-unit>
+			<trans-unit id="symbmotorscooter" resname="symbmotorscooter">
+				<source>Motor-scooter</source>
+				<target>Moto scooter</target>
+			</trans-unit>
+			<trans-unit id="symbmovie" resname="symbmovie">
+				<source>Movie</source>
+				<target>Película</target>
+			</trans-unit>
+			<trans-unit id="symborders" resname="symborders">
+				<source>Orders</source>
+				<target>Pedidos</target>
+			</trans-unit>
+			<trans-unit id="symbphone" resname="symbphone">
+				<source>Phone</source>
+				<target>Teléfono</target>
+			</trans-unit>
+			<trans-unit id="symbpound" resname="symbpound">
+				<source>Pound</source>
+				<target>Libra</target>
+			</trans-unit>
+			<trans-unit id="symbprinter" resname="symbprinter">
+				<source>Printer</source>
+				<target>Impresora</target>
+			</trans-unit>
+			<trans-unit id="symbproduct" resname="symbproduct">
+				<source>Product</source>
+				<target>Producto</target>
+			</trans-unit>
+			<trans-unit id="symbqrcode" resname="symbqrcode">
+				<source>QR code</source>
+				<target>Código QR</target>
+			</trans-unit>
+			<trans-unit id="symbquote" resname="symbquote">
+				<source>Quote</source>
+				<target>Cita</target>
+			</trans-unit>
+			<trans-unit id="symbranking" resname="symbranking">
+				<source>Ranking</source>
+				<target>Clasificación</target>
+			</trans-unit>
+			<trans-unit id="symbrestaurant" resname="symbrestaurant">
+				<source>Restaurant</source>
+				<target>Restaurante</target>
+			</trans-unit>
+			<trans-unit id="symbrugby" resname="symbrugby">
+				<source>Rugby</source>
+				<target>Rugby</target>
+			</trans-unit>
+			<trans-unit id="symbsailboat" resname="symbsailboat">
+				<source>Sailboat</source>
+				<target>Velero</target>
+			</trans-unit>
+			<trans-unit id="symbsak" resname="symbsak">
+				<source>Swiss army knife</source>
+				<target>Navaja suiza</target>
+			</trans-unit>
+			<trans-unit id="symbsanta" resname="symbsanta">
+				<source>Santa Claus</source>
+				<target>Papá Noel</target>
+			</trans-unit>
+			<trans-unit id="symbscooter" resname="symbscooter">
+				<source>Scooter</source>
+				<target>Scooter</target>
+			</trans-unit>
+			<trans-unit id="symbserver" resname="symbserver">
+				<source>Server</source>
+				<target>Servidor</target>
+			</trans-unit>
+			<trans-unit id="symbship" resname="symbship">
+				<source>Ship</source>
+				<target>Barco</target>
+			</trans-unit>
+			<trans-unit id="symbshop" resname="symbshop">
+				<source>Shop</source>
+				<target>Tienda</target>
+			</trans-unit>
+			<trans-unit id="symbshopcart" resname="symbshopcart">
+				<source>Shopping cart</source>
+				<target>Carrito de compras</target>
+			</trans-unit>
+			<trans-unit id="symbshortcut" resname="symbshortcut">
+				<source>Shortcut</source>
+				<target>Acceso directo</target>
+			</trans-unit>
+			<trans-unit id="symbsitemap" resname="symbsitemap">
+				<source>Sitemap</source>
+				<target>Mapa del sitio</target>
+			</trans-unit>
+			<trans-unit id="symbsports" resname="symbsports">
+				<source>Sports</source>
+				<target>Deportes</target>
+			</trans-unit>
+			<trans-unit id="symbstarb" resname="symbstarb">
+				<source>Star black</source>
+				<target>Estrella negra</target>
+			</trans-unit>
+			<trans-unit id="symbstaro" resname="symbstaro">
+				<source>Star orange</source>
+				<target>Estrella naranja</target>
+			</trans-unit>
+			<trans-unit id="symbtablet" resname="symbtablet">
+				<source>Tablet</source>
+				<target>Tableta</target>
+			</trans-unit>
+			<trans-unit id="symbtag" resname="symbtag">
+				<source>Tag</source>
+				<target>Etiqueta</target>
+			</trans-unit>
+			<trans-unit id="symbteeshirt" resname="symbteeshirt">
+				<source>Tee-shirt</source>
+				<target>Camiseta</target>
+			</trans-unit>
+			<trans-unit id="symbtestimonial" resname="symbtestimonial">
+				<source>Testimonials</source>
+				<target>Testimonios</target>
+			</trans-unit>
+			<trans-unit id="symbtimeline" resname="symbtimeline">
+				<source>Timeline</source>
+				<target>Cronología</target>
+			</trans-unit>
+			<trans-unit id="symbtrain" resname="symbtrain">
+				<source>Train</source>
+				<target>Tren</target>
+			</trans-unit>
+			<trans-unit id="symbtramway" resname="symbtramway">
+				<source>Tramway</source>
+				<target>Tranvía</target>
+			</trans-unit>
+			<trans-unit id="symbtrophy" resname="symbtrophy">
+				<source>Trophy</source>
+				<target>Trofeo</target>
+			</trans-unit>
+			<trans-unit id="symbuniversity" resname="symbuniversity">
+				<source>University</source>
+				<target>Universidad</target>
+			</trans-unit>
+			<trans-unit id="symbuser" resname="symbuser">
+				<source>User</source>
+				<target>Usuario</target>
+			</trans-unit>
+			<trans-unit id="symbusers" resname="symbusers">
+				<source>Users</source>
+				<target>Usuarios</target>
+			</trans-unit>
+			<trans-unit id="symbvideo" resname="symbvideo">
+				<source>Video</source>
+				<target>Vídeo</target>
+			</trans-unit>
+			<trans-unit id="symbwrenchb" resname="symbwrenchb">
+				<source>Wrench black</source>
+				<target>Llave negra</target>
+			</trans-unit>
+			<trans-unit id="symbwrencho" resname="symbwrencho">
+				<source>Wrench orange</source>
+				<target>Llave naranja</target>
+			</trans-unit>
+			<trans-unit id="sysandroid" resname="sysandroid">
+				<source>System Android</source>
+				<target>Sistema Android</target>
+			</trans-unit>
+			<trans-unit id="sysapple" resname="sysapple">
+				<source>System Apple</source>
+				<target>Sistema Apple</target>
+			</trans-unit>
+			<trans-unit id="syslinux" resname="syslinux">
+				<source>System Linux</source>
+				<target>Sistema Linux</target>
+			</trans-unit>
+			<trans-unit id="syswindows" resname="syswindows">
+				<source>System Windows</source>
+				<target>Sistema Windows</target>
+			</trans-unit>
+			<trans-unit id="user.admin" resname="user.admin">
+				<source>Administrator</source>
+				<target>Administrador</target>
+			</trans-unit>
+			<trans-unit id="user.backend" resname="user.backend">
+				<source>Backend user</source>
+				<target>Usuario backend</target>
+			</trans-unit>
+			<trans-unit id="user.frontend" resname="user.frontend">
+				<source>Frontend user</source>
+				<target>Usuario frontend</target>
 			</trans-unit>
 		</body>
 	</file>

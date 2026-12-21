@@ -9,3 +9,13 @@ services:
 
   Syradev\RtPagesTreeIcons\Controller\PageIconsController:
     public: true
+
+  Syradev\RtPagesTreeIcons\Controller\AjaxIconsController:
+    public: true
+
+  Syradev\RtPagesTreeIcons\Command\AvatarsInstallCommand:
+    tags:
+      - name: console.command
+        command: 'icons:avatarsinstall'
+        description: 'Copy a set of user avatars to fileadmin directory.'
+        schedulable: false

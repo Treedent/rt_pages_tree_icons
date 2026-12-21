@@ -6,9 +6,15 @@
 Enable Features
 =====================
 
-- In TYPO3 V11 or V12  : Admin Tools > Settings module > Configure extension > rt_pages_tree_icons.
+- Admin Tools > Settings module > Configure extension > rt_pages_tree_icons.
 
 Enable changing pages tree icons when editing page properties in behavior tab > Use as Container.
+
+The icon list under the "Contains Plugin" field shows each icon once, at 32px,
+on a white background (also when the operating system is in dark mode). The hidden
+in menu (``-h``) and shortcut (``-s``) variants are not in the list: they stay
+available in the select box, and the hidden in menu variant is applied
+automatically when the page is saved with "Page hidden in menu" enabled.
 
 ..  figure:: /Images/SettingsConfiguratioFeatures.jpg
     :class: with-shadow
@@ -32,8 +38,7 @@ Enable changing pages tree icons when editing page properties in behavior tab > 
     Enable changing pages tree icons when editing page properties::
 
        <?php
-       // TYPO3 V11: typo3conf/LocalConfiguration.php
-       // TYPO3 V12: config/system/settings.php
+       // config/system/settings.php
 
        return [
           'EXTENSIONS' => [

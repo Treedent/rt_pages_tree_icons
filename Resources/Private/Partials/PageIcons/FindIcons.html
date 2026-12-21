@@ -7,15 +7,15 @@
 
 <div role="tabpanel">
     <ul class="nav nav-tabs nav-justified t3js-tabs" role="tablist" id="tabs-icons" data-store-last-tab="1">
-        <li role="presentation" class="t3js-tabmenu-item">
+        <li role="presentation" class="nav-item t3js-tabmenu-item">
             <a href="#tab-results" title="{searchResults}"
-               class="nav-item show active"
+               class="nav-link show active"
                aria-controls="tab-results" role="tab" data-bs-toggle="tab">
                 {searchResults}
             </a>
         </li>
-        <li role="presentation" class="t3js-tabmenu-item">
-            <a href="#tab-about" title="{about}" class="nav-item" aria-controls="tab-about" role="tab"
+        <li role="presentation" class="nav-item t3js-tabmenu-item">
+            <a href="#tab-about" title="{about}" class="nav-link" aria-controls="tab-about" role="tab"
                data-bs-toggle="tab">
                 {about}
             </a>
@@ -41,7 +41,7 @@
                                 </ul>
                             </f:then>
                             <f:else>
-                                <f:be.infobox title="{searchResults}" state="2">{f:translate(key:'search.noresult', extensionName: 'rt_pages_tree_icons')}</f:be.infobox>
+                                <f:be.infobox title="{searchResults}" state="-1">{f:translate(key:'search.noresult', extensionName: 'rt_pages_tree_icons')}</f:be.infobox>
                             </f:else>
                         </f:if>
 
@@ -53,7 +53,7 @@
             <div class="panel panel-tab">
                 <div class="panel-body">
                     <f:be.infobox title="{f:translate(key:'about.Syradev.text', extensionName: 'rt_pages_tree_icons')}" disableIcon="TRUE" state="-2">
-                        <f:image src="EXT:rt_pages_tree_icons/Resources/Public/syradev_2023.svg" alt="Syradev" />
+                        <f:image width="160" height="160" src="EXT:rt_pages_tree_icons/Resources/Public/syradev_2024.svg" alt="Syradev" />
                     </f:be.infobox>
                 </div>
             </div>

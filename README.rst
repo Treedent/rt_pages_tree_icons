@@ -1,4 +1,4 @@
-|LatestStableVersion|_ |TYPO3V12|_ |TYPO3V11|_ |Php|_ |TotalDownloads|_ |MonthlyDownloads|_ |Licence|_ |Localized|_
+|LatestStableVersion|_ |TYPO3V12|_ |Php|_ |TotalDownloads|_ |MonthlyDownloads|_ |Licence|_ |Localized|_
 
 .. |LatestStableVersion| image:: https://poser.pugx.org/syradev/rt_pages_tree_icons/v
    :alt: Latest Stable Version
@@ -7,10 +7,6 @@
 .. |TYPO3V12| image:: https://img.shields.io/badge/TYPO3-12-orange.svg?logo=typo3
    :alt: TYPO3 V12
 .. _TYPO3V12: https://get.typo3.org/version/12
-
-.. |TYPO3V11| image:: https://img.shields.io/badge/TYPO3-11-orange.svg?logo=typo3
-   :alt: TYPO3 V11
-.. _TYPO3V11: https://get.typo3.org/version/11
 
 .. |Php| image:: https://img.shields.io/packagist/dependency-v/syradev/rt_pages_tree_icons/php?logo=php&color=%237a86b8
    :alt: PHP Version Required
@@ -40,6 +36,7 @@ TYPO3 Extension ``rt_pages_tree_icons``
     - TYPO3 module to manage Pages treeview SVG icons.
     - You can also use the icons of this extension in your Fluid frontend or backend templates using the Icons usage helper submodule.
     - This extension comes with translations in French, English, German, Italian and Spanish.
+    - Requires TYPO3 12.4 LTS (also ELTS) and PHP 8.1 to 8.3.
 
 
 :Repository: https://github.com/Treedent/rt_pages_tree_icons
@@ -64,4 +61,15 @@ TYPO3 Extension ``rt_pages_tree_icons``
 
 |
 
-Syradev © 2023
+What's new in 6.2
+=================
+
+- TYPO3 12.4 LTS only, rebuilt on the TYPO3 12 APIs (ES6 JavaScript modules, Content-Security-Policy, DataHandler with permission checks).
+- New application icons (Claude, Claude Code, Copilot, DeepSeek, Gemini, Grok, Kimi, Meta, Mistral, OpenCode, Perplexity, Qwen, Threads) and new symbols.
+- The name of the current page icon is shown under it in the module.
+- A page hidden in menu automatically gets the semi-transparent variant of its icon, whatever the way it is saved.
+- Page properties: the icon list shows each icon once (no hidden in menu or shortcut variants), at 32px, on a white background.
+
+|
+
+Syradev © (c) 2026

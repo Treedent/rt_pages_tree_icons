@@ -234,3 +234,18 @@ div.syradev {
     }
   }
 }
+
+// Page icon of the module header, with its name underneath
+div.media-left.rticon-figure {
+  flex-direction: column;
+  align-items: center;
+
+  .rticon-label {
+    margin-top: 6px;
+    max-width: 96px;
+    font-size: .75em;
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+}
