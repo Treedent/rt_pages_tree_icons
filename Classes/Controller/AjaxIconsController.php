@@ -8,13 +8,17 @@ namespace Syradev\RtPagesTreeIcons\Controller;
 
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
+use TYPO3\CMS\Backend\Module\ModuleProvider;
 use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Core\Http\HtmlResponse;
 use TYPO3\CMS\Core\Http\JsonResponse;
+use TYPO3\CMS\Core\Imaging\IconRegistry;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\CMS\Core\View\ViewFactoryData;
+use TYPO3\CMS\Core\View\ViewFactoryInterface;
 use Syradev\RtPagesTreeIcons\Utility\DefaultPageIcon;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
-use TYPO3\CMS\Fluid\View\StandaloneView;
+use TYPO3\CMS\Fluid\View\FluidViewAdapter;
 
 /***************************************************************
  *
@@ -47,6 +51,11 @@ use TYPO3\CMS\Fluid\View\StandaloneView;
  */
 final class AjaxIconsController
 {
+    public function __construct(
+        private readonly ViewFactoryInterface $viewFactory,
+        private readonly ModuleProvider $moduleProvider,
+        private readonly IconRegistry $iconRegistry,
+    ) {}
 
     /**
      * Ajax function to render All icons listed by category
@@ -66,7 +75,7 @@ final class AjaxIconsController
 
         if (isset($postVars['action']) && $postVars['action'] === 'iconsHelper') {
             $tab = 'symbol';
-            $selectedIcon = 'symbcocotier';
+            $selectedIcon = PageIconsController::HELPER_INITIAL_ICON;
         } else {
             $pageModule = (string)($postVars['pageModule'] ?? '');
             $pageDoktype = (int)($postVars['pageDoktype'] ?? 1);
@@ -131,24 +140,28 @@ final class AjaxIconsController
             'tab' => $tab,
             'selectedIcon' => $selectedIcon
         ];
-        return new HtmlResponse($this->minify($this->getPartialTemplate('PageIcons/AllIcons', $iconsVars)));
+        return new HtmlResponse($this->getPartialTemplate('PageIcons/AllIcons', $iconsVars));
     }
 
     /**
      * The AJAX routes serve the "Page Tree Icons" module only: the user needs access to it
+     * (same check as the Core module routing: module access rights and workspace restrictions)
      */
     private function hasModuleAccess(): bool
     {
         $backendUser = $GLOBALS['BE_USER'] ?? null;
         return $backendUser instanceof BackendUserAuthentication
-            && $backendUser->check('modules', 'web_RtPagesTreeIconsRtptim1');
+            && $this->moduleProvider->accessGranted('web_RtPagesTreeIconsRtptim1', $backendUser);
     }
 
     /**
      * Returns a TCA select item as the list used by the templates:
      * [0 => label, 1 => value, 2 => icon, 3 => group, 4 => description].
-     * Items are read by their keys (associative TCA items, TYPO3 v12.3+),
+     * Items are read by their keys (associative TCA items, TYPO3 v12.3+, required in v13),
      * see https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/12.3/Deprecation-99739-IndexedArrayKeysForTCAItems.html
+     *
+     * @param array<int|string, mixed> $item
+     * @return array{0: string, 1: string, 2: string, 3: string, 4: mixed}
      */
     private static function itemAsList(array $item): array
     {
@@ -165,33 +178,20 @@ final class AjaxIconsController
      * Get partial template html from its name
      *
      * @param string $partialName
-     * @param array $variables
+     * @param array<string, mixed> $variables
      * @return string
      */
     private function getPartialTemplate(string $partialName, array $variables = []): string
     {
-        $extTemplatePath = 'EXT:rt_pages_tree_icons/Resources/Private/';
-        $standaloneView = GeneralUtility::makeInstance(StandaloneView::class);
-        $standaloneView->setFormat('html');
-        $standaloneView->setPartialRootPaths([GeneralUtility::getFileAbsFileName($extTemplatePath . 'Partials')]);
-        return $standaloneView->renderPartial($partialName, NULL, $variables);
-    }
-
-    /**
-     * Minify HTML
-     * @param string $html
-     * @return string
-     */
-    private function minify(string $html = ''): string
-    {
-        $sr = array(
-            '/\/\*\*.\*\//' => ' ',
-            '/\n/' => ' ',
-            '/\t/' => ' ',
-            '/[ ]+/' => ' ',
-            '/\>\s\<(?:(?!(?:a|b|strong|img|em|i|span|small|big)[ ]))/' => '><'
-        );
-        return preg_replace(array_keys($sr), array_values($sr), $html);
+        // StandaloneView is deprecated since TYPO3 v13.3, views are created by the ViewFactory
+        $view = $this->viewFactory->create(new ViewFactoryData(
+            partialRootPaths: ['EXT:rt_pages_tree_icons/Resources/Private/Partials'],
+            format: 'html',
+        ));
+        if (!$view instanceof FluidViewAdapter) {
+            throw new \RuntimeException('A Fluid view is needed to render partials', 1766300000);
+        }
+        return (string)$view->renderPartial($partialName, null, $variables);
     }
 
     /**
@@ -210,7 +210,7 @@ final class AjaxIconsController
         $words = GeneralUtility::trimExplode(' ', (string)($postVars['searchWords'] ?? ''), true);
         $icons = [];
         if ($words === []) {
-            return new HtmlResponse($this->minify($this->getPartialTemplate('PageIcons/FindIcons', ['icons' => []])));
+            return new HtmlResponse($this->getPartialTemplate('PageIcons/FindIcons', ['icons' => []]));
         }
         // Search words are matched literally: regex characters such as "(" must not break the pattern
         $searchWords = '/' . implode('|', array_map(static fn(string $word): string => preg_quote($word, '/'), $words)) . '/i';
@@ -237,8 +237,10 @@ final class AjaxIconsController
                 $declared_icons[4] = 'svg';
             }
 
-            // Construct the search words area
-            $iconInfos = implode(' ', $declared_icons);
+            // Searched text: label, value and colour words of the description. The icon identifier
+            // (apps-pagetree-...) and the "svg" marker are left out: every icon would match them.
+            $iconInfos = $declared_icons[0] . ' ' . $declared_icons[1] . ' '
+                . preg_replace('/\bsvg\b/i', '', (string)$declared_icons[4]);
 
             //Remove Shortcut and Semi-transparent Icons
             if (str_ends_with($declared_icons[1], '-s') || str_ends_with($declared_icons[1], '-h')) {
@@ -253,7 +255,7 @@ final class AjaxIconsController
         $iconsVars = [
             'icons' => $icons
         ];
-        return new HtmlResponse($this->minify($this->getPartialTemplate('PageIcons/FindIcons', $iconsVars)));
+        return new HtmlResponse($this->getPartialTemplate('PageIcons/FindIcons', $iconsVars));
     }
 
     /**
@@ -285,7 +287,8 @@ final class AjaxIconsController
                     'icon' => $declared_icons[2],
                     'iconSize' => $newIconSize
                 ];
-                if ($semiTransparent === 'true') {
+                // Semi-transparent variant, only for the icons that have one
+                if ($semiTransparent === 'true' && $this->iconRegistry->isRegistered($newIcon['icon'] . '-h')) {
                     $newIcon['icon'] .= '-h';
                 }
                 break;
@@ -295,7 +298,7 @@ final class AjaxIconsController
             return new JsonResponse(['error' => 'Unknown icon'], 400);
         }
         $newIconInfos = [
-            'partialView' => $this->minify($this->getPartialTemplate('PageIcons/NewIcon', $newIcon)),
+            'partialView' => $this->getPartialTemplate('PageIcons/NewIcon', $newIcon),
             'icon' => $newIcon['icon']
         ];
         return new JsonResponse(['newIconInfos' => $newIconInfos]);

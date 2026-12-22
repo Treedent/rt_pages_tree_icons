@@ -571,12 +571,10 @@ $pageIcons = [
     ['label' => 'Perplexity', 'value' => 'appperplexity-h', 'icon' => 'apps-pagetree-perplexity-h', 'group' => 'app', 'description' => 'svg'],
     ['label' => 'Qwen', 'value' => 'appqwen', 'icon' => 'apps-pagetree-qwen', 'group' => 'app', 'description' => 'svg purple violet lila porpora púrpura'],
     ['label' => 'Qwen', 'value' => 'appqwen-h', 'icon' => 'apps-pagetree-qwen-h', 'group' => 'app', 'description' => 'svg'],
-    ['label' => 'Threads', 'value' => 'appthreads', 'icon' => 'apps-pagetree-threads', 'group' => 'app', 'description' => 'svg black noir schwarz negra negro'],
-    ['label' => 'Threads', 'value' => 'appthreads-h', 'icon' => 'apps-pagetree-threads-h', 'group' => 'app', 'description' => 'svg'],
     ['label' => 'Microsoft Azure', 'value' => 'appmsazure', 'icon' => 'apps-pagetree-microsoft-azure', 'group' => 'app', 'description' => 'svg blue bleu blau blu azul'],
     ['label' => 'Microsoft Azure', 'value' => 'appmsazure-h', 'icon' => 'apps-pagetree-microsoft-azure-h', 'group' => 'app', 'description' => 'svg'],
     ['label' => 'Amazon Web Services', 'value' => 'appmsaws', 'icon' => 'apps-pagetree-aws', 'group' => 'app', 'description' => 'svg orange arancione naranja'],
-    ['label' => 'Amazon Web Services', 'value' => 'appaws-h', 'icon' => 'apps-pagetree-aws-h', 'group' => 'app', 'description' => 'svg'],
+    ['label' => 'Amazon Web Services', 'value' => 'appmsaws-h', 'icon' => 'apps-pagetree-aws-h', 'group' => 'app', 'description' => 'svg'],
     ['label' => 'Infomaniak', 'value' => 'appinfomaniak', 'icon' => 'apps-pagetree-infomaniak', 'group' => 'app', 'description' => 'svg blue bleu blau blu azul'],
     ['label' => 'Infomaniak', 'value' => 'appinfomaniak-h', 'icon' => 'apps-pagetree-infomaniak-h', 'group' => 'app', 'description' => 'svg'],
     ['label' => 'nvidia', 'value' => 'appnvidia', 'icon' => 'apps-pagetree-nvidia', 'group' => 'app', 'description' => 'svg green vert grün verde'],
@@ -640,7 +638,7 @@ $pageIcons = [
     ['label' => 'Python', 'value' => 'apppython', 'icon' => 'apps-pagetree-python', 'group' => 'app', 'description' => 'svg'],
     ['label' => 'Python', 'value' => 'apppython-h', 'icon' => 'apps-pagetree-python-h', 'group' => 'app', 'description' => 'svg'],
     ['label' => 'Apache HTTP', 'value' => 'appapachehttp', 'icon' => 'apps-pagetree-apachehttp', 'group' => 'app', 'description' => 'svg red rouge rot rossa roja'],
-    ['label' => 'Apache HTTP', 'value' => 'appachehttp-h', 'icon' => 'apps-pagetree-apachehttp-h', 'group' => 'app', 'description' => 'svg'],
+    ['label' => 'Apache HTTP', 'value' => 'appapachehttp-h', 'icon' => 'apps-pagetree-apachehttp-h', 'group' => 'app', 'description' => 'svg'],
     ['label' => 'Nginx', 'value' => 'appnginx', 'icon' => 'apps-pagetree-nginx', 'group' => 'app', 'description' => 'svg green vert grün verde'],
     ['label' => 'Nginx', 'value' => 'appnginx-h', 'icon' => 'apps-pagetree-nginx-h', 'group' => 'app', 'description' => 'svg'],
     ['label' => 'Maria DB', 'value' => 'appmariadb', 'icon' => 'apps-pagetree-mariadb', 'group' => 'app', 'description' => 'svg black noir schwarz negra negro'],
@@ -823,17 +821,14 @@ $pageIcons = [
     ['label' => $langFile . 'number10', 'value' => 'number10', 'icon' => 'apps-pagetree-alphanum-10', 'group' => 'alphanum', 'description' => 'svg orange arancione naranja'],
     ['label' => $langFile . 'number10', 'value' => 'number10-h', 'icon' => 'apps-pagetree-alphanum-10-h', 'group' => 'alphanum', 'description' => 'svg']
 ];
-$diplayIconsInBehaviourTab = 0;
-
-// Get extension configuration
+// Get extension configuration (TYPO3 writes the ext_conf_template.txt defaults when the settings are missing);
+// if it still cannot be read, the defaults apply here: the icons are always registered
 $extConf = [];
 try {
     $extConf = GeneralUtility::makeInstance(ExtensionConfiguration::class)->get('rt_pages_tree_icons');
-} catch (ExtensionConfigurationExtensionNotConfiguredException|ExtensionConfigurationPathDoesNotExistException $e) {
-    return false;
+} catch (ExtensionConfigurationExtensionNotConfiguredException|ExtensionConfigurationPathDoesNotExistException) {
 }
-
-$diplayIconsInBehaviourTab = (bool)($extConf['diplayIconsInBehaviourTab'] ?? true);
+$diplayIconsInBehaviourTab = (bool)(is_array($extConf) ? ($extConf['diplayIconsInBehaviourTab'] ?? true) : true);
 
 // The Core icon list is replaced by one without the "-h" (hidden in menu) and "-s" (shortcut) variants
 $GLOBALS['TCA']['pages']['columns']['module']['config']['fieldWizard']['selectIcons']['disabled'] = true;
@@ -842,7 +837,28 @@ $GLOBALS['TCA']['pages']['columns']['module']['config']['fieldWizard']['rtPagesT
     'disabled' => !$diplayIconsInBehaviourTab,
 ];
 
+// Labels of the icon groups (<optgroup> of the "Contains Plugin" select), as the module tabs
+$GLOBALS['TCA']['pages']['columns']['module']['config']['itemGroups'] = array_merge(
+    $GLOBALS['TCA']['pages']['columns']['module']['config']['itemGroups'] ?? [],
+    [
+        'default' => $langFile . 'category.typo3Embedded',
+        'page' => $langFile . 'category.pages',
+        'folder' => $langFile . 'category.folders',
+        'symbol' => $langFile . 'category.symbols',
+        'app' => $langFile . 'category.applications',
+        'social' => $langFile . 'category.socials',
+        'alphanum' => $langFile . 'category.alphanum',
+    ]
+);
+
 foreach ($pageIcons as $iconsParams) {
     $GLOBALS['TCA']['pages']['columns']['module']['config']['items'][] = $iconsParams;
     $GLOBALS['TCA']['pages']['ctrl']['typeicon_classes']['contains-' . $iconsParams['value']] = $iconsParams['icon'];
+}
+
+// Values no longer offered, still shown for the pages that use them until the upgrade wizard
+// "rtPagesTreeIconsLegacyValues" replaces them (Updates\LegacyIconValuesUpgradeWizard)
+foreach (\Syradev\RtPagesTreeIcons\Updates\LegacyIconValuesUpgradeWizard::LEGACY_VALUES as $legacyValue => $newValue) {
+    $GLOBALS['TCA']['pages']['ctrl']['typeicon_classes']['contains-' . $legacyValue]
+        = $GLOBALS['TCA']['pages']['ctrl']['typeicon_classes']['contains-' . $newValue];
 }

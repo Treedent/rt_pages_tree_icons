@@ -9,7 +9,9 @@
  * Page icon chooser (module "list" action).
  */
 import '@typo3/backend/input/clearable.js';
-import { loadInto, markCurrent } from '@syradev/rt-pages-tree-icons/shared.js';
+import Modal from '@typo3/backend/modal.js';
+import Severity from '@typo3/backend/severity.js';
+import { enableKeyboard, loadInto, markCurrent } from '@syradev/rt-pages-tree-icons/shared.js';
 
 const iconsContainer = document.querySelector('#icons-container');
 const newIcon = document.querySelector('#newIcon');
@@ -28,6 +30,7 @@ const loadIcons = () => {
 };
 
 if (iconsContainer !== null && pageId !== null) {
+  enableKeyboard(iconsContainer);
   iconsContainer.addEventListener('click', (e) => {
     const li = e.target.closest('li');
     if (li && li.dataset.icon !== undefined) {
@@ -40,9 +43,22 @@ if (iconsContainer !== null && pageId !== null) {
   const setSubpages = document.querySelector('a[data-name="_setsubpages"]');
   if (setSubpages !== null) {
     setSubpages.addEventListener('click', (e) => {
-      if (e.currentTarget.dataset.value === '2') {
-        setSubpagesIconsForm.submit();
+      e.preventDefault();
+      if (e.currentTarget.dataset.value !== '2') {
+        return;
       }
+      // The icons of all the subpages are replaced: the editor confirms first
+      const texts = setSubpagesIconsForm.dataset;
+      const modal = Modal.confirm(texts.confirmTitle, texts.confirmMessage, Severity.warning, [
+        { text: texts.confirmCancel, active: true, btnClass: 'btn-default', name: 'cancel' },
+        { text: texts.confirmApply, btnClass: 'btn-warning', name: 'apply' },
+      ]);
+      modal.addEventListener('button.clicked', (event) => {
+        modal.hideModal();
+        if (event.target.name === 'apply') {
+          setSubpagesIconsForm.submit();
+        }
+      });
     });
   }
 

@@ -14,7 +14,7 @@ use TYPO3\CMS\Core\Utility\MathUtility;
  * - hidden in menu: the "-h" variant of the icon is used when it exists;
  * - shown in menu: the "-h" suffix is removed.
  * The Core shows the "contains-<module>" icon for any page with a module value and ignores nav_hide.
- * See https://docs.typo3.org/m/typo3/reference-coreapi/12.4/en-us/ApiOverview/Hooks/DataHandler/Index.html
+ * See https://docs.typo3.org/m/typo3/reference-coreapi/13.4/en-us/ApiOverview/Hooks/DataHandler/Index.html
  */
 final class HiddenInMenuIconHook
 {
@@ -32,8 +32,9 @@ final class HiddenInMenuIconHook
             return;
         }
 
+        // Current values of the page, in the workspace of the user (live record otherwise)
         $record = MathUtility::canBeInterpretedAsInteger($id)
-            ? (BackendUtility::getRecord('pages', (int)$id, 'module,nav_hide') ?? [])
+            ? (BackendUtility::getRecordWSOL('pages', (int)$id, 'module,nav_hide') ?? [])
             : [];
         $module = (string)($incomingFieldArray['module'] ?? $record['module'] ?? '');
         if ($module === '') {

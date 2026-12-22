@@ -49,7 +49,7 @@ class SearchComponent extends AbstractButton
     {
         return '<div class="input-group input-group-sm form-control-clearable">
             <input type="search" class="form-control t3js-clearable" id="search-words" placeholder="' . htmlspecialchars($this->getTitle()) . '" aria-describedby="btn-search" spellcheck="false">
-            <button class="btn btn-outline-dark" type="button" id="btn-search">
+            <button class="btn btn-default" type="button" id="btn-search">
                 ' . $this->getIcon()->render() . '
             </button>
         </div>';

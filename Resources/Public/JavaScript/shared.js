@@ -38,6 +38,26 @@ export function loadInto(container, routeName, body) {
  * Marks the clicked icon of a list as current.
  */
 export function markCurrent(li) {
-  li.parentElement.querySelectorAll('li.icon-current').forEach((icon) => icon.classList.remove('icon-current'));
+  li.parentElement.querySelectorAll('li.icon-current').forEach((icon) => {
+    icon.classList.remove('icon-current');
+    icon.setAttribute('aria-pressed', 'false');
+  });
   li.classList.add('icon-current');
+  li.setAttribute('aria-pressed', 'true');
+}
+
+/**
+ * Keyboard access to the icons (role="button"): Enter or Space chooses the focused icon, as a click
+ */
+export function enableKeyboard(container) {
+  container.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') {
+      return;
+    }
+    const li = e.target.closest('li[data-icon]');
+    if (li) {
+      e.preventDefault();
+      li.click();
+    }
+  });
 }

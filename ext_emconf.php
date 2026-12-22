@@ -20,11 +20,12 @@ $EM_CONF[$_EXTKEY] = [
     'author_email' => 'syradev@proton.me',
     'author_company' => 'Syradev',
     'state' => 'stable',
-    'version' => '6.2.0',
+    'version' => '7.0.0',
     'constraints' => [
         'depends' => [
-            'php' => '8.1.0-8.3.99',
-            'typo3' => '12.4.0-12.4.99'
+            'php' => '8.2.0-8.4.99',
+            'typo3' => '13.4.0-13.4.99',
+            'install' => '13.4.0-13.4.99',
         ],
         'conflicts' => [],
         'suggests' => [],

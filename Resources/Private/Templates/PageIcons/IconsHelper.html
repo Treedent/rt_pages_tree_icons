@@ -1,7 +1,7 @@
 <html
     lang="en"
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
-    xmlns:core="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
     data-namespace-typo3-fluid="true">
 
 <f:layout name="Module"/>
@@ -12,18 +12,7 @@
     />
     <div class="card">
         <div class="card-header" id="new-icon-container">
-            <div class="card-icon">
-                <core:icon identifier="actions-pagetree-change-page-icon" size="large"/>
-            </div>
-            <div class="card-header-body">
-                <div class="card-code">
-                    <code id="iconFluidTag">
-                        &lbrace;namespace core=TYPO3\CMS\Core\ViewHelpers&rbrace;
-                        <br>
-                        &lt;core:icon identifier="actions-pagetree-change-page-icon"  size="large"/&gt;
-                    </code>
-                </div>
-            </div>
+            <f:render partial="PageIcons/NewIcon" arguments="{icon: initialIcon, iconSize: 'large'}"/>
         </div>
         <div class="card-body">
             <p class="card-text">
@@ -33,10 +22,8 @@
         <div class="card-footer">
             <form>
 
-                <f:form.hidden id="iconName" value="symbcocotier"/>
-                <f:form.hidden id="icon" value="actions-pagetree-change-page-icon"/>
-                <f:form.hidden id="copySuccessTitle" value="{copySuccessTitle}"/>
-                <f:form.hidden id="copySuccessMessage" value="{copySuccessMessage}"/>
+                <f:form.hidden id="iconName" value="{initialIconName}"/>
+                <f:form.hidden id="icon" value="{initialIcon}"/>
                 <f:form.hidden id="searchWarningTitle" value="{searchWarningTitle}"/>
                 <f:form.hidden id="searchWarningMessage" value="{searchWarningMessage}"/>
 

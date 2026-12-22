@@ -1,5 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
-      xmlns:core="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
       data-namespace-typo3-fluid="true" lang="en">
 
 <f:variable name="searchResults"><f:translate key="search.results" extensionName="rt_pages_tree_icons"/></f:variable>
@@ -31,7 +31,8 @@
                             <f:then>
                                 <ul>
                                     <f:for each="{icons}" as="icon">
-                                        <li data-icon="{icon.1}"
+                                        <li data-icon="{icon.1}" role="button" tabindex="0"
+                                            aria-pressed="{f:if(condition: '{selectedIcon}=={icon.1}', then: 'true', else: 'false')}"
                                             class="icon-container text-center{f:if(condition: '{selectedIcon}=={icon.1}', then: ' icon-current', else: '')}">
                                             <core:icon identifier="{icon.2}" size="large"/>
                                             <br>

@@ -136,7 +136,7 @@
 				<source>TYPO3 logo orange</source>
 			</trans-unit>
 			<trans-unit id="backLoginBackColor" resname="backLoginBackColor">
-				<source>Login form background color:Change the background color value of the TYPO3 backend login form (Need to flush system cache).</source>
+				<source>Login form background color (#rrggbb):Change the background color value of the TYPO3 backend login form (Need to flush system cache).</source>
 			</trans-unit>
 			<trans-unit id="backLoginBorderRadius" resname="backLoginBorderRadius">
 				<source>Login form border radius:Change the border radius value of the TYPO3 backend login form (Need to flush system cache).</source>
@@ -191,9 +191,6 @@
 			</trans-unit>
 			<trans-unit id="copy" resname="copy">
 				<source>Copy</source>
-			</trans-unit>
-			<trans-unit id="copy.success" resname="copy.success">
-				<source>The viewhelper &lt;core:icon /&gt; has been successfully copied</source>
 			</trans-unit>
 			<trans-unit id="cross" resname="cross">
 				<source>Cross</source>
@@ -977,6 +974,27 @@
 			</trans-unit>
 			<trans-unit id="user.frontend" resname="user.frontend">
 				<source>Frontend user</source>
+			</trans-unit>
+			<trans-unit id="confirm.subpages" resname="confirm.subpages">
+				<source>Replace the icon of the subpages of "%2$s"? Pages concerned: %1$d.</source>
+			</trans-unit>
+			<trans-unit id="success.icons" resname="success.icons">
+				<source>Icon changed. Pages updated: %d.</source>
+			</trans-unit>
+			<trans-unit id="iconSize.default" resname="iconSize.default">
+				<source>Default - 1em</source>
+			</trans-unit>
+			<trans-unit id="iconSize.small" resname="iconSize.small">
+				<source>Small - 16px</source>
+			</trans-unit>
+			<trans-unit id="iconSize.medium" resname="iconSize.medium">
+				<source>Medium - 32px</source>
+			</trans-unit>
+			<trans-unit id="iconSize.large" resname="iconSize.large">
+				<source>Large - 48px</source>
+			</trans-unit>
+			<trans-unit id="iconSize.mega" resname="iconSize.mega">
+				<source>Mega - 64px</source>
 			</trans-unit>
 		</body>
 	</file>

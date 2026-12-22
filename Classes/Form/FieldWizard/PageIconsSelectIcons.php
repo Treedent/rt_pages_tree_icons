@@ -6,8 +6,8 @@ namespace Syradev\RtPagesTreeIcons\Form\FieldWizard;
 
 use TYPO3\CMS\Backend\Form\AbstractNode;
 use TYPO3\CMS\Backend\Form\Utility\FormEngineUtility;
-use TYPO3\CMS\Core\Imaging\Icon;
 use TYPO3\CMS\Core\Imaging\IconFactory;
+use TYPO3\CMS\Core\Imaging\IconSize;
 use TYPO3\CMS\Core\Imaging\IconRegistry;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
@@ -29,6 +29,9 @@ final class PageIconsSelectIcons extends AbstractNode
      */
     private const HIDDEN_SUFFIXES = ['-h', '-s'];
 
+    /**
+     * @return array<string, mixed>
+     */
     public function render(): array
     {
         $result = $this->initializeResultArray();
@@ -48,16 +51,16 @@ final class PageIconsSelectIcons extends AbstractNode
             $icon = '';
             if (!empty($item['icon']) && !$this->isVariant($value)) {
                 $icon = $iconRegistry->isRegistered((string)$item['icon'])
-                    ? $iconFactory->getIcon((string)$item['icon'], Icon::SIZE_MEDIUM)->setTitle($label)->render()
+                    ? $iconFactory->getIcon((string)$item['icon'], IconSize::MEDIUM)->setTitle($label)->render()
                     : FormEngineUtility::getIconHtml($item['icon'], $label, $label);
             }
             if ($icon !== '') {
                 $html[] = '<div class="form-wizard-icon-list-item">';
-                $html[] = '<a class="' . ($fieldValue === $value ? ' active' : '') . '" href="#"'
+                $html[] = '<button type="button" class="' . ($fieldValue === $value ? ' active' : '') . '"'
                     . ' title="' . htmlspecialchars($label, ENT_COMPAT, 'UTF-8', false) . '"'
                     . ' data-select-index="' . $selectItemCounter . '">';
                 $html[] = $icon;
-                $html[] = '</a>';
+                $html[] = '</button>';
                 $html[] = '</div>';
             }
             $selectItemCounter++;

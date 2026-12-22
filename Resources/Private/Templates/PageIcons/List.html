@@ -34,14 +34,15 @@
             <input type="hidden" id="searchWarningMessage" value="{searchWarningMessage}">
         </f:form>
         <f:form id="setSubpagesIconsForm" method="post" action="changeSubpagesIcons" controller="PageIcons"
-                enctype="multipart/form-data">
+                enctype="multipart/form-data"
+                data="{confirmSubpages}">
             <input type="hidden" id="pagePid" name="pagePid" value="{pageId}">
             <input type="hidden" id="newSubIcon" name="newSubIcon" value="{selectedIcon}">
         </f:form>
     </div>
 
-    <div class="callout callout-warning">
-        <div class="media">
+    <div class="callout callout-warning rticon-callout">
+        <div class="media rticon-header">
             <div class="media-left rticon-figure">
                 <div class="rticon-markups">
                     <core:icon identifier="{pageInfos.pageIcon}" size="large"/>

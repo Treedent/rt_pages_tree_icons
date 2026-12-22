@@ -49,9 +49,10 @@ use TYPO3\CMS\Core\Database\Query\Restriction\DeletedRestriction;
 use TYPO3\CMS\Core\Database\Query\Restriction\WorkspaceRestriction;
 use TYPO3\CMS\Core\DataHandling\DataHandler;
 use TYPO3\CMS\Core\Http\RedirectResponse;
-use TYPO3\CMS\Core\Imaging\Icon;
 use TYPO3\CMS\Core\Imaging\IconFactory;
+use TYPO3\CMS\Core\Imaging\IconSize;
 use TYPO3\CMS\Core\Localization\LanguageService;
+use TYPO3\CMS\Core\Page\PageRenderer;
 use TYPO3\CMS\Core\Package\Exception as T3Exception;
 use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
 use TYPO3\CMS\Core\Type\Bitmask\Permission;
@@ -86,6 +87,11 @@ final class PageIconsController extends ActionController
      * @param ModuleTemplateFactory $moduleTemplateFactory
      * @param IconFactory $iconFactory
      */
+    /**
+     * Icon value selected when the icons usage helper opens
+     */
+    public const HELPER_INITIAL_ICON = 'symbcocotier';
+
     public function __construct(ModuleTemplateFactory $moduleTemplateFactory, IconFactory $iconFactory)
     {
         $this->moduleTemplateFactory = $moduleTemplateFactory;
@@ -102,12 +108,9 @@ final class PageIconsController extends ActionController
     public function listAction(): ResponseInterface
     {
 
-        $version = ExtensionManagementUtility::getExtensionVersion('rt_pages_tree_icons');
-        if (str_starts_with($version, 'v')) {
-            $version = substr($version, 1);
-        }
+        $version = $this->getExtensionVersion();
         $pageId = 0;
-        if (isset($this->request->getQueryParams()['id']) && $this->request->getQueryParams()['id'] !== null) {
+        if (isset($this->request->getQueryParams()['id'])) {
             $pageId = (int)$this->request->getQueryParams()['id'];
         }
         $perms_clause = $this->getBackendUser()->getPagePermsClause(Permission::PAGE_SHOW);
@@ -144,12 +147,34 @@ final class PageIconsController extends ActionController
             $searchWarningTitle = LocalizationUtility::translate('actionmenu.list', 'rt_pages_tree_icons');
             $searchWarningMessage = LocalizationUtility::translate('search.warning', 'rt_pages_tree_icons');
 
+            // Icon applied when no other icon is chosen: the current one, without its "-h" (hidden in
+            // menu) or "-s" (shortcut) suffix, which the save actions add again when needed
+            $selectedIcon = $pageInfos['module'];
+            if (str_ends_with($selectedIcon, '-h') || str_ends_with($selectedIcon, '-s')) {
+                $selectedIcon = substr($selectedIcon, 0, -2);
+            }
+            if (!$this->isAllowedIcon($selectedIcon)) {
+                $selectedIcon = $pageInfos['module'];
+            }
+
             // Send page infos to view
             $this->moduleTemplate->assignMultiple([
                 'version' => $version,
                 'pageId' => $pageId,
                 'page0' => false,
                 'pageInfos' => $pageInfos,
+                'selectedIcon' => $selectedIcon,
+                // Texts of the "Apply to subpages" confirmation (data-* attributes of its form)
+                'confirmSubpages' => [
+                    'confirm-title' => LocalizationUtility::translate('apply_subpages', 'rt_pages_tree_icons'),
+                    'confirm-message' => LocalizationUtility::translate(
+                        'confirm.subpages',
+                        'rt_pages_tree_icons',
+                        [count($this->getSubpages($pageId)), $pageInfos['title']]
+                    ),
+                    'confirm-cancel' => $this->getLanguageService()->sL('LLL:EXT:core/Resources/Private/Language/locallang_common.xlf:cancel'),
+                    'confirm-apply' => LocalizationUtility::translate('apply_subpages', 'rt_pages_tree_icons'),
+                ],
                 'searchWarningTitle' => $searchWarningTitle,
                 'searchWarningMessage' => $searchWarningMessage
             ]);
@@ -173,7 +198,7 @@ final class PageIconsController extends ActionController
     /**
      * Utils: get Page Information
      * @param int $pageId
-     * @return array
+     * @return array{module: string, title: string, doktype: int, nav_hide: bool, hidden: bool, limited: bool, fe_group: string, is_siteroot: bool}
      */
     private function getPageInfos(int $pageId): array
     {
@@ -230,6 +255,26 @@ final class PageIconsController extends ActionController
     }
 
     /**
+     * Version of the extension shown in the module. In Composer mode the package version can be
+     * a branch name such as "dev-master" (path or VCS repository): the ext_emconf.php version is used then.
+     * @throws T3Exception
+     */
+    private function getExtensionVersion(): string
+    {
+        $version = ltrim(ExtensionManagementUtility::getExtensionVersion('rt_pages_tree_icons'), 'v');
+        if (preg_match('/^\d+\.\d+/', $version) !== 1) {
+            $emconfFile = ExtensionManagementUtility::extPath('rt_pages_tree_icons', 'ext_emconf.php');
+            if (is_file($emconfFile)) {
+                $_EXTKEY = 'rt_pages_tree_icons';
+                $EM_CONF = [];
+                include $emconfFile;
+                $version = (string)($EM_CONF[$_EXTKEY]['version'] ?? $version);
+            }
+        }
+        return $version;
+    }
+
+    /**
      * action icons helper
      *
      * @return ResponseInterface display
@@ -237,14 +282,20 @@ final class PageIconsController extends ActionController
      */
     public function iconsHelperAction(): ResponseInterface
     {
-        $iconSizes = ['default' => 'Default - 1em', 'small' => 'Small - 16px', 'medium' => 'Medium - 32px', 'large' => 'Large - 48px', 'mega' => 'Mega - 64px'];
-        $moduleTitle = $copySuccessTitle = $searchWarningTitle = LocalizationUtility::translate('actionmenu.iconsHelper', 'rt_pages_tree_icons');
-        $copySuccessMessage = LocalizationUtility::translate('copy.success', 'rt_pages_tree_icons');
+        $iconSizes = [];
+        foreach (['default', 'small', 'medium', 'large', 'mega'] as $size) {
+            $iconSizes[$size] = LocalizationUtility::translate('iconSize.' . $size, 'rt_pages_tree_icons');
+        }
+        $moduleTitle = $searchWarningTitle = LocalizationUtility::translate('actionmenu.iconsHelper', 'rt_pages_tree_icons');
         $searchWarningMessage = LocalizationUtility::translate('search.warning', 'rt_pages_tree_icons');
+        // Labels of the Core copyToClipboard() notifications
+        GeneralUtility::makeInstance(PageRenderer::class)
+            ->addInlineLanguageLabelFile('EXT:backend/Resources/Private/Language/locallang_copytoclipboard.xlf');
         $this->moduleTemplate->assignMultiple([
             'iconSizes' => $iconSizes,
-            'copySuccessTitle' => $copySuccessTitle,
-            'copySuccessMessage' => $copySuccessMessage,
+            // Icon selected when the helper opens: its preview and code are shown at once
+            'initialIconName' => self::HELPER_INITIAL_ICON,
+            'initialIcon' => $this->getPageIcon(self::HELPER_INITIAL_ICON) ?: 'actions-pagetree-change-page-icon',
             'searchWarningTitle' => $searchWarningTitle,
             'searchWarningMessage' => $searchWarningMessage
         ]);
@@ -254,7 +305,7 @@ final class PageIconsController extends ActionController
 
     /**
      * Renders a template of Resources/Private/Templates/ with the Core "Module" layout
-     * (ModuleTemplate API of TYPO3 v12), showing the Extbase flash messages of this module.
+     * (ModuleTemplate API of TYPO3 v12+), showing the Extbase flash messages of this module.
      * See https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/12.0/Feature-96730-SimplifiedExtbackendModuleTemplateAPI.html
      */
     private function renderModule(string $templateName): ResponseInterface
@@ -348,6 +399,11 @@ final class PageIconsController extends ActionController
                 $this->addFlashMessage(implode(LF, $dataHandler->errorLog), '', ContextualFeedbackSeverity::ERROR);
             } else {
                 BackendUtility::setUpdateSignal('updatePageTree');
+                $this->addFlashMessage(
+                    (string)LocalizationUtility::translate('success.icons', 'rt_pages_tree_icons', [count($data['pages'])]),
+                    '',
+                    ContextualFeedbackSeverity::OK
+                );
             }
         }
         if ($skipped > 0) {
@@ -491,10 +547,7 @@ final class PageIconsController extends ActionController
         }
 
         $moduleTitle = LocalizationUtility::translate('module_title', 'rt_pages_tree_icons');
-        $version = ExtensionManagementUtility::getExtensionVersion('rt_pages_tree_icons');
-        if (str_starts_with($version, 'v')) {
-            $version = substr($version, 1);
-        }
+        $version = $this->getExtensionVersion();
 
         // Save icon buttons
         if ($pageId > 0) {
@@ -507,7 +560,7 @@ final class PageIconsController extends ActionController
                 ->setName('_setcurrentpage')
                 ->setValue('1')
                 ->setShowLabelText(true)
-                ->setIcon($this->iconFactory->getIcon('actions-save', Icon::SIZE_SMALL))
+                ->setIcon($this->iconFactory->getIcon('actions-save', IconSize::SMALL))
                 ->setTitle($saveTitle);
             $saveButtonDropdown->addItem($saveButton);
 
@@ -519,7 +572,7 @@ final class PageIconsController extends ActionController
                     ->setName('_setsubpages')
                     ->setValue('2')
                     ->setShowLabelText(true)
-                    ->setIcon($this->iconFactory->getIcon('actions-arrow-right-down-alt', Icon::SIZE_SMALL))
+                    ->setIcon($this->iconFactory->getIcon('actions-arrow-right-down-alt', IconSize::SMALL))
                     ->setTitle($saveSubTitle);
                 $saveButtonDropdown->addItem($saveSubButton);
                 $buttonBar->addButton($saveButtonDropdown);
@@ -528,7 +581,7 @@ final class PageIconsController extends ActionController
             }
 
             // Search bar
-            $searchIcon = $this->iconFactory->getIcon('actions-search', Icon::SIZE_SMALL);
+            $searchIcon = $this->iconFactory->getIcon('actions-search', IconSize::SMALL);
             $searchTitle = LocalizationUtility::translate('search.icon', 'rt_pages_tree_icons');
             $searchBar = GeneralUtility::makeInstance(SearchComponent::class)
                 ->setTitle($searchTitle)
@@ -541,7 +594,7 @@ final class PageIconsController extends ActionController
         $infosButton = $buttonBar->makeLinkButton()
             ->setHref('#')
             ->setTitle($infosLabel)
-            ->setIcon($this->iconFactory->getIcon('actions-pagetree-change-page-icon', Icon::SIZE_SMALL))
+            ->setIcon($this->iconFactory->getIcon('actions-pagetree-change-page-icon', IconSize::SMALL))
             ->setShowLabelText(True)
             ->setClasses('btn-warning')
             ->setDisabled(true);
@@ -558,13 +611,13 @@ final class PageIconsController extends ActionController
             $editPageButton = $buttonBar->makeLinkButton()
                 ->setHref($urlEditPage)
                 ->setTitle($editPageTitle)
-                ->setIcon($this->iconFactory->getIcon('actions-file-edit', Icon::SIZE_SMALL));
+                ->setIcon($this->iconFactory->getIcon('actions-file-edit', IconSize::SMALL));
             $buttonBar->addButton($editPageButton, ButtonBar::BUTTON_POSITION_RIGHT, 3);
         }
 
         // Reload button
         $reloadTitle = $this->getLanguageService()->sL('LLL:EXT:core/Resources/Private/Language/locallang_common.xlf:reload');
-        $reloadIcon = $this->iconFactory->getIcon('actions-refresh', Icon::SIZE_SMALL);
+        $reloadIcon = $this->iconFactory->getIcon('actions-refresh', IconSize::SMALL);
         $moduleUrl = (string)$uriBuilder->buildUriFromRoute('web_RtPagesTreeIconsRtptim1', ['id' => $pageId]);
         $reloadButton = $buttonBar->makeLinkButton()
             ->setHref($moduleUrl)
@@ -575,6 +628,7 @@ final class PageIconsController extends ActionController
         // Shortcut button
         $shortcutButton = $buttonBar->makeShortcutButton()
             ->setRouteIdentifier('web_RtPagesTreeIconsRtptim1.PageIcons_list')
+            ->setArguments($pageId > 0 ? ['id' => $pageId] : [])
             ->setDisplayName($moduleTitle);
         $buttonBar->addButton($shortcutButton, ButtonBar::BUTTON_POSITION_RIGHT, 5);
     }
@@ -610,13 +664,10 @@ final class PageIconsController extends ActionController
     {
         $buttonBar = $this->moduleTemplate->getDocHeaderComponent()->getButtonBar();
         $moduleTitle = LocalizationUtility::translate('actionmenu.iconsHelper', 'rt_pages_tree_icons');
-        $version = ExtensionManagementUtility::getExtensionVersion('rt_pages_tree_icons');
-        if (str_starts_with($version, 'v')) {
-            $version = substr($version, 1);
-        }
+        $version = $this->getExtensionVersion();
 
         // Search bar
-        $searchIcon = $this->iconFactory->getIcon('actions-search', Icon::SIZE_SMALL);
+        $searchIcon = $this->iconFactory->getIcon('actions-search', IconSize::SMALL);
         $searchTitle = LocalizationUtility::translate('search.icon', 'rt_pages_tree_icons');
         $searchBar = GeneralUtility::makeInstance(SearchComponent::class)
             ->setTitle($searchTitle)
@@ -628,7 +679,7 @@ final class PageIconsController extends ActionController
         $infosButton = $buttonBar->makeLinkButton()
             ->setHref('#')
             ->setTitle($infosLabel)
-            ->setIcon($this->iconFactory->getIcon('actions-pagetree-change-page-icon', Icon::SIZE_SMALL))
+            ->setIcon($this->iconFactory->getIcon('actions-pagetree-change-page-icon', IconSize::SMALL))
             ->setShowLabelText(True)
             ->setClasses('btn-warning')
             ->setDisabled(true);
@@ -636,7 +687,7 @@ final class PageIconsController extends ActionController
 
         // Reload button
         $reloadTitle = $this->getLanguageService()->sL('LLL:EXT:core/Resources/Private/Language/locallang_common.xlf:reload');
-        $reloadIcon = $this->iconFactory->getIcon('actions-refresh', Icon::SIZE_SMALL);
+        $reloadIcon = $this->iconFactory->getIcon('actions-refresh', IconSize::SMALL);
         $moduleUrl = $this->uriBuilder->reset()->uriFor('iconsHelper', [], 'PageIcons');
         $reloadButton = $buttonBar->makeLinkButton()
             ->setHref($moduleUrl)

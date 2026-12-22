@@ -1,5 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
-      xmlns:core="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
       data-namespace-typo3-fluid="true" lang="en">
 
 <f:variable name="typo3Embedded"><f:translate key="category.typo3Embedded" extensionName="rt_pages_tree_icons"/></f:variable>
@@ -79,7 +79,8 @@
                             <f:for each="{icons}" as="icon">
                                 <f:if condition="{icon.3}=='default'">
                                     <f:then>
-                                        <li data-icon="{icon.1}"
+                                        <li data-icon="{icon.1}" role="button" tabindex="0"
+                                            aria-pressed="{f:if(condition: '{selectedIcon}=={icon.1}', then: 'true', else: 'false')}"
                                             class="icon-container text-center{f:if(condition: '{selectedIcon}=={icon.1}', then: ' icon-current', else: '')}">
                                             <core:icon identifier="{icon.2}" size="large"/>
                                             <br>
@@ -101,7 +102,8 @@
                             <f:for each="{icons}" as="icon">
                                 <f:if condition="{icon.3} == 'page'">
                                     <f:then>
-                                        <li data-icon="{icon.1}"
+                                        <li data-icon="{icon.1}" role="button" tabindex="0"
+                                            aria-pressed="{f:if(condition: '{selectedIcon}=={icon.1}', then: 'true', else: 'false')}"
                                             class="icon-container text-center{f:if(condition: '{selectedIcon}=={icon.1}', then: ' icon-current', else: '')}">
                                             <core:icon identifier="{icon.2}" size="large"/>
                                             <br>
@@ -123,7 +125,8 @@
                             <f:for each="{icons}" as="icon">
                                 <f:if condition="{icon.3} == 'folder'">
                                     <f:then>
-                                        <li data-icon="{icon.1}"
+                                        <li data-icon="{icon.1}" role="button" tabindex="0"
+                                            aria-pressed="{f:if(condition: '{selectedIcon}=={icon.1}', then: 'true', else: 'false')}"
                                             class="icon-container text-center{f:if(condition: '{selectedIcon}=={icon.1}', then: ' icon-current', else: '')}">
                                             <core:icon identifier="{icon.2}" size="large"/>
                                             <br>
@@ -145,7 +148,8 @@
                             <f:for each="{icons}" as="icon">
                                 <f:if condition="{icon.3} == 'symbol'">
                                     <f:then>
-                                        <li data-icon="{icon.1}"
+                                        <li data-icon="{icon.1}" role="button" tabindex="0"
+                                            aria-pressed="{f:if(condition: '{selectedIcon}=={icon.1}', then: 'true', else: 'false')}"
                                             class="icon-container text-center{f:if(condition: '{selectedIcon}=={icon.1}', then: ' icon-current', else: '')}">
                                             <core:icon identifier="{icon.2}" size="large"/>
                                             <br>
@@ -167,7 +171,8 @@
                             <f:for each="{icons}" as="icon">
                                 <f:if condition="{icon.3} == 'app'">
                                     <f:then>
-                                        <li data-icon="{icon.1}"
+                                        <li data-icon="{icon.1}" role="button" tabindex="0"
+                                            aria-pressed="{f:if(condition: '{selectedIcon}=={icon.1}', then: 'true', else: 'false')}"
                                             class="icon-container text-center{f:if(condition: '{selectedIcon}=={icon.1}', then: ' icon-current', else: '')}">
                                             <core:icon identifier="{icon.2}" size="large"/>
                                             <p class="small">{icon.0}</p>
@@ -188,7 +193,8 @@
                             <f:for each="{icons}" as="icon">
                                 <f:if condition="{icon.3} == 'social'">
                                     <f:then>
-                                        <li data-icon="{icon.1}"
+                                        <li data-icon="{icon.1}" role="button" tabindex="0"
+                                            aria-pressed="{f:if(condition: '{selectedIcon}=={icon.1}', then: 'true', else: 'false')}"
                                             class="icon-container text-center{f:if(condition: '{selectedIcon}=={icon.1}', then: ' icon-current', else: '')}">
                                             <core:icon identifier="{icon.2}" size="large"/>
                                             <br>
@@ -210,7 +216,8 @@
                             <f:for each="{icons}" as="icon">
                                 <f:if condition="{icon.3} == 'alphanum'">
                                     <f:then>
-                                        <li data-icon="{icon.1}"
+                                        <li data-icon="{icon.1}" role="button" tabindex="0"
+                                            aria-pressed="{f:if(condition: '{selectedIcon}=={icon.1}', then: 'true', else: 'false')}"
                                             class="icon-container text-center{f:if(condition: '{selectedIcon}=={icon.1}', then: ' icon-current', else: '')}">
                                             <core:icon identifier="{icon.2}" size="large"/>
                                             <br>

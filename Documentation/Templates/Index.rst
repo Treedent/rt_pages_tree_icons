@@ -20,12 +20,12 @@ provided by TYPO3 can be found in the  :ref:`ViewHelper Reference <t3viewhelper:
 Change the templates using TSconfig
 -----------------------------------
 
-The module uses the TYPO3 12 backend template API: its templates, partials and
+The module uses the TYPO3 12+ backend template API: its templates, partials and
 layouts are in the directory :file:`Resources/Private/` of the extension, and
 TypoScript can no longer override backend templates.
 
 They are overridden with page TSconfig (or user TSconfig, prefixed with
-``page.``), as any TYPO3 12 backend module. The value is the Composer name of
+``page.``), as any TYPO3 12+ backend module. The value is the Composer name of
 the package holding your templates, followed by the path of a directory
 containing the subdirectories :file:`Templates/`, :file:`Partials/` and
 :file:`Layouts/`.

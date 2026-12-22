@@ -29,7 +29,18 @@ Installation
 
 
 
+..  confval:: Upgrading from an older version
+
+    Run the upgrade wizard "Pages Tree Icons: replace the page icon values no longer
+    offered" in :guilabel:`Admin Tools > Upgrade > Upgrade Wizard`, or::
+
+       vendor/bin/typo3 upgrade:run rtPagesTreeIconsLegacyValues
+
+    It gives the pages that use an icon value no longer offered (Threads of the
+    Applications category, "hidden in menu" Amazon Web Services and Apache HTTP)
+    the current value. Until then, these pages keep their icon.
+
 ..  attention::
    Are there any dependencies that need to be resolved?
 
-   This version requires TYPO3 V12LTS (12.4) and PHP 8.1 to 8.3.
+   This version requires TYPO3 V13LTS (13.4) and PHP 8.2 to 8.4.

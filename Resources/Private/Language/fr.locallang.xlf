@@ -180,8 +180,8 @@
 				<target>Logo TYPO3 orange</target>
 			</trans-unit>
 			<trans-unit id="backLoginBackColor" resname="backLoginBackColor">
-				<source>Login form background color:Change the background color value of the TYPO3 backend login form (Need to flush system cache).</source>
-				<target>Couleur de fond:Changer la valeur de la couleur de fond de la bannière de connexion du Backend TYPO3 (Veuillez vider le cache système)</target>
+				<source>Login form background color (#rrggbb):Change the background color value of the TYPO3 backend login form (Need to flush system cache).</source>
+				<target>Couleur de fond (#rrggbb):Changer la valeur de la couleur de fond de la bannière de connexion du Backend TYPO3 (Veuillez vider le cache système)</target>
 			</trans-unit>
 			<trans-unit id="backLoginBorderRadius" resname="backLoginBorderRadius">
 				<source>Login form border radius:Change the border radius value of the TYPO3 backend login form (Need to flush system cache).</source>
@@ -254,10 +254,6 @@
 			<trans-unit id="copy" resname="copy">
 				<source>Copy</source>
 				<target>Copier</target>
-			</trans-unit>
-			<trans-unit id="copy.success" resname="copy.success">
-				<source>The viewhelper &lt;core:icon /&gt; has been successfully copied</source>
-				<target>Le viewhelper &lt;core:icon /&gt; a été copié avec succès</target>
 			</trans-unit>
 			<trans-unit id="cross" resname="cross">
 				<source>Cross</source>
@@ -1302,6 +1298,34 @@
 			<trans-unit id="user.frontend" resname="user.frontend">
 				<source>Frontend user</source>
 				<target>Utilisateur frontend</target>
+			</trans-unit>
+			<trans-unit id="confirm.subpages" resname="confirm.subpages">
+				<source>Replace the icon of the subpages of "%2$s"? Pages concerned: %1$d.</source>
+				<target>Remplacer l’icône des sous-pages de « %2$s » ? Pages concernées : %1$d.</target>
+			</trans-unit>
+			<trans-unit id="success.icons" resname="success.icons">
+				<source>Icon changed. Pages updated: %d.</source>
+				<target>Icône modifiée. Pages mises à jour : %d.</target>
+			</trans-unit>
+			<trans-unit id="iconSize.default" resname="iconSize.default">
+				<source>Default - 1em</source>
+				<target>Par défaut - 1em</target>
+			</trans-unit>
+			<trans-unit id="iconSize.small" resname="iconSize.small">
+				<source>Small - 16px</source>
+				<target>Petite - 16px</target>
+			</trans-unit>
+			<trans-unit id="iconSize.medium" resname="iconSize.medium">
+				<source>Medium - 32px</source>
+				<target>Moyenne - 32px</target>
+			</trans-unit>
+			<trans-unit id="iconSize.large" resname="iconSize.large">
+				<source>Large - 48px</source>
+				<target>Grande - 48px</target>
+			</trans-unit>
+			<trans-unit id="iconSize.mega" resname="iconSize.mega">
+				<source>Mega - 64px</source>
+				<target>Méga - 64px</target>
 			</trans-unit>
 		</body>
 	</file>

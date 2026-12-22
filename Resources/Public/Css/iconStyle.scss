@@ -1,3 +1,10 @@
+// Light and dark themes: TYPO3 v13 sets "color-scheme" on the backend documents
+// (light, dark, or both when it follows the operating system), so every colour below
+// is given with light-dark(): the first value for the light theme, the second for the dark one.
+// Dark values use the TYPO3 v13 backend colour tokens.
+// The light plate behind the black or dark icons in the dark theme comes from darkIcons.css,
+// loaded in every backend document.
+
 @keyframes "animate-arrow-1" {
   0% {
     transform: translateX(100px);
@@ -38,7 +45,7 @@
 .panel-body {
   padding: 0;
   margin: 0;
-  background-color: #f3f3f3;
+  background-color: light-dark(#f3f3f3, var(--typo3-surface-container-low));
 
   &:last-child {
     padding-bottom: 0;
@@ -46,15 +53,12 @@
 }
 
 .module-docheader {
-  background: linear-gradient(to bottom, #cccccc, #f3f3f3);
+  background: linear-gradient(to bottom, light-dark(#cccccc, var(--typo3-surface-container-high)), light-dark(#f3f3f3, var(--typo3-surface-container-low)));
 
   .btn-warning {
-    background-color: #fcf1e2 !important;
+    background-color: light-dark(#fcf1e2, var(--typo3-surface-container-default)) !important;
+    color: light-dark(var(--typo3-surface-container-warning-text), var(--typo3-surface-container-default-text)) !important;
     border: none !important;
-  }
-
-  .btn-outline-dark {
-    border: 1px solid #bbbbbb;
   }
 
   #search-words {
@@ -64,12 +68,19 @@
 }
 
 .module {
-  background: linear-gradient(to bottom, #f3f3f3, #cccccc) !important;
+  background: linear-gradient(to bottom, light-dark(#f3f3f3, var(--typo3-surface-base)), light-dark(#cccccc, var(--typo3-surface-container-low))) !important;
 }
 
 div.callout {
   margin-bottom: 0;
   margin-top: 0;
+}
+
+// Page card at the top of the module: yellow in the light theme, neutral grey in the dark theme
+div.callout.rticon-callout {
+  --typo3-callout-bg: light-dark(var(--typo3-surface-container-warning), var(--typo3-surface-container-default));
+  --typo3-callout-color: light-dark(var(--typo3-surface-container-warning-text), var(--typo3-surface-container-default-text));
+  --typo3-callout-border-color: light-dark(var(--typo3-state-warning-bg), var(--typo3-state-default-border-color));
 }
 
 div.media-left {
@@ -115,29 +126,37 @@ div.icon-set {
   }
 
   li {
-    background-color: rgba(240, 240, 240, .5);
+    background-color: light-dark(rgba(240, 240, 240, .5), rgba(255, 255, 255, .04));
     float: left;
     width: 14.25%;
-    border: 1px solid #fff;
+    border: 1px solid light-dark(#fff, var(--typo3-surface-base));
     padding: 18px 8px;
     height: 110px;
     overflow: hidden;
     transition: box-shadow 0.3s ease-in-out;
 
+    // TYPO3 default hover grey (follows the light and dark themes)
     &:hover {
-      background-color: rgba(255, 135, 0, .1);
-      box-shadow: 0 5px 15px rgba(255, 135, 0, 0.4);
+      background-color: var(--typo3-component-hover-bg);
       cursor: pointer;
     }
 
     & p.small {
       font-size: 0.875em;
     }
+
+    // Keyboard focus (role="button"), with the TYPO3 focus colour
+    &:focus-visible {
+      outline: 2px solid var(--typo3-state-default-focus-border-color);
+      outline-offset: -3px;
+    }
   }
 
-  li.icon-current {
-    background-color: rgba(255, 135, 0, .3);
-    box-shadow: 0 5px 15px rgba(255, 135, 0, 0.4);
+  // Selected icon: orange in the light theme, TYPO3 focus grey in the dark theme
+  li.icon-current,
+  li.icon-current:hover {
+    background-color: light-dark(rgba(255, 135, 0, .3), var(--typo3-component-focus-bg));
+    box-shadow: 0 5px 15px light-dark(rgba(255, 135, 0, .4), rgba(0, 0, 0, .4));
   }
 }
 
@@ -163,12 +182,15 @@ div.syradev {
 
   & code {
     font-size: 1.3em;
-    color: #f7d3aa;
+    // The TYPO3 v13 code colour is set with !important (text-code utility)
+    color: #f7d3aa !important;
   }
 }
 
 .wrapper {
   width: 900px;
+  // Narrow screens: no horizontal overflow
+  max-width: 100%;
   height: 100px;
   position: relative;
   top: 0;
@@ -247,5 +269,22 @@ div.media-left.rticon-figure {
     line-height: 1.2;
     text-align: center;
     overflow-wrap: anywhere;
+  }
+}
+
+// Module header: page icon (with its name) beside the page title.
+// TYPO3 v13 renders .media as a grid with a 2rem first column, too narrow for the 48px icon and its name.
+div.media.rticon-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  & > .media-left {
+    flex-shrink: 0;
+  }
+
+  & > .media-body {
+    margin-left: 0;
+    min-width: 0;
   }
 }

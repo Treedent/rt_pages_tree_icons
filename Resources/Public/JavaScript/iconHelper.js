@@ -9,9 +9,9 @@
  * Icons helper (module "iconsHelper" action).
  */
 import AjaxRequest from '@typo3/core/ajax/ajax-request.js';
-import Notification from '@typo3/backend/notification.js';
+import { copyToClipboard } from '@typo3/backend/copy-to-clipboard.js';
 import '@typo3/backend/input/clearable.js';
-import { loadInto, markCurrent } from '@syradev/rt-pages-tree-icons/shared.js';
+import { enableKeyboard, loadInto, markCurrent } from '@syradev/rt-pages-tree-icons/shared.js';
 
 const iconsContainer = document.querySelector('#icons-container');
 const newIconContainer = document.querySelector('#new-icon-container');
@@ -19,8 +19,6 @@ const iconName = document.querySelector('#iconName');
 const iconSize = document.querySelector('#iconSize');
 const icon = document.querySelector('#icon');
 const copyBtn = document.querySelector('#copyBtn');
-const copySuccessTitle = document.querySelector('#copySuccessTitle');
-const copySuccessMessage = document.querySelector('#copySuccessMessage');
 const semiTransparent = document.querySelector('#semitransparent');
 const searchWords = document.querySelector('#search-words');
 
@@ -44,6 +42,7 @@ const setNewIcon = () => {
 const loadIcons = () => loadInto(iconsContainer, 'get_allIcons', { action: 'iconsHelper' });
 
 if (iconsContainer !== null && iconSize !== null) {
+  enableKeyboard(iconsContainer);
   iconsContainer.addEventListener('click', (e) => {
     const li = e.target.closest('li');
     if (li && li.dataset.icon !== undefined) {
@@ -56,11 +55,10 @@ if (iconsContainer !== null && iconSize !== null) {
   iconSize.addEventListener('change', setNewIcon);
   semiTransparent.addEventListener('click', setNewIcon);
 
+  // Core copy function: falls back when the Clipboard API is not available (not HTTPS)
+  // and notifies the success or the failure
   copyBtn.addEventListener('click', () => {
-    const viewHelper = `<core:icon identifier="${icon.value}" size="${iconSize.value}"/>`;
-    navigator.clipboard.writeText(viewHelper).then(() => {
-      Notification.success(copySuccessTitle.value, copySuccessMessage.value);
-    });
+    copyToClipboard(`<core:icon identifier="${icon.value}" size="${iconSize.value}"/>`);
   });
 
   if (searchWords !== null) {

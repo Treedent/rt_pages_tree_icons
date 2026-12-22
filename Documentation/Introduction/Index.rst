@@ -26,8 +26,8 @@ You can now dress TYPO3 pages treeview with custom SVG icons.
 
 ..  attention::
 
-    The latest version :code:`6.2.0` has been redesigned for TYPO3 version 12LTS
-    (also ELTS) and requires PHP 8.1 to 8.3.
+    The latest version :code:`7.0.0` has been upgraded for TYPO3 version 13LTS
+    and requires PHP 8.2 to 8.4.
 
     This version comes with English, French, German, Italian and Spanish translations.
 
@@ -47,10 +47,10 @@ Screenshots
 
 ..  figure:: /Images/BackendView2.jpg
     :class: with-shadow
-    :alt: Icons Usage Helper - copy the icon viewhelper for using it in your own Fluid templates.
+    :alt: Icons Usage Helper in the TYPO3 v13 dark mode - copy the icon viewhelper for using it in your own Fluid templates.
     :width: 700px
 
-    Icons Usage Helper - copy the icon viewhelper for using it in your own Fluid templates.
+    Icons Usage Helper - copy the icon viewhelper for using it in your own Fluid templates (TYPO3 v13 dark mode).
 
 
 

@@ -10,6 +10,7 @@ Subpages Icons changer
 #. Choose a page in the pages treeview containing subpages.
 #. Select a new icon.
 #. Click on the arrow button then on 'Apply to subpages' button on top.
+#. Confirm: the dialog shows how many subpages get the icon (direct subpages only).
 
 
 ..  figure:: /Images/UsageIconChanger2.jpg

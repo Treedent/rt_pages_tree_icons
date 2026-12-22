@@ -56,4 +56,3 @@ TYPO3 Pages TreeView SVG icons changer and Icons Usage Helper for your Fluid Tem
 
     Contributing
     Sitemap
-    genindex
