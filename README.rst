@@ -1,12 +1,12 @@
-|LatestStableVersion|_ |TYPO3V13|_ |Php|_ |TotalDownloads|_ |MonthlyDownloads|_ |Licence|_ |Localized|_
+|LatestStableVersion|_ |TYPO3V14|_ |Php|_ |TotalDownloads|_ |MonthlyDownloads|_ |Licence|_ |Localized|_
 
 .. |LatestStableVersion| image:: https://poser.pugx.org/syradev/rt_pages_tree_icons/v
    :alt: Latest Stable Version
 .. _LatestStableVersion: https://packagist.org/packages/syradev/rt_pages_tree_icons
 
-.. |TYPO3V13| image:: https://img.shields.io/badge/TYPO3-13-orange.svg?logo=typo3
-   :alt: TYPO3 V13
-.. _TYPO3V13: https://get.typo3.org/version/13
+.. |TYPO3V14| image:: https://img.shields.io/badge/TYPO3-14-orange.svg?logo=typo3
+   :alt: TYPO3 V14
+.. _TYPO3V14: https://get.typo3.org/version/14
 
 .. |Php| image:: https://img.shields.io/packagist/dependency-v/syradev/rt_pages_tree_icons/php?logo=php&color=%237a86b8
    :alt: PHP Version Required
@@ -36,7 +36,7 @@ TYPO3 Extension ``rt_pages_tree_icons``
     - TYPO3 module to manage Pages treeview SVG icons.
     - You can also use the icons of this extension in your Fluid frontend or backend templates using the Icons usage helper submodule.
     - This extension comes with translations in French, English, German, Italian and Spanish.
-    - Requires TYPO3 13.4 LTS and PHP 8.2 to 8.4.
+    - Requires TYPO3 14.3 LTS and PHP 8.2 to 8.5.
 
 
 :Repository: https://github.com/Treedent/rt_pages_tree_icons
@@ -55,9 +55,22 @@ TYPO3 Extension ``rt_pages_tree_icons``
 
 .. image:: https://github.com/Treedent/rt_pages_tree_icons/blob/master/Documentation/Images/BackendView2.jpg?raw=true
    :width: 700px
-   :alt: Icons Usage Helper (TYPO3 v13 dark mode)
+   :alt: Icons Usage Helper (TYPO3 v14 dark mode)
    :class: with-shadow
    :target: https://github.com/Treedent/rt_pages_tree_icons/blob/master/Documentation/Images/BackendView2.jpg?raw=true
+
+|
+
+What's new in 8.0
+=================
+
+- TYPO3 14.3 LTS only (TYPO3 13 support removed), PHP 8.2 to 8.5.
+- Module rebuilt on the TYPO3 14 backend components (tabs, buttons, breadcrumb), in the "Content" main module.
+- The backend login screen options were removed: use the dedicated extension `id_be_login <https://extensions.typo3.org/extension/id_be_login>`__ (``composer require ideative/t3-be-login``).
+- 72 new icons: AI symbols and applications, web tools, accessibility, copyright, Bluesky, Mastodon...
+- The avatars are copied to fileadmin/Avatars/ automatically after ``composer require``.
+- The shortcut and "hidden in menu" variants of an icon follow the page on every save, in every language.
+- The icons offered to the editors can be restricted with page TSconfig, in the page properties and in the module.
 
 |
 

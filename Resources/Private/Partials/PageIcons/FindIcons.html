@@ -5,25 +5,28 @@
 <f:variable name="searchResults"><f:translate key="search.results" extensionName="rt_pages_tree_icons"/></f:variable>
 <f:variable name="about"><f:translate key="about" extensionName="rt_pages_tree_icons"/></f:variable>
 
-<div role="tabpanel">
-    <ul class="nav nav-tabs nav-justified t3js-tabs" role="tablist" id="tabs-icons" data-store-last-tab="1">
-        <li role="presentation" class="nav-item t3js-tabmenu-item">
-            <a href="#tab-results" title="{searchResults}"
-               class="nav-link show active"
-               aria-controls="tab-results" role="tab" data-bs-toggle="tab">
+<div>
+    <ul class="nav nav-tabs" role="tablist" id="tabs-icons">
+        <li role="presentation" class="nav-item">
+            <button type="button" title="{searchResults}"
+               class="nav-link active"
+               data-typo3-tab="#tab-results" id="tab-results-tab" aria-controls="tab-results" role="tab"
+               aria-selected="true" tabindex="0">
                 {searchResults}
-            </a>
+            </button>
         </li>
-        <li role="presentation" class="nav-item t3js-tabmenu-item">
-            <a href="#tab-about" title="{about}" class="nav-link" aria-controls="tab-about" role="tab"
-               data-bs-toggle="tab">
+        <li role="presentation" class="nav-item">
+            <button type="button" title="{about}"
+               class="nav-link"
+               data-typo3-tab="#tab-about" id="tab-about-tab" aria-controls="tab-about" role="tab"
+               aria-selected="false" tabindex="-1">
                 {about}
-            </a>
+            </button>
         </li>
     </ul>
 
     <div class="tab-content pt-2">
-        <div role="tabpanel" class="tab-pane fade show active" id="tab-results">
+        <div role="tabpanel" class="tab-pane active" id="tab-results" aria-labelledby="tab-results-tab">
             <div class="panel panel-tab">
                 <div class="panel-body">
                     <div class="icon-set clearfix">
@@ -50,7 +53,7 @@
                 </div>
             </div>
         </div>
-        <div role="tabpanel" class="tab-pane fade" id="tab-about">
+        <div role="tabpanel" class="tab-pane" id="tab-about" aria-labelledby="tab-about-tab">
             <div class="panel panel-tab">
                 <div class="panel-body">
                     <f:be.infobox title="{f:translate(key:'about.Syradev.text', extensionName: 'rt_pages_tree_icons')}" disableIcon="TRUE" state="-2">

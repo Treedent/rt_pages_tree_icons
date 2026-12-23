@@ -3,71 +3,47 @@
 ..  _login_options:
 
 =====================
-Login Options
+Backend login screen
 =====================
 
-You can adust backend login interface appearance by configuring the global extension.
+Since version 8.0.0, this extension no longer changes the appearance of the TYPO3 backend login
+screen. This is now the job of a dedicated extension: **id_be_login**.
 
-- Admin Tools > Settings module > Configure extensions > rt_pages_tree_icons.
+:Extension key:
+    id_be_login
 
-..  figure:: /Images/SettingsConfiguratioLoginOptions.jpg
-    :class: with-shadow
-    :alt: TYPO3 Login Screen Options
-    :width: 700px
+:Package name:
+    ideative/t3-be-login
 
-    TYPO3 Login Screen Options
+:TER:
+    https://extensions.typo3.org/extension/id_be_login
 
-|
-|
+:Packagist:
+    https://packagist.org/packages/ideative/t3-be-login
 
-With this configuration, you can:
+:Requirements:
+    TYPO3 14.3 LTS and PHP 8.4 or later
 
-- Enable changing opacity of the TYPO3 backend login form background:
-   - backLoginFormTransparent [boolean]
-- Change the opacity value of the TYPO3 backend login form background:
-   - backLoginFormOpacity [options]
-- Display the border of the TYPO3 backend login form:
-   - backLoginFormBorder [boolean]
-- Change the border radius value of the TYPO3 backend login form:
-   - backLoginBorderRadius [string]
-- Change the background color value of the TYPO3 backend login form:
-   - backLoginBackColor [string, #rrggbb]
-- Enable use of random images from external URL
-   - backLoginRandomImage [boolean]
-- Change the Random image URL with your own
-   - randomImageUrl [https://picsum.photos/1440/900/]
+Install it with composer::
 
-The texts and fields of the login card follow the colour scheme that suits its background colour:
-dark texts on a light colour, light texts on a dark colour, whatever the TYPO3 colour scheme is.
-Under 50% opacity, the background image shows more than the colour: the card keeps the TYPO3 colour scheme.
+   composer require ideative/t3-be-login
 
-The login stylesheet is generated from these settings into
-**public/typo3temp/assets/css/rt_pages_tree_icons/**, under a new file name whenever they change.
+Its backend module, :guilabel:`System > Login appearance` (administrators only), configures the
+background image (file, random image of a folder or remote random image), the logo, the colors,
+the footnote, and the position, opacity and corner radius of the login box.
 
-When the random image is enabled, the host of randomImageUrl and its subdomains are allowed as image
-sources in the backend Content-Security-Policy (Configuration/ContentSecurityPolicies.php).
-Flush the caches after changing randomImageUrl.
+..  _login_options_migration:
 
-|
-|
+Upgrading from version 7 or older
+=================================
 
-..  confval:: PHP - Login Options
+The former login settings of rt_pages_tree_icons are ignored and are not transferred to
+id_be_login. Set them again in its module:
 
-    Adjust backend login interface appearance::
+- Background color, opacity and border radius of the login form
+  (backLoginBackColor, backLoginFormTransparent, backLoginFormOpacity, backLoginBorderRadius).
+- Random background image (backLoginRandomImage, randomImageUrl).
 
-       <?php
-       // config/system/settings.php
-
-       return [
-          'EXTENSIONS' => [
-             'rt_pages_tree_icons' => [
-             'backLoginBackColor' => '#f0b81f',
-             'backLoginBorderRadius' => '6',
-             'backLoginFormBorder' => '1',
-             'backLoginFormOpacity' => '0.5',
-             'backLoginFormTransparent' => '1',
-             'backLoginRandomImage' => '1',
-             'randomImageUrl' => 'https://picsum.photos/1440/900/',
-            ],
-         ],
-      ];
+These keys, and backLoginFormBorder, can be removed from
+:php:`$GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['rt_pages_tree_icons']` in
+:file:`config/system/settings.php`.

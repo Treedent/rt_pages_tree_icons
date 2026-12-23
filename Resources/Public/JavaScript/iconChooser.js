@@ -21,8 +21,10 @@ const pageId = document.querySelector('#pageId');
 const searchWords = document.querySelector('#search-words');
 
 const loadIcons = () => {
-  loadInto(iconsContainer, 'get_allIcons', {
-    pageModule: document.querySelector('#pageModule').value,
+  loadInto(iconsContainer, 'rt_pages_tree_icons_all', {
+    // Icon that "Apply" would save: the current one, or the one chosen before a search was cleared
+    pageModule: newIcon.value,
+    pageId: pageId.value,
     pageDoktype: document.querySelector('#pageDoktype').value,
     pageNavHide: document.querySelector('#pageNavHide').value,
     pageIsSiteroot: document.querySelector('#pageIsSiteroot').value,
@@ -40,13 +42,10 @@ if (iconsContainer !== null && pageId !== null) {
     }
   }, true);
 
-  const setSubpages = document.querySelector('a[data-name="_setsubpages"]');
+  const setSubpages = document.querySelector('a[data-name="_setsubpages"], button[name="_setsubpages"]');
   if (setSubpages !== null) {
     setSubpages.addEventListener('click', (e) => {
       e.preventDefault();
-      if (e.currentTarget.dataset.value !== '2') {
-        return;
-      }
       // The icons of all the subpages are replaced: the editor confirms first
       const texts = setSubpagesIconsForm.dataset;
       const modal = Modal.confirm(texts.confirmTitle, texts.confirmMessage, Severity.warning, [

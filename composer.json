@@ -1,7 +1,7 @@
 {
     "name": "syradev/rt_pages_tree_icons",
     "type": "typo3-cms-extension",
-    "description": "TYPO3 Page TreeView SVG icons changer.",
+    "description": "Page Tree Icons - TYPO3 Page TreeView SVG icons changer.",
     "keywords": [
         "TYPO3 CMS",
         "Icons",
@@ -23,12 +23,11 @@
     ],
     "license": "GPL-2.0-or-later",
     "require": {
-        "php": ">=8.2 <8.5",
-        "typo3/cms-backend": "^13.4",
-        "typo3/cms-core": "^13.4",
-        "typo3/cms-extbase": "^13.4",
-        "typo3/cms-fluid": "^13.4",
-        "typo3/cms-install": "^13.4"
+        "php": ">=8.2 <8.6",
+        "typo3/cms-backend": "^14.3",
+        "typo3/cms-core": "^14.3",
+        "typo3/cms-extbase": "^14.3",
+        "typo3/cms-fluid": "^14.3"
     },
     "autoload": {
         "psr-4": {
@@ -37,7 +36,11 @@
     },
     "extra": {
         "typo3/cms": {
-            "extension-key": "rt_pages_tree_icons"
+            "extension-key": "rt_pages_tree_icons",
+            "version": "8.0.0",
+            "Package": {
+                "providesPackages": {}
+            }
         }
     }
 }

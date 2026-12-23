@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace Syradev\RtPagesTreeIcons\Updates;
 
+use TYPO3\CMS\Core\Attribute\UpgradeWizard;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
-use TYPO3\CMS\Install\Attribute\UpgradeWizard;
-use TYPO3\CMS\Install\Updates\DatabaseUpdatedPrerequisite;
-use TYPO3\CMS\Install\Updates\UpgradeWizardInterface;
+use TYPO3\CMS\Core\Upgrades\DatabaseUpdatedPrerequisite;
+use TYPO3\CMS\Core\Upgrades\UpgradeWizardInterface;
 
 /**
  * Replaces the page icon values ("Contains Plugin" field, pages.module) that the extension no longer
  * offers by their current values.
- * See https://docs.typo3.org/m/typo3/reference-coreapi/13.4/en-us/ExtensionArchitecture/HowTo/UpdateExtensions/UpdateWizards/Creation.html
+ * See https://docs.typo3.org/m/typo3/reference-coreapi/14.3/en-us/ExtensionArchitecture/HowTo/UpdateExtensions/UpdateWizards/Creation.html
  */
 #[UpgradeWizard('rtPagesTreeIconsLegacyValues')]
 final class LegacyIconValuesUpgradeWizard implements UpgradeWizardInterface

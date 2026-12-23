@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /***************************************************************
  *
  *  Copyright notice
@@ -11,7 +13,7 @@
  *  This script is part of the TYPO3 project. The TYPO3 project is
  *  free software; you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 3 of the License, or
+ *  the Free Software Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
  *  The GNU General Public License can be found at
@@ -30,18 +32,24 @@ use Syradev\RtPagesTreeIcons\Controller\AjaxIconsController;
 return [
 
     // Get All icons HTML
-    'get_allIcons' => [
-        'path' => '/allicons',
-        'target' => AjaxIconsController::class . '::getAllIconsAction'
+    'rt_pages_tree_icons_all' => [
+        'path' => '/rt-pages-tree-icons/all',
+        'target' => AjaxIconsController::class . '::getAllIconsAction',
+        'methods' => ['POST'],
+        'inheritAccessFromModule' => 'web_RtPagesTreeIconsRtptim1',
     ],
     // Set new icons HTML
-    'set_newIcon' => [
-        'path' => '/newicon',
-        'target' => AjaxIconsController::class . '::setNewIconAction'
+    'rt_pages_tree_icons_preview' => [
+        'path' => '/rt-pages-tree-icons/preview',
+        'target' => AjaxIconsController::class . '::setNewIconAction',
+        'methods' => ['POST'],
+        'inheritAccessFromModule' => 'web_RtPagesTreeIconsRtptim1',
     ],
     // Search for Icons
-    'search_icons' => [
-        'path' => '/searchicons',
-        'target' => AjaxIconsController::class . '::searchIconsAction'
+    'rt_pages_tree_icons_search' => [
+        'path' => '/rt-pages-tree-icons/search',
+        'target' => AjaxIconsController::class . '::searchIconsAction',
+        'methods' => ['POST'],
+        'inheritAccessFromModule' => 'web_RtPagesTreeIconsRtptim1',
     ]
 ];

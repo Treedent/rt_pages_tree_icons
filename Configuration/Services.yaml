@@ -6,6 +6,8 @@ services:
 
   Syradev\RtPagesTreeIcons\:
     resource: '../Classes/*'
+    # Run by Composer, outside TYPO3 (their interfaces only exist in Composer installations)
+    exclude: '../Classes/Composer/*'
 
   Syradev\RtPagesTreeIcons\Controller\PageIconsController:
     public: true

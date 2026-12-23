@@ -1,11 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 use Syradev\RtPagesTreeIcons\Controller\PageIconsController;
 
 return [
     'web_RtPagesTreeIconsRtptim1' => [
-        'parent' => 'web',
-        'position' => ['after' => 'web_info'],
+        'parent' => 'content',
+        'position' => ['after' => 'content_status'],
         'access' => 'user',
         'workspaces' => 'live',
         'path' => '/module/web/RtPagesTreeIconsRtptim1',

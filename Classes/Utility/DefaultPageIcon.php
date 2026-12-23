@@ -10,7 +10,7 @@ namespace Syradev\RtPagesTreeIcons\Utility;
  *
  * Page types of other extensions may not register "<doktype>-hideinmenu" or "<doktype>-root",
  * and the Core has no "255-root": every key falls back to the next one, down to "default".
- * See https://docs.typo3.org/m/typo3/reference-coreapi/13.4/en-us/ApiOverview/PageTypes/CreateNewPageType.html#page-types-example
+ * See https://docs.typo3.org/m/typo3/reference-coreapi/14.3/en-us/ApiOverview/PageTypes/CreateNewPageType.html#page-types-example
  */
 final class DefaultPageIcon
 {

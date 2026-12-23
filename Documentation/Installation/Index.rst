@@ -14,9 +14,7 @@ Installation
 
        composer require syradev/rt_pages_tree_icons
 
-    Optionally, copy the avatar SVGs to /fileadmin/Avatars/::
-
-       vendor/bin/typo3 icons:avatarsinstall
+    The avatar SVGs are then copied automatically to /fileadmin/Avatars/, see :ref:`avatars`.
 
 
 
@@ -27,12 +25,15 @@ Installation
 
        https://extensions.typo3.org/extension/rt_pages_tree_icons
 
+    Without Composer, the avatars are not copied automatically: run the command
+    icons:avatarsinstall, see :ref:`avatars`.
+
 
 
 ..  confval:: Upgrading from an older version
 
     Run the upgrade wizard "Pages Tree Icons: replace the page icon values no longer
-    offered" in :guilabel:`Admin Tools > Upgrade > Upgrade Wizard`, or::
+    offered" in :guilabel:`System > Upgrade > Upgrade Wizard`, or::
 
        vendor/bin/typo3 upgrade:run rtPagesTreeIconsLegacyValues
 
@@ -43,4 +44,4 @@ Installation
 ..  attention::
    Are there any dependencies that need to be resolved?
 
-   This version requires TYPO3 V13LTS (13.4) and PHP 8.2 to 8.4.
+   This version requires TYPO3 V14LTS (14.3) and PHP 8.2 to 8.5.

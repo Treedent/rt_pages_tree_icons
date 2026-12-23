@@ -11,7 +11,7 @@
 import AjaxRequest from '@typo3/core/ajax/ajax-request.js';
 import { copyToClipboard } from '@typo3/backend/copy-to-clipboard.js';
 import '@typo3/backend/input/clearable.js';
-import { enableKeyboard, loadInto, markCurrent } from '@syradev/rt-pages-tree-icons/shared.js';
+import { enableKeyboard, loadInto, markCurrent, notifyFailure } from '@syradev/rt-pages-tree-icons/shared.js';
 
 const iconsContainer = document.querySelector('#icons-container');
 const newIconContainer = document.querySelector('#new-icon-container');
@@ -22,24 +22,36 @@ const copyBtn = document.querySelector('#copyBtn');
 const semiTransparent = document.querySelector('#semitransparent');
 const searchWords = document.querySelector('#search-words');
 
+// Only the answer to the last request is shown
+let lastRequest = 0;
+
 const setNewIcon = () => {
-  new AjaxRequest(TYPO3.settings.ajaxUrls.set_newIcon).post({
+  const request = ++lastRequest;
+  new AjaxRequest(TYPO3.settings.ajaxUrls.rt_pages_tree_icons_preview).post({
     newIconName: iconName.value,
     newIconSize: iconSize.value,
     semiTransparent: semiTransparent.checked,
   }).then(
     async (response) => {
       const data = await response.resolve();
+      if (request !== lastRequest) {
+        return;
+      }
       icon.value = data.newIconInfos.icon;
       newIconContainer.innerHTML = data.newIconInfos.partialView;
     },
     (error) => {
-      console.error('Request failed because of error: ' + error.status + ' ' + error.statusText);
+      if (request === lastRequest) {
+        notifyFailure(error);
+      }
     }
   );
 };
 
-const loadIcons = () => loadInto(iconsContainer, 'get_allIcons', { action: 'iconsHelper' });
+const loadIcons = () => loadInto(iconsContainer, 'rt_pages_tree_icons_all', {
+  action: 'iconsHelper',
+  pageModule: iconName.value,
+});
 
 if (iconsContainer !== null && iconSize !== null) {
   enableKeyboard(iconsContainer);

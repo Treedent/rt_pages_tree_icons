@@ -7,7 +7,7 @@
 <f:layout name="Module"/>
 
 <f:section name="Content">
-    <f:be.pageRenderer includeCssFiles="{0: '{f:uri.resource(path:\'Css/iconStyle.css\', extensionName:\'rt_pages_tree_icons\')}'}"
+    <f:be.pageRenderer includeCssFiles="{0: 'EXT:rt_pages_tree_icons/Resources/Public/Css/iconStyle.css'}"
                        includeJavaScriptModules="{0: '@syradev/rt-pages-tree-icons/iconChooser.js', 1: '@syradev/rt-pages-tree-icons/searchIcons.js'}"
     />
     <f:if condition="{page0}">
@@ -41,76 +41,89 @@
         </f:form>
     </div>
 
-    <div class="callout callout-warning rticon-callout">
-        <div class="media rticon-header">
-            <div class="media-left rticon-figure">
-                <div class="rticon-markups">
-                    <core:icon identifier="{pageInfos.pageIcon}" size="large"/>
-                    <f:if condition="{pageInfos.hidden}">
-                        <f:then>
-                            <div class="rticon-overlay">
-                                <core:icon identifier="overlay-hidden" size="small"/>
-                            </div>
-                        </f:then>
-                        <f:else>
-                            <f:if condition="{pageInfos.limited}">
-                                <f:then>
-                                    <div class="rticon-overlay">
-                                        <core:icon identifier="overlay-scheduled" size="small"/>
-                                    </div>
-                                </f:then>
-                                <f:else>
-                                    <f:if condition="{pageInfos.fe_group}">
-                                        <f:then>
-                                            <div class="rticon-overlay">
-                                                <core:icon identifier="overlay-restricted" size="small"/>
-                                            </div>
-                                        </f:then>
-                                    </f:if>
-                                </f:else>
-                            </f:if>
-                        </f:else>
-                    </f:if>
+    <div class="rticon-sticky">
+        <div class="callout callout-warning rticon-callout">
+            <div class="media rticon-header">
+                <div class="media-left rticon-figure">
+                    <div class="rticon-markups">
+                        <core:icon identifier="{pageInfos.pageIcon}" size="large"/>
+                        <f:if condition="{pageInfos.hidden}">
+                            <f:then>
+                                <div class="rticon-overlay">
+                                    <core:icon identifier="overlay-hidden" size="small"/>
+                                </div>
+                            </f:then>
+                            <f:else>
+                                <f:if condition="{pageInfos.limited}">
+                                    <f:then>
+                                        <div class="rticon-overlay">
+                                            <core:icon identifier="overlay-scheduled" size="small"/>
+                                        </div>
+                                    </f:then>
+                                    <f:else>
+                                        <f:if condition="{pageInfos.fe_group}">
+                                            <f:then>
+                                                <div class="rticon-overlay">
+                                                    <core:icon identifier="overlay-restricted" size="small"/>
+                                                </div>
+                                            </f:then>
+                                        </f:if>
+                                    </f:else>
+                                </f:if>
+                            </f:else>
+                        </f:if>
+                    </div>
+                    <small class="rticon-label">{pageInfos.pageIconLabel}</small>
                 </div>
-                <small class="rticon-label">{pageInfos.pageIconLabel}</small>
-            </div>
-            <div class="media-body">
-                <h1 class="callout-title">
-                    <strong>
-                        {pageInfos.title}&nbsp;[{pageId}]
-                    </strong>
-                </h1>
-                <div class="callout-body">
-                    [<em>
-                    <f:translate key="{pageInfos.pageTypeLabel}"/>
-                </em>]
-                    <f:if condition="{pageInfos.nav_hide}"> [<em>
-                        <f:translate key="page.hiddenInMenu"/>
+                <div class="media-body">
+                    <h1 class="callout-title">
+                        <strong>
+                            {pageInfos.title}&nbsp;[{pageId}]
+                        </strong>
+                    </h1>
+                    <div class="callout-body">
+                        [<em>
+                        {pageInfos.pageTypeLabel}
                     </em>]
-                    </f:if>
-                    <f:if condition="{pageInfos.hidden}=='1'"> [<em>
-                        <f:translate key="page.hidden"/>
-                    </em>]
-                    </f:if>
-                    <f:if condition="{pageInfos.limited}"> [<em>
-                        <f:translate key="page.limitedInTime"/>
-                    </em>]
-                    </f:if>
-                    <f:if condition="{pageInfos.fe_group}"> [<em>
-                        <f:translate key="page.restrictedAccess"/>
-                    </em>]
-                    </f:if>
+                        <f:if condition="{pageInfos.nav_hide}"> [<em>
+                            <f:translate key="page.hiddenInMenu"/>
+                        </em>]
+                        </f:if>
+                        <f:if condition="{pageInfos.hidden}=='1'"> [<em>
+                            <f:translate key="page.hidden"/>
+                        </em>]
+                        </f:if>
+                        <f:if condition="{pageInfos.limited}"> [<em>
+                            <f:translate key="page.limitedInTime"/>
+                        </em>]
+                        </f:if>
+                        <f:if condition="{pageInfos.fe_group}"> [<em>
+                            <f:translate key="page.restrictedAccess"/>
+                        </em>]
+                        </f:if>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
+
+    <f:if condition="!{editable}">
+        <f:be.infobox state="{f:constant(name: 'TYPO3\CMS\Core\Type\ContextualFeedbackSeverity::WARNING')}">
+            <f:translate key="page.notEditable"/>
+        </f:be.infobox>
+    </f:if>
+    <f:if condition="{pageInfos.contentFromPage}">
+        <f:be.infobox state="{f:constant(name: 'TYPO3\CMS\Core\Type\ContextualFeedbackSeverity::INFO')}">
+            <f:translate key="page.contentFromPage"/>
+        </f:be.infobox>
+    </f:if>
 
     <div id="icons-container" class="text-center">
         <div class="widget-waiting">
             <core:icon identifier="spinner-circle" size="large"/>
         </div>
     </div>
-    <template id="rt-spinner"><div class="widget-waiting"><core:icon identifier="spinner-circle" size="large"/></div></template>
+    <template id="rt-spinner" data-error-title="{f:translate(key: 'error.requestTitle')}" data-error-message="{f:translate(key: 'error.request')}"><div class="widget-waiting"><core:icon identifier="spinner-circle" size="large"/></div></template>
 </f:section>
 
 <f:section name="NoPage">

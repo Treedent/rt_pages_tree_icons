@@ -8,15 +8,16 @@ namespace Syradev\RtPagesTreeIcons\Controller;
 
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
-use TYPO3\CMS\Backend\Module\ModuleProvider;
-use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Core\Http\HtmlResponse;
 use TYPO3\CMS\Core\Http\JsonResponse;
 use TYPO3\CMS\Core\Imaging\IconRegistry;
+use TYPO3\CMS\Core\Localization\LanguageService;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Core\View\ViewFactoryData;
 use TYPO3\CMS\Core\View\ViewFactoryInterface;
 use Syradev\RtPagesTreeIcons\Utility\DefaultPageIcon;
+use Syradev\RtPagesTreeIcons\Utility\PageIconRestrictions;
+use Syradev\RtPagesTreeIcons\Utility\PageIconVariants;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 use TYPO3\CMS\Fluid\View\FluidViewAdapter;
 
@@ -31,7 +32,7 @@ use TYPO3\CMS\Fluid\View\FluidViewAdapter;
  *  This script is part of the TYPO3 project. The TYPO3 project is
  *  free software; you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 3 of the License, or
+ *  the Free Software Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
  *  The GNU General Public License can be found at
@@ -47,13 +48,18 @@ use TYPO3\CMS\Fluid\View\FluidViewAdapter;
 
 
 /**
- * Ajax Icons Controller (targets of Configuration/Backend/AjaxRoutes.php)
+ * Ajax Icons Controller (targets of Configuration/Backend/AjaxRoutes.php, where the routes
+ * inherit the access rights of the "Page Tree Icons" module)
  */
 final class AjaxIconsController
 {
+    /**
+     * Tabs of the extension (groups of the TCA items), in their order
+     */
+    private const GROUPS = ['default', 'page', 'folder', 'symbol', 'app', 'ai', 'social', 'alphanum'];
+
     public function __construct(
         private readonly ViewFactoryInterface $viewFactory,
-        private readonly ModuleProvider $moduleProvider,
         private readonly IconRegistry $iconRegistry,
     ) {}
 
@@ -65,112 +71,118 @@ final class AjaxIconsController
      */
     public function getAllIconsAction(ServerRequestInterface $request): ResponseInterface
     {
-        if (!$this->hasModuleAccess()) {
-            return new HtmlResponse('', 403);
-        }
         $postVars = (array)$request->getParsedBody();
-        $pageModule = $selectedIcon = '';
-        $tab = 'default';
-        $icons = [];
+        $pageModule = (string)($postVars['pageModule'] ?? '');
+        $restrictions = PageIconRestrictions::forPage((int)($postVars['pageId'] ?? 0), (int)($postVars['pageDoktype'] ?? 1));
+        $icons = $this->availableIcons($restrictions);
 
         if (isset($postVars['action']) && $postVars['action'] === 'iconsHelper') {
-            $tab = 'symbol';
-            $selectedIcon = PageIconsController::HELPER_INITIAL_ICON;
+            $pageModule = $pageModule ?: PageIconsController::HELPER_INITIAL_ICON;
         } else {
-            $pageModule = (string)($postVars['pageModule'] ?? '');
-            $pageDoktype = (int)($postVars['pageDoktype'] ?? 1);
-            $pageNavHide = (bool)($postVars['pageNavHide'] ?? false);
-            $pageIsSiteroot = (bool)($postVars['pageIsSiteroot'] ?? false);
-            $defaultPageIcon = DefaultPageIcon::identifier($pageDoktype, $pageNavHide, $pageIsSiteroot);
+            $defaultPageIcon = DefaultPageIcon::identifier(
+                (int)($postVars['pageDoktype'] ?? 1),
+                (bool)($postVars['pageNavHide'] ?? false),
+                (bool)($postVars['pageIsSiteroot'] ?? false)
+            );
             // Set first icon : default page type
-            $icons[0] = [
-                LocalizationUtility::translate('defaultPageType', 'rt_pages_tree_icons'),
+            array_unshift($icons, [
+                (string)LocalizationUtility::translate('defaultPageType', 'rt_pages_tree_icons'),
                 '',
                 $defaultPageIcon,
                 'default',
                 'svg'
-            ];
+            ]);
         }
 
-        foreach ($GLOBALS['TCA']['pages']['columns']['module']['config']['items'] as $declared_icons) {
-
-            $declared_icons = self::itemAsList($declared_icons);
-
-            if ($declared_icons[1] === 'fe_users') {
-                continue;
-            }
-
-            if (empty($declared_icons[3])) {
-                $declared_icons[3] = 'default';
-            }
-
-            if (empty($declared_icons[0])) {
-                continue;
-            }
-
-            //Get Page icon class
-            if (!empty($pageModule) && $declared_icons[1] === $pageModule) {
-                $selectedIcon = $pageModule;
-                if (str_ends_with($pageModule, '-s') || str_ends_with($pageModule, '-h')) {
-                    $selectedIcon = substr($pageModule, 0, -2);
-                }
-                // Set tab
-                $tab = $declared_icons[3];
-            }
-
-            //Remove Shortcut and Semi-transparent Icons
-            if (str_ends_with($declared_icons[1], '-s') || str_ends_with($declared_icons[1], '-h')) {
-                continue;
-            }
-
-            // Some default icons have no description
-            if (!isset($declared_icons[4])) {
-                $declared_icons[4] = 'svg';
-            }
-
-            // Get icons label
-            if (str_starts_with($declared_icons[0], 'LLL')) {
-                $declared_icons[0] = LocalizationUtility::translate($declared_icons[0], 'rt_pages_tree_icons');
-            }
-            $icons[] = $declared_icons;
+        $items = PageIconVariants::items();
+        $isDeclared = $pageModule !== '' && isset($items[$pageModule]);
+        $tabs = $this->tabs($icons);
+        $activeTab = $isDeclared ? ((string)($items[$pageModule]['group'] ?? '') ?: 'default') : 'default';
+        if (!isset($tabs[$activeTab])) {
+            // The icon of the page, or its whole category, is not available
+            $activeTab = (string)array_key_first($tabs);
         }
 
-        $iconsVars = [
-            'icons' => $icons,
-            'tab' => $tab,
-            'selectedIcon' => $selectedIcon
-        ];
-        return new HtmlResponse($this->getPartialTemplate('PageIcons/AllIcons', $iconsVars));
+        return new HtmlResponse($this->getPartialTemplate('PageIcons/AllIcons', [
+            'tabs' => $tabs,
+            'activeTab' => $activeTab,
+            'selectedIcon' => $isDeclared ? PageIconVariants::base($pageModule, $items) : '',
+        ]));
     }
 
     /**
-     * The AJAX routes serve the "Page Tree Icons" module only: the user needs access to it
-     * (same check as the Core module routing: module access rights and workspace restrictions)
+     * Icons offered by the module, with their translated label: neither the variants (applied automatically)
+     * nor the icons removed by page TSconfig
+     *
+     * @return list<array{0: string, 1: string, 2: string, 3: string, 4: mixed}>
      */
-    private function hasModuleAccess(): bool
+    private function availableIcons(PageIconRestrictions $restrictions): array
     {
-        $backendUser = $GLOBALS['BE_USER'] ?? null;
-        return $backendUser instanceof BackendUserAuthentication
-            && $this->moduleProvider->accessGranted('web_RtPagesTreeIconsRtptim1', $backendUser);
+        $icons = [];
+        foreach (PageIconVariants::items() as $item) {
+            $icon = self::itemAsList($item);
+            if ($icon[0] === '' || $icon[1] === 'fe_users' || PageIconVariants::isVariant($icon[1]) || !$restrictions->allows($icon[1])) {
+                continue;
+            }
+            // Label of any form: LLL:EXT:..., TYPO3 v14 translation domain, or plain text
+            $icon[0] = $this->getLanguageService()->sL($icon[0]);
+            $icon[3] = $icon[3] ?: 'default';
+            // Some default icons have no description
+            $icon[4] ??= 'svg';
+            $icons[] = $icon;
+        }
+        return $icons;
+    }
+
+    /**
+     * Icons by tab: the groups of the TCA field ("itemGroups"), then the groups other extensions use without
+     * declaring them. Groups without icon have no tab.
+     *
+     * @param list<array{0: string, 1: string, 2: string, 3: string, 4: mixed}> $icons
+     * @return array<string, array{id: string, label: string, icons: list<array{0: string, 1: string, 2: string, 3: string, 4: mixed}>}>
+     */
+    private function tabs(array $icons): array
+    {
+        $iconsByGroup = [];
+        foreach ($icons as $icon) {
+            $iconsByGroup[$icon[3]][] = $icon;
+        }
+        $groups = $GLOBALS['TCA']['pages']['columns']['module']['config']['itemGroups'] ?? [];
+        // Own tabs first and in their order, whatever extension declared its groups before
+        $groups = array_replace(array_flip(self::GROUPS), $groups);
+        $tabs = [];
+        foreach ($groups + array_combine(array_keys($iconsByGroup), array_keys($iconsByGroup)) as $group => $label) {
+            if (isset($iconsByGroup[$group])) {
+                $tabs[$group] = [
+                    'id' => 'tab-' . preg_replace('/[^a-z0-9_-]/i', '-', (string)$group),
+                    'label' => $this->getLanguageService()->sL((string)$label),
+                    'icons' => $iconsByGroup[$group],
+                ];
+            }
+        }
+        return $tabs;
+    }
+
+    private function getLanguageService(): LanguageService
+    {
+        return $GLOBALS['LANG'];
     }
 
     /**
      * Returns a TCA select item as the list used by the templates:
      * [0 => label, 1 => value, 2 => icon, 3 => group, 4 => description].
-     * Items are read by their keys (associative TCA items, TYPO3 v12.3+, required in v13),
-     * see https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/12.3/Deprecation-99739-IndexedArrayKeysForTCAItems.html
      *
-     * @param array<int|string, mixed> $item
+     * @param array<string, mixed> $item
      * @return array{0: string, 1: string, 2: string, 3: string, 4: mixed}
      */
     private static function itemAsList(array $item): array
     {
         return [
-            (string)($item['label'] ?? $item[0] ?? ''),
-            (string)($item['value'] ?? $item[1] ?? ''),
-            (string)($item['icon'] ?? $item[2] ?? ''),
-            (string)($item['group'] ?? $item[3] ?? ''),
-            $item['description'] ?? $item[4] ?? null,
+            (string)($item['label'] ?? ''),
+            (string)($item['value'] ?? ''),
+            (string)($item['icon'] ?? ''),
+            (string)($item['group'] ?? ''),
+            $item['description'] ?? null,
         ];
     }
 
@@ -191,6 +203,7 @@ final class AjaxIconsController
         if (!$view instanceof FluidViewAdapter) {
             throw new \RuntimeException('A Fluid view is needed to render partials', 1766300000);
         }
+        // null: the whole partial ('' would be read as the name of a section)
         return (string)$view->renderPartial($partialName, null, $variables);
     }
 
@@ -203,57 +216,27 @@ final class AjaxIconsController
      */
     public function searchIconsAction(ServerRequestInterface $request): ResponseInterface
     {
-        if (!$this->hasModuleAccess()) {
-            return new HtmlResponse('', 403);
-        }
         $postVars = (array)$request->getParsedBody();
         $words = GeneralUtility::trimExplode(' ', (string)($postVars['searchWords'] ?? ''), true);
         $icons = [];
+        $restrictions = PageIconRestrictions::forPage((int)($postVars['pageId'] ?? 0), (int)($postVars['pageDoktype'] ?? 1));
         if ($words === []) {
             return new HtmlResponse($this->getPartialTemplate('PageIcons/FindIcons', ['icons' => []]));
         }
-        // Search words are matched literally: regex characters such as "(" must not break the pattern
-        $searchWords = '/' . implode('|', array_map(static fn(string $word): string => preg_quote($word, '/'), $words)) . '/i';
-
-        foreach ($GLOBALS['TCA']['pages']['columns']['module']['config']['items'] as $declared_icons) {
-            $declared_icons = self::itemAsList($declared_icons);
-            if ($declared_icons[1] === 'fe_users') {
-                continue;
-            }
-            if (empty($declared_icons[3])) {
-                $declared_icons[3] = 'default';
-            }
-            if (empty($declared_icons[0])) {
-                continue;
-            }
-
-            // Get icons label
-            if (str_starts_with($declared_icons[0], 'LLL')) {
-                $declared_icons[0] = LocalizationUtility::translate($declared_icons[0], 'rt_pages_tree_icons');
-            }
-
-            // Some default icons have no description
-            if (!isset($declared_icons[4])) {
-                $declared_icons[4] = 'svg';
-            }
-
+        foreach ($this->availableIcons($restrictions) as $icon) {
             // Searched text: label, value and colour words of the description. The icon identifier
             // (apps-pagetree-...) and the "svg" marker are left out: every icon would match them.
-            $iconInfos = $declared_icons[0] . ' ' . $declared_icons[1] . ' '
-                . preg_replace('/\bsvg\b/i', '', (string)$declared_icons[4]);
-
-            //Remove Shortcut and Semi-transparent Icons
-            if (str_ends_with($declared_icons[1], '-s') || str_ends_with($declared_icons[1], '-h')) {
-                continue;
+            $iconInfos = $icon[0] . ' ' . $icon[1] . ' ' . preg_replace('/\bsvg\b/i', '', (string)$icon[4]);
+            foreach ($words as $word) {
+                if (mb_stripos($iconInfos, $word) === false) {
+                    continue 2;
+                }
             }
-
-            //Search comparison
-            if (preg_match($searchWords, $iconInfos)) {
-                $icons[] = $declared_icons;
-            }
+            $icons[] = $icon;
         }
         $iconsVars = [
-            'icons' => $icons
+            'icons' => $icons,
+            'selectedIcon' => (string)($postVars['selectedIcon'] ?? ''),
         ];
         return new HtmlResponse($this->getPartialTemplate('PageIcons/FindIcons', $iconsVars));
     }
@@ -267,9 +250,6 @@ final class AjaxIconsController
      */
     public function setNewIconAction(ServerRequestInterface $request): ResponseInterface
     {
-        if (!$this->hasModuleAccess()) {
-            return new JsonResponse(['error' => 'Access denied'], 403);
-        }
         $postVars = (array)$request->getParsedBody();
         $newIconName = (string)($postVars['newIconName'] ?? '');
         $newIconSize = (string)($postVars['newIconSize'] ?? 'large');

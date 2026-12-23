@@ -7,53 +7,57 @@
 <f:layout name="Module"/>
 
 <f:section name="Content">
-    <f:be.pageRenderer includeCssFiles="{0: '{f:uri.resource(path:\'Css/iconStyle.css\', extensionName:\'rt_pages_tree_icons\')}'}"
+    <f:be.pageRenderer includeCssFiles="{0: 'EXT:rt_pages_tree_icons/Resources/Public/Css/iconStyle.css'}"
                        includeJavaScriptModules="{0: '@syradev/rt-pages-tree-icons/iconHelper.js', 1: '@syradev/rt-pages-tree-icons/searchIcons.js'}"
     />
-    <div class="card">
-        <div class="card-header" id="new-icon-container">
-            <f:render partial="PageIcons/NewIcon" arguments="{icon: initialIcon, iconSize: 'large'}"/>
-        </div>
-        <div class="card-body">
-            <p class="card-text">
-                <f:translate key="iconHelper.message" />
-            </p>
-        </div>
-        <div class="card-footer">
-            <form>
+    <div class="rticon-sticky rticon-sticky-helper">
+        <div class="card">
+            <div class="card-header" id="new-icon-container">
+                <f:render partial="PageIcons/NewIcon" arguments="{icon: initialIcon, iconSize: 'large'}"/>
+            </div>
+            <div class="card-body">
+                <p class="card-text">
+                    <f:translate key="iconHelper.message" />
+                </p>
+            </div>
+            <div class="card-footer">
+                <form>
 
-                <f:form.hidden id="iconName" value="{initialIconName}"/>
-                <f:form.hidden id="icon" value="{initialIcon}"/>
-                <f:form.hidden id="searchWarningTitle" value="{searchWarningTitle}"/>
-                <f:form.hidden id="searchWarningMessage" value="{searchWarningMessage}"/>
+                    <f:form.hidden id="iconName" value="{initialIconName}"/>
+                    <f:form.hidden id="icon" value="{initialIcon}"/>
+                    <f:form.hidden id="searchWarningTitle" value="{searchWarningTitle}"/>
+                    <f:form.hidden id="searchWarningMessage" value="{searchWarningMessage}"/>
 
-                <div class="btn-group">
-                    <f:form.select class="form-select form-select-sm" id="iconSize">
-                        <f:for each="{iconSizes}" as="iconSizeLabel" key="iconSize">
-                            <f:if condition="{iconSize}==large">
-                                <f:then>
-                                    <f:variable name="selected">selected</f:variable>
-                                </f:then>
-                                <f:else>
-                                    <f:variable name="selected"></f:variable>
-                                </f:else>
-                            </f:if>
-                            <f:form.select.option value="{iconSize}" selected="{selected}">
-                                {iconSizeLabel}
-                            </f:form.select.option>
-                        </f:for>
-                    </f:form.select>
-                </div>
-                &nbsp;
-                <f:form.checkbox id="semitransparent" class="form-check-input" value="1"/>
-                <label for="semitransparent">
-                    <f:translate key="semitransparent" extensionName="rt_pages_tree_icons"/>
-                </label>
-                &nbsp;
-                <f:form.button type="button" id="copyBtn" class="btn btn-sm btn-default">
-                    <f:translate key="copy" extensionName="rt_pages_tree_icons"/>
-                </f:form.button>
-            </form>
+                    <div class="btn-group">
+                        <f:form.select class="form-select form-select-sm" id="iconSize">
+                            <f:for each="{iconSizes}" as="iconSizeLabel" key="iconSize">
+                                <f:if condition="{iconSize}==large">
+                                    <f:then>
+                                        <f:variable name="selected">selected</f:variable>
+                                    </f:then>
+                                    <f:else>
+                                        <f:variable name="selected"></f:variable>
+                                    </f:else>
+                                </f:if>
+                                <f:form.select.option value="{iconSize}" selected="{selected}">
+                                    {iconSizeLabel}
+                                </f:form.select.option>
+                            </f:for>
+                        </f:form.select>
+                    </div>
+                    &nbsp;
+                    <div class="form-check form-check-inline">
+                        <input type="checkbox" id="semitransparent" class="form-check-input" value="1">
+                        <label for="semitransparent" class="form-check-label">
+                            <f:translate key="semitransparent" extensionName="rt_pages_tree_icons"/>
+                        </label>
+                    </div>
+                    &nbsp;
+                    <f:form.button type="button" id="copyBtn" class="btn btn-sm btn-default">
+                        <f:translate key="copy" extensionName="rt_pages_tree_icons"/>
+                    </f:form.button>
+                </form>
+            </div>
         </div>
     </div>
 
@@ -63,7 +67,7 @@
         </div>
     </div>
 
-    <template id="rt-spinner"><div class="widget-waiting"><core:icon identifier="spinner-circle" size="large"/></div></template>
+    <template id="rt-spinner" data-error-title="{f:translate(key: 'error.requestTitle')}" data-error-message="{f:translate(key: 'error.request')}"><div class="widget-waiting"><core:icon identifier="spinner-circle" size="large"/></div></template>
 </f:section>
 
 </html>

@@ -11,7 +11,7 @@
  *  This script is part of the TYPO3 project. The TYPO3 project is
  *  free software; you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 3 of the License, or
+ *  the Free Software Foundation; either version 2 of the License, or
  *  (at your option) any later version.
  *
  *  The GNU General Public License can be found at
@@ -48,9 +48,9 @@ class SearchComponent extends AbstractButton
     public function render():string
     {
         return '<div class="input-group input-group-sm form-control-clearable">
-            <input type="search" class="form-control t3js-clearable" id="search-words" placeholder="' . htmlspecialchars($this->getTitle()) . '" aria-describedby="btn-search" spellcheck="false">
-            <button class="btn btn-default" type="button" id="btn-search">
-                ' . $this->getIcon()->render() . '
+            <input type="search" class="form-control t3js-clearable" id="search-words" placeholder="' . htmlspecialchars($this->getTitle()) . '" aria-label="' . htmlspecialchars($this->getTitle()) . '" aria-describedby="btn-search" spellcheck="false">
+            <button class="btn btn-default" type="button" id="btn-search" title="' . htmlspecialchars($this->getTitle()) . '" aria-label="' . htmlspecialchars($this->getTitle()) . '">
+                ' . $this->getIcon()?->render() . '
             </button>
         </div>';
     }

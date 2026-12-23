@@ -19,7 +19,14 @@ const iconsContainer = document.querySelector('#icons-container');
 
 const doSearch = () => {
   if (searchWords.value.trim().length > 0) {
-    loadInto(iconsContainer, 'search_icons', { searchWords: searchWords.value });
+    // Icon chosen in the module (#newIcon) or in the icons usage helper (#iconName)
+    const selectedIcon = document.querySelector('#newIcon, #iconName')?.value ?? '';
+    loadInto(iconsContainer, 'rt_pages_tree_icons_search', {
+      searchWords: searchWords.value,
+      selectedIcon,
+      pageId: document.querySelector('#pageId')?.value ?? 0,
+      pageDoktype: document.querySelector('#pageDoktype')?.value ?? 1,
+    });
   } else {
     Notification.warning(searchWarningTitle.value, searchWarningMessage.value);
   }

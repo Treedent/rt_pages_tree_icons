@@ -179,30 +179,6 @@
 				<source>TYPO3 logo orange</source>
 				<target>TYPO3 logo orange</target>
 			</trans-unit>
-			<trans-unit id="backLoginBackColor" resname="backLoginBackColor">
-				<source>Login form background color (#rrggbb):Change the background color value of the TYPO3 backend login form (Need to flush system cache).</source>
-				<target>Anmeldeformulars-Hintergrundfarbe (#rrggbb):Ändern Sie den Hintergrundfarbwert für das TYPO3 Backend-Login-Formular (Notwendigkeit, System-Cache zu löschen).</target>
-			</trans-unit>
-			<trans-unit id="backLoginBorderRadius" resname="backLoginBorderRadius">
-				<source>Login form border radius:Change the border radius value of the TYPO3 backend login form (Need to flush system cache).</source>
-				<target>Anmeldeformular-Randradius:Ändern Sie den Randradiuswert für das TYPO3 Backend-Login-Formular (Notwendigkeit, System-Cache zu löschen).</target>
-			</trans-unit>
-			<trans-unit id="backLoginFormBorder" resname="backLoginFormBorder">
-				<source>Login form border:Display the border of the TYPO3 backend login form (Need to flush system cache).</source>
-				<target>Anmeldeformular-Rand:Zeigt den Rand für das TYPO3 Backend-Login-Formular (Notwendigkeit, System-Cache zu löschen).</target>
-			</trans-unit>
-			<trans-unit id="backLoginFormOpacity" resname="backLoginFormOpacity">
-				<source>Opacity value:Change the opacity value of the TYPO3 backend login form background (Need to flush system cache).</source>
-				<target>Deckkraftwert:Ändern Sie den Deckkraftwert für das TYPO3 Backend-Login-Formular (Notwendigkeit, System-Cache zu löschen).</target>
-			</trans-unit>
-			<trans-unit id="backLoginFormTransparent" resname="backLoginFormTransparent">
-				<source>Login form background opacity:Enable changing opacity of the TYPO3 backend login form background (Need to flush system cache).</source>
-				<target>Anmeldeformular-hintergrund Deckkraft:Aktivieren Sie die Änderung der Deckkraft für das TYPO3 Backend-Login-Formular (Notwendigkeit, System-Cache zu löschen)</target>
-			</trans-unit>
-			<trans-unit id="backLoginRandomImage" resname="backLoginRandomImage">
-				<source>Backend login random background images:Use random images for backend login background.</source>
-				<target>Zufällige Hintergrundbilder für das Backend-Login:Verwenden Sie für das TYPO3 Backend-Login-Formular zufällige Bilder von Picsum [https://picsum.photos/1440/900/].</target>
-			</trans-unit>
 			<trans-unit id="browserchrome" resname="browserchrome">
 				<source>Browser Chrome</source>
 				<target>Browser Chrome</target>
@@ -222,6 +198,10 @@
 			<trans-unit id="browsersafari" resname="browsersafari">
 				<source>Browser Safari</source>
 				<target>Browser Safari</target>
+			</trans-unit>
+			<trans-unit id="category.ai" resname="category.ai">
+				<source>AI</source>
+				<target>KI</target>
 			</trans-unit>
 			<trans-unit id="category.alphanum" resname="category.alphanum">
 				<source>Letters &amp; Numbers</source>
@@ -254,6 +234,198 @@
 			<trans-unit id="copy" resname="copy">
 				<source>Copy</source>
 				<target>Kopieren</target>
+			</trans-unit>
+			<trans-unit id="core.bell" resname="core.bell">
+				<source>Notifications</source>
+				<target>Benachrichtigungen</target>
+			</trans-unit>
+			<trans-unit id="core.building" resname="core.building">
+				<source>Building</source>
+				<target>Gebäude</target>
+			</trans-unit>
+			<trans-unit id="core.calculator" resname="core.calculator">
+				<source>Calculator</source>
+				<target>Taschenrechner</target>
+			</trans-unit>
+			<trans-unit id="core.certificate" resname="core.certificate">
+				<source>Certificate</source>
+				<target>Zertifikat</target>
+			</trans-unit>
+			<trans-unit id="core.chart-pie" resname="core.chart-pie">
+				<source>Pie chart</source>
+				<target>Kreisdiagramm</target>
+			</trans-unit>
+			<trans-unit id="core.clock" resname="core.clock">
+				<source>Clock</source>
+				<target>Uhr</target>
+			</trans-unit>
+			<trans-unit id="core.code" resname="core.code">
+				<source>Source code</source>
+				<target>Quellcode</target>
+			</trans-unit>
+			<trans-unit id="core.coffee" resname="core.coffee">
+				<source>Coffee break</source>
+				<target>Kaffeepause</target>
+			</trans-unit>
+			<trans-unit id="core.dice" resname="core.dice">
+				<source>Games</source>
+				<target>Spiele</target>
+			</trans-unit>
+			<trans-unit id="core.extension" resname="core.extension">
+				<source>Extension</source>
+				<target>Erweiterung</target>
+			</trans-unit>
+			<trans-unit id="core.face-smile" resname="core.face-smile">
+				<source>Smile</source>
+				<target>Lächeln</target>
+			</trans-unit>
+			<trans-unit id="core.flag" resname="core.flag">
+				<source>Flag</source>
+				<target>Flagge</target>
+			</trans-unit>
+			<trans-unit id="core.flask" resname="core.flask">
+				<source>Laboratory</source>
+				<target>Labor</target>
+			</trans-unit>
+			<trans-unit id="core.folder-locked" resname="core.folder-locked">
+				<source>Protected folder</source>
+				<target>Geschützter Ordner</target>
+			</trans-unit>
+			<trans-unit id="core.folder-media" resname="core.folder-media">
+				<source>Media folder</source>
+				<target>Medienordner</target>
+			</trans-unit>
+			<trans-unit id="core.folder-user" resname="core.folder-user">
+				<source>User folder</source>
+				<target>Benutzerordner</target>
+			</trans-unit>
+			<trans-unit id="core.gauge" resname="core.gauge">
+				<source>Performance</source>
+				<target>Leistung</target>
+			</trans-unit>
+			<trans-unit id="core.hourglass" resname="core.hourglass">
+				<source>Hourglass</source>
+				<target>Sanduhr</target>
+			</trans-unit>
+			<trans-unit id="core.id-badge" resname="core.id-badge">
+				<source>Badge</source>
+				<target>Ausweis</target>
+			</trans-unit>
+			<trans-unit id="core.inbox" resname="core.inbox">
+				<source>Inbox</source>
+				<target>Posteingang</target>
+			</trans-unit>
+			<trans-unit id="core.kanban" resname="core.kanban">
+				<source>Kanban board</source>
+				<target>Kanban-Board</target>
+			</trans-unit>
+			<trans-unit id="core.key" resname="core.key">
+				<source>Key</source>
+				<target>Schlüssel</target>
+			</trans-unit>
+			<trans-unit id="core.keyboard" resname="core.keyboard">
+				<source>Keyboard</source>
+				<target>Tastatur</target>
+			</trans-unit>
+			<trans-unit id="core.magnet" resname="core.magnet">
+				<source>Magnet</source>
+				<target>Magnet</target>
+			</trans-unit>
+			<trans-unit id="core.map" resname="core.map">
+				<source>Map</source>
+				<target>Karte</target>
+			</trans-unit>
+			<trans-unit id="core.microphone" resname="core.microphone">
+				<source>Podcast</source>
+				<target>Podcast</target>
+			</trans-unit>
+			<trans-unit id="core.music" resname="core.music">
+				<source>Music</source>
+				<target>Musik</target>
+			</trans-unit>
+			<trans-unit id="core.newspaper" resname="core.newspaper">
+				<source>Newspaper</source>
+				<target>Zeitung</target>
+			</trans-unit>
+			<trans-unit id="core.notebook" resname="core.notebook">
+				<source>Notebook</source>
+				<target>Notizbuch</target>
+			</trans-unit>
+			<trans-unit id="core.package" resname="core.package">
+				<source>Package</source>
+				<target>Paket</target>
+			</trans-unit>
+			<trans-unit id="core.page-domain" resname="core.page-domain">
+				<source>Website</source>
+				<target>Website</target>
+			</trans-unit>
+			<trans-unit id="core.paperclip" resname="core.paperclip">
+				<source>Attachment</source>
+				<target>Anhang</target>
+			</trans-unit>
+			<trans-unit id="core.paperplane" resname="core.paperplane">
+				<source>Send</source>
+				<target>Senden</target>
+			</trans-unit>
+			<trans-unit id="core.passkey" resname="core.passkey">
+				<source>Passkey</source>
+				<target>Passkey</target>
+			</trans-unit>
+			<trans-unit id="core.percent-badge" resname="core.percent-badge">
+				<source>Discount</source>
+				<target>Rabatt</target>
+			</trans-unit>
+			<trans-unit id="core.plug" resname="core.plug">
+				<source>Connector</source>
+				<target>Stecker</target>
+			</trans-unit>
+			<trans-unit id="core.poll" resname="core.poll">
+				<source>Vote</source>
+				<target>Abstimmung</target>
+			</trans-unit>
+			<trans-unit id="core.receipt" resname="core.receipt">
+				<source>Receipt</source>
+				<target>Quittung</target>
+			</trans-unit>
+			<trans-unit id="core.roadmap" resname="core.roadmap">
+				<source>Roadmap</source>
+				<target>Roadmap</target>
+			</trans-unit>
+			<trans-unit id="core.shield-typo3" resname="core.shield-typo3">
+				<source>TYPO3 security</source>
+				<target>TYPO3-Sicherheit</target>
+			</trans-unit>
+			<trans-unit id="core.signature" resname="core.signature">
+				<source>Signature</source>
+				<target>Unterschrift</target>
+			</trans-unit>
+			<trans-unit id="core.target" resname="core.target">
+				<source>Target</source>
+				<target>Ziel</target>
+			</trans-unit>
+			<trans-unit id="core.thumbtack" resname="core.thumbtack">
+				<source>Pin</source>
+				<target>Pinnnadel</target>
+			</trans-unit>
+			<trans-unit id="core.ticket" resname="core.ticket">
+				<source>Ticket</source>
+				<target>Ticket</target>
+			</trans-unit>
+			<trans-unit id="core.toggle-on" resname="core.toggle-on">
+				<source>Switch</source>
+				<target>Schalter</target>
+			</trans-unit>
+			<trans-unit id="core.truck" resname="core.truck">
+				<source>Truck</source>
+				<target>Lastwagen</target>
+			</trans-unit>
+			<trans-unit id="core.user-group-backend" resname="core.user-group-backend">
+				<source>Backend user group</source>
+				<target>Backend-Benutzergruppe</target>
+			</trans-unit>
+			<trans-unit id="core.user-group-frontend" resname="core.user-group-frontend">
+				<source>Frontend user group</source>
+				<target>Frontend-Benutzergruppe</target>
 			</trans-unit>
 			<trans-unit id="cross" resname="cross">
 				<source>Cross</source>
@@ -416,12 +588,12 @@
 				<target>Link</target>
 			</trans-unit>
 			<trans-unit id="mlang_labels_tabdescr" resname="mlang_labels_tabdescr">
-				<source>Manage the page icons</source>
-				<target>Seitensymbole verwalten</target>
+				<source>Give the pages of your website their own icon in the page tree, to find them at a glance. Pick an icon by category or search for it by name, then apply it to the selected page or to all its subpages. The usage helper gives the code to reuse an icon in your Fluid templates.</source>
+				<target>Geben Sie den Seiten Ihrer Website ein eigenes Symbol im Seitenbaum, um sie auf einen Blick zu finden. Wählen Sie ein Symbol nach Kategorie oder suchen Sie es nach Namen und weisen Sie es der ausgewählten Seite oder allen Unterseiten zu. Die Verwendungshilfe liefert den Code, um ein Symbol in Ihren Fluid-Templates wiederzuverwenden.</target>
 			</trans-unit>
 			<trans-unit id="mlang_labels_tablabel" resname="mlang_labels_tablabel">
-				<source>Manage the page icons</source>
-				<target>Seitensymbole verwalten</target>
+				<source>Choose the icon of each page in the page tree</source>
+				<target>Das Symbol jeder Seite im Seitenbaum auswählen</target>
 			</trans-unit>
 			<trans-unit id="mlang_tabs_tab" resname="mlang_tabs_tab">
 				<source>Pages icons</source>
@@ -594,10 +766,6 @@
 			<trans-unit id="pageyl" resname="pageyl">
 				<source>Page yellow light</source>
 				<target>Seite hellgelb</target>
-			</trans-unit>
-			<trans-unit id="randomImageUrl" resname="randomImageUrl">
-				<source>Random images Url</source>
-				<target>Zufallsbilder Url</target>
 			</trans-unit>
 			<trans-unit id="rfolderb" resname="rfolderb">
 				<source>Rounded folder black</source>
@@ -811,6 +979,38 @@
 				<source>The selected icon is not valid.</source>
 				<target>Das ausgewählte Symbol ist ungültig.</target>
 			</trans-unit>
+			<trans-unit id="error.requestTitle" resname="error.requestTitle">
+				<source>Request failed</source>
+				<target>Anfrage fehlgeschlagen</target>
+			</trans-unit>
+			<trans-unit id="error.request" resname="error.request">
+				<source>The icons could not be loaded. Please reload the module.</source>
+				<target>Die Symbole konnten nicht geladen werden. Bitte laden Sie das Modul neu.</target>
+			</trans-unit>
+			<trans-unit id="page.contentFromPage" resname="page.contentFromPage">
+				<source>This page shows the content of another page: in the page tree, TYPO3 uses its own icon for it instead of the chosen one.</source>
+				<target>Diese Seite zeigt den Inhalt einer anderen Seite: Im Seitenbaum verwendet TYPO3 dafür ein eigenes Symbol anstelle des gewählten Symbols.</target>
+			</trans-unit>
+			<trans-unit id="error.refused" resname="error.refused">
+				<source>TYPO3 refused some changes</source>
+				<target>TYPO3 hat einige Änderungen abgelehnt</target>
+			</trans-unit>
+			<trans-unit id="variant.hiddenInMenu" resname="variant.hiddenInMenu">
+				<source>(hidden in menu)</source>
+				<target>(im Menü verborgen)</target>
+			</trans-unit>
+			<trans-unit id="variant.shortcut" resname="variant.shortcut">
+				<source>(shortcut)</source>
+				<target>(Verweis)</target>
+			</trans-unit>
+			<trans-unit id="page.notEditable" resname="page.notEditable">
+				<source>You cannot change the icon of this page: the page is locked, or you are not allowed to edit it or its icon.</source>
+				<target>Sie können das Symbol dieser Seite nicht ändern: Die Seite ist gesperrt, oder Sie dürfen sie oder ihr Symbol nicht bearbeiten.</target>
+			</trans-unit>
+			<trans-unit id="error.iconRestricted" resname="error.iconRestricted">
+				<source>Some pages were not changed because this icon is not available for them (restricted by the page TSconfig).</source>
+				<target>Einige Seiten wurden nicht geändert, da dieses Symbol für sie nicht verfügbar ist (durch Seiten-TSconfig eingeschränkt).</target>
+			</trans-unit>
 			<trans-unit id="error.noAccess" resname="error.noAccess">
 				<source>Some pages were not changed because you are not allowed to edit them or their icon.</source>
 				<target>Einige Seiten wurden nicht geändert, da Sie nicht berechtigt sind, sie oder ihr Symbol zu bearbeiten.</target>
@@ -839,9 +1039,21 @@
 				<source>Star</source>
 				<target>Stern</target>
 			</trans-unit>
+			<trans-unit id="symbaccessibility" resname="symbaccessibility">
+				<source>Accessibility</source>
+				<target>Barrierefreiheit</target>
+			</trans-unit>
 			<trans-unit id="symbagenda" resname="symbagenda">
 				<source>Events</source>
 				<target>Tagebuch</target>
+			</trans-unit>
+			<trans-unit id="symbaiagent" resname="symbaiagent">
+				<source>AI agent</source>
+				<target>KI-Agent</target>
+			</trans-unit>
+			<trans-unit id="symbaiagents" resname="symbaiagents">
+				<source>AI agents</source>
+				<target>KI-Agenten</target>
 			</trans-unit>
 			<trans-unit id="symbanchor" resname="symbanchor">
 				<source>Anchor</source>
@@ -850,6 +1062,10 @@
 			<trans-unit id="symbannouncement" resname="symbannouncement">
 				<source>Announcements</source>
 				<target>Ankündigungen</target>
+			</trans-unit>
+			<trans-unit id="symbapi" resname="symbapi">
+				<source>API</source>
+				<target>API</target>
 			</trans-unit>
 			<trans-unit id="symbarchive" resname="symbarchive">
 				<source>Archives</source>
@@ -899,6 +1115,10 @@
 				<source>Publications</source>
 				<target>Publikationen</target>
 			</trans-unit>
+			<trans-unit id="symbbraincircuit" resname="symbbraincircuit">
+				<source>Artificial intelligence</source>
+				<target>Künstliche Intelligenz</target>
+			</trans-unit>
 			<trans-unit id="symbbrainstorm" resname="symbbrainstorm">
 				<source>Brainstorming</source>
 				<target>Brainstorming</target>
@@ -943,6 +1163,18 @@
 				<source>Comments</source>
 				<target>Kommentare</target>
 			</trans-unit>
+			<trans-unit id="symbcookie" resname="symbcookie">
+				<source>Cookies</source>
+				<target>Cookies</target>
+			</trans-unit>
+			<trans-unit id="symbcopyright" resname="symbcopyright">
+				<source>Copyright</source>
+				<target>Urheberrecht</target>
+			</trans-unit>
+			<trans-unit id="symbcpu" resname="symbcpu">
+				<source>Processor</source>
+				<target>Prozessor</target>
+			</trans-unit>
 			<trans-unit id="symbcredcard" resname="symbcredcard">
 				<source>Payment</source>
 				<target>Zahlungen</target>
@@ -967,6 +1199,10 @@
 				<source>Downloads</source>
 				<target>Downloads</target>
 			</trans-unit>
+			<trans-unit id="symbdrone" resname="symbdrone">
+				<source>Drone</source>
+				<target>Drohne</target>
+			</trans-unit>
 			<trans-unit id="symbearth" resname="symbearth">
 				<source>Earth</source>
 				<target>Erde</target>
@@ -986,6 +1222,10 @@
 			<trans-unit id="symbfilter" resname="symbfilter">
 				<source>Filter</source>
 				<target>Filter</target>
+			</trans-unit>
+			<trans-unit id="symbfingerprint" resname="symbfingerprint">
+				<source>Fingerprint</source>
+				<target>Fingerabdruck</target>
 			</trans-unit>
 			<trans-unit id="symbfootball" resname="symbfootball">
 				<source>Football</source>
@@ -1014,6 +1254,10 @@
 			<trans-unit id="symbheartb" resname="symbheartb">
 				<source>Heart black</source>
 				<target>Herz schwarz</target>
+			</trans-unit>
+			<trans-unit id="symbhearthandshake" resname="symbhearthandshake">
+				<source>Partnership</source>
+				<target>Partnerschaft</target>
 			</trans-unit>
 			<trans-unit id="symbheartr" resname="symbheartr">
 				<source>Heart red</source>
@@ -1099,9 +1343,17 @@
 				<source>Mail</source>
 				<target>E-Mail</target>
 			</trans-unit>
+			<trans-unit id="symbmcp" resname="symbmcp">
+				<source>Model Context Protocol (MCP)</source>
+				<target>Model Context Protocol (MCP)</target>
+			</trans-unit>
 			<trans-unit id="symbmenu" resname="symbmenu">
 				<source>Menu</source>
 				<target>Menü</target>
+			</trans-unit>
+			<trans-unit id="symbmessageai" resname="symbmessageai">
+				<source>AI chat</source>
+				<target>KI-Chat</target>
 			</trans-unit>
 			<trans-unit id="symbmeteo" resname="symbmeteo">
 				<source>Weather</source>
@@ -1143,6 +1395,10 @@
 				<source>Product</source>
 				<target>Produkt</target>
 			</trans-unit>
+			<trans-unit id="symbprompt" resname="symbprompt">
+				<source>Prompt</source>
+				<target>Prompt</target>
+			</trans-unit>
 			<trans-unit id="symbqrcode" resname="symbqrcode">
 				<source>QR code</source>
 				<target>QR-Code</target>
@@ -1155,9 +1411,21 @@
 				<source>Ranking</source>
 				<target>Rangliste</target>
 			</trans-unit>
+			<trans-unit id="symbrecycle" resname="symbrecycle">
+				<source>Recycling</source>
+				<target>Recycling</target>
+			</trans-unit>
 			<trans-unit id="symbrestaurant" resname="symbrestaurant">
 				<source>Restaurant</source>
 				<target>Restaurant</target>
+			</trans-unit>
+			<trans-unit id="symbrobot" resname="symbrobot">
+				<source>Robot</source>
+				<target>Roboter</target>
+			</trans-unit>
+			<trans-unit id="symbrocket" resname="symbrocket">
+				<source>Rocket</source>
+				<target>Rakete</target>
 			</trans-unit>
 			<trans-unit id="symbrugby" resname="symbrugby">
 				<source>Rugby</source>
@@ -1183,6 +1451,10 @@
 				<source>Server</source>
 				<target>Server</target>
 			</trans-unit>
+			<trans-unit id="symbshieldlock" resname="symbshieldlock">
+				<source>Security</source>
+				<target>Sicherheit</target>
+			</trans-unit>
 			<trans-unit id="symbship" resname="symbship">
 				<source>Ship</source>
 				<target>Schiff</target>
@@ -1202,6 +1474,14 @@
 			<trans-unit id="symbsitemap" resname="symbsitemap">
 				<source>Sitemap</source>
 				<target>Sitemap</target>
+			</trans-unit>
+			<trans-unit id="symbsolarpanel" resname="symbsolarpanel">
+				<source>Solar energy</source>
+				<target>Solarenergie</target>
+			</trans-unit>
+			<trans-unit id="symbsparkles" resname="symbsparkles">
+				<source>AI sparkles</source>
+				<target>KI-Funkeln</target>
 			</trans-unit>
 			<trans-unit id="symbsports" resname="symbsports">
 				<source>Sports</source>
@@ -1226,6 +1506,10 @@
 			<trans-unit id="symbteeshirt" resname="symbteeshirt">
 				<source>Tee-shirt</source>
 				<target>Tee-shirt</target>
+			</trans-unit>
+			<trans-unit id="symbterminalai" resname="symbterminalai">
+				<source>AI terminal</source>
+				<target>KI-Terminal</target>
 			</trans-unit>
 			<trans-unit id="symbtestimonial" resname="symbtestimonial">
 				<source>Testimonials</source>
@@ -1262,6 +1546,18 @@
 			<trans-unit id="symbvideo" resname="symbvideo">
 				<source>Video</source>
 				<target>Video</target>
+			</trans-unit>
+			<trans-unit id="symbwebhook" resname="symbwebhook">
+				<source>Webhook</source>
+				<target>Webhook</target>
+			</trans-unit>
+			<trans-unit id="symbworkflow" resname="symbworkflow">
+				<source>Workflow</source>
+				<target>Workflow</target>
+			</trans-unit>
+			<trans-unit id="symbworldai" resname="symbworldai">
+				<source>AI web</source>
+				<target>KI-Web</target>
 			</trans-unit>
 			<trans-unit id="symbwrenchb" resname="symbwrenchb">
 				<source>Wrench black</source>
@@ -1303,9 +1599,13 @@
 				<source>Replace the icon of the subpages of "%2$s"? Pages concerned: %1$d.</source>
 				<target>Das Symbol der Unterseiten von „%2$s“ ersetzen? Betroffene Seiten: %1$d.</target>
 			</trans-unit>
+			<trans-unit id="success.icon" resname="success.icon">
+				<source>The icon of the page "%s" has been changed.</source>
+				<target>Das Symbol der Seite „%s“ wurde geändert.</target>
+			</trans-unit>
 			<trans-unit id="success.icons" resname="success.icons">
-				<source>Icon changed. Pages updated: %d.</source>
-				<target>Symbol geändert. Aktualisierte Seiten: %d.</target>
+				<source>The icon of %d pages has been changed.</source>
+				<target>Das Symbol von %d Seiten wurde geändert.</target>
 			</trans-unit>
 			<trans-unit id="iconSize.default" resname="iconSize.default">
 				<source>Default - 1em</source>
